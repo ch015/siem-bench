@@ -32,8 +32,8 @@ def test_cli_commands(root, tmp_path, monkeypatch, capsys):
     mapped = tmp_path / "m.jsonl"
     mapped.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
     assert main(["validate", "--input", str(mapped)]) == 0
-    assert capsys.readouterr().out.strip().endswith("5/5 valid (C1)")
+    assert capsys.readouterr().out.strip().endswith("5/5 valid (C1), 0 skipped (no output)")
     assert main(["splits"]) == 0
     doc = json.loads(capsys.readouterr().out)
-    assert len(doc["dev"]) + len(doc["test"]) == 155
+    assert len(doc["assignment"]) == 155
     assert main(["profile", "--input", "examples/sample/synthetic-a.jsonl"]) == 0

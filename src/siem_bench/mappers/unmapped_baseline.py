@@ -7,15 +7,19 @@ queryable). Useful as a sanity check for the scorers.
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
-from siem_bench import jsonutil
+from siem_bench import __version__, jsonutil
 from siem_bench.mapping import transforms
 
 
 class UnmappedBaselineMapper:
     name = "unmapped-baseline"
     description = "Base Event with all source fields in unmapped (lower bound)"
+
+    def fingerprint(self) -> str:
+        return jsonutil.sha256_bytes(f"siem-bench {__version__}\n".encode() + Path(__file__).read_bytes())
 
     def map(self, event: dict[str, Any]) -> dict[str, Any] | None:
         src = {"System": event.get("System", {}), "EventData": event.get("EventData", {})}

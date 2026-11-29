@@ -21,6 +21,10 @@ class Mapper(Protocol):
 
     def map(self, event: dict[str, Any]) -> dict[str, Any] | None: ...
 
+    def fingerprint(self) -> str:
+        """SHA-256 identifying the mapper's code/mapping content (recorded in reports)."""
+        ...
+
 
 def _registry() -> dict[str, type]:
     from siem_bench.mappers.rule_ref import RuleRefMapper

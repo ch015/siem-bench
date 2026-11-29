@@ -1,14 +1,16 @@
 # Offline sample run on synthetic data (examples/sample). Used by the quick start and CI.
+# Relative paths are resolved from this file's directory.
 name: sample
 ocsf_config: C1
-specs: specs/gold/dev
+ocsf_pin: ../specs/ocsf/CONFIG
+specs: ../specs/gold/dev
 mappers: [rule-ref, unmapped-baseline]
 gold_status: silver
 bootstrap: {resamples: 1000, seed: 20261129}
 inputs:
-  - {kind: otrf-jsonl, path: examples/sample/synthetic-a.jsonl, dataset: synthetic-a}
-  - {kind: otrf-jsonl, path: examples/sample/synthetic-b.jsonl, dataset: synthetic-b}
-  - {kind: otrf-jsonl, path: examples/sample/synthetic-c.jsonl, dataset: synthetic-c}
-  - {kind: otrf-jsonl, path: examples/sample/synthetic-d.jsonl, dataset: synthetic-d}
-  - {kind: otrf-jsonl, path: examples/sample/synthetic-e.jsonl, dataset: synthetic-e}
-  - {kind: otrf-jsonl, path: examples/sample/synthetic-f.jsonl, dataset: synthetic-f}
+  - {kind: otrf-jsonl, path: ../examples/sample/synthetic-a.jsonl, dataset: synthetic-a}
+  - {kind: otrf-jsonl, path: ../examples/sample/synthetic-b.jsonl, dataset: synthetic-b}
+  - {kind: otrf-jsonl, path: ../examples/sample/synthetic-c.jsonl, dataset: synthetic-c}
+  - {kind: otrf-jsonl, path: ../examples/sample/synthetic-d.jsonl, dataset: synthetic-d}
+  - {kind: otrf-jsonl, path: ../examples/sample/synthetic-e.jsonl, dataset: synthetic-e}
+  - {kind: otrf-jsonl, path: ../examples/sample/synthetic-f.jsonl, dataset: synthetic-f}

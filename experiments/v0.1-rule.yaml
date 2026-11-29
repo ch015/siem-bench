@@ -1,14 +1,20 @@
-# v0.1 run on real OTRF data (dev split, first 12 datasets by split order).
-# Requires the network once:
-#   uv run siem-bench fetch --split dev --limit 12
+# v0.1 run on real OTRF data: 12 dev-split datasets, stratified by tactic.
+# Requires the network once (downloads exactly these datasets, SHA-256 checked):
+#   uv run siem-bench fetch --experiment experiments/v0.1-rule.yaml
 # Gold is "silver": generated from the G1 specs and NOT human-reviewed (DESIGN.md §5.3).
+# Relative paths are resolved from this file's directory.
 name: v0.1-rule
 ocsf_config: C1
-specs: specs/gold/dev
+ocsf_pin: ../specs/ocsf/CONFIG
+specs: ../specs/gold/dev
 mappers: [rule-ref, unmapped-baseline]
 gold_status: silver
-data_dir: data
+data_dir: ../data
 sampling: {max_records_per_type_per_dataset: 200}
 bootstrap: {resamples: 2000, seed: 20261129}
 inputs:
-  - {kind: registry, registry: specs/datasets/otrf-atomic-windows.yaml, split: dev, split_seed: siem-bench-v0.1, test_fraction: 0.3, limit: 12}
+  - kind: registry
+    registry: ../specs/datasets/otrf-atomic-windows.yaml
+    split_file: ../specs/splits/otrf-atomic-windows.json
+    split: dev
+    select: {n: 12, seed: v0.1-select}

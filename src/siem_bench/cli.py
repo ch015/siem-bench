@@ -10,6 +10,7 @@ from siem_bench import __version__, jsonutil
 
 DEFAULT_REGISTRY = "specs/datasets/otrf-atomic-windows.yaml"
 DEFAULT_SPECS = "specs/gold/dev"
+DEFAULT_SPLIT_FILE = "specs/splits/otrf-atomic-windows.json"
 
 
 def _select_ids(args: argparse.Namespace, reg) -> list[str]:
@@ -17,12 +18,13 @@ def _select_ids(args: argparse.Namespace, reg) -> list[str]:
 
     ids = [f.id for f in reg.files]
     if args.split:
-        ids = splits.split_ids(splits.assign(ids, seed=args.seed, test_fraction=args.test_fraction), args.split)
+        doc = splits.load_split_file(args.split_file, args.registry)
+        ids = splits.split_ids(doc["assignment"], args.split)
     if args.ids:
         wanted = set(args.ids)
         ids = [i for i in ids if i in wanted]
-    if args.limit:
-        ids = ids[: args.limit]
+    if args.select:
+        ids = splits.select(ids, n=args.select, seed=args.select_seed)
     return ids
 
 
@@ -30,12 +32,28 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     from siem_bench.datasets.fetch import fetch_file
     from siem_bench.datasets.registry import load_registry
 
-    reg = load_registry(args.registry)
-    ids = _select_ids(args, reg)
-    for i in ids:
-        r = fetch_file(reg, reg.get(i), Path(args.data_dir))
-        print(f"{r.status}\t{r.id}")
-    print(f"{len(ids)} file(s) verified against {args.registry}")
+    from siem_bench.datasets.fetch import verify_local
+
+    if args.experiment:
+        from siem_bench.experiment import load_experiment, registry_dataset_ids
+
+        exp = load_experiment(args.experiment)
+        jobs = [(spec["registry"], registry_dataset_ids(spec)) for spec in exp.inputs if spec["kind"] == "registry"]
+        data_dir = exp.data_dir
+    else:
+        jobs = [(args.registry, _select_ids(args, load_registry(args.registry)))]
+        data_dir = Path(args.data_dir)
+    total = 0
+    for registry_path, ids in jobs:
+        reg = load_registry(registry_path)
+        for i in ids:
+            r = fetch_file(reg, reg.get(i), data_dir)
+            print(f"{r.status}\t{r.id}")
+        # Re-verify after all downloads so a later file cannot silently replace an earlier one (review M2).
+        for i in ids:
+            verify_local(reg, reg.get(i), data_dir)
+        total += len(ids)
+    print(f"{total} file(s) on disk and verified against their registry SHA-256")
     return 0
 
 
@@ -44,9 +62,13 @@ def cmd_splits(args: argparse.Namespace) -> int:
     from siem_bench.datasets.registry import load_registry
 
     reg = load_registry(args.registry)
-    a = splits.assign([f.id for f in reg.files], seed=args.seed, test_fraction=args.test_fraction)
-    doc = {"registry": reg.id, "seed": args.seed, "test_fraction": args.test_fraction, "dev": splits.split_ids(a, "dev"), "test": splits.split_ids(a, "test")}
-    print(jsonutil.dumps(doc, indent=1))
+    doc = splits.split_document(reg, args.registry, seed=args.seed, test_fraction=args.test_fraction)
+    if args.write:
+        Path(args.write).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.write).write_text(jsonutil.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote {args.write}")
+    else:
+        print(jsonutil.dumps(doc, indent=1))
     return 0
 
 
@@ -73,6 +95,10 @@ def cmd_lint(args: argparse.Namespace) -> int:
     from siem_bench.gold.spec import lint, load_specs
     from siem_bench.ocsf import load_schema
 
+    from siem_bench.ocsf.schema import verify_vendored
+
+    if Path(args.ocsf_pin).exists():
+        verify_vendored(args.ocsf_pin)
     schema = load_schema(args.config)
     problems = [p for s in load_specs(Path(args.specs)).values() for p in lint(s, schema)]
     for p in problems:
@@ -95,18 +121,20 @@ def cmd_validate(args: argparse.Namespace) -> int:
     from siem_bench.ocsf import load_schema, validate_event
 
     schema = load_schema(args.config)
-    bad = 0
+    bad = checked = skipped = 0
     rows = jsonutil.read_jsonl(args.input)
     for n, row in enumerate(rows, start=1):
-        ev = row.get("ocsf", row) if isinstance(row, dict) and "ocsf" in row else row
+        ev = row["ocsf"] if isinstance(row, dict) and "ocsf" in row else row
         if ev is None:
+            skipped += 1  # mapper produced no output for this record (review m6)
             continue
+        checked += 1
         issues = validate_event(ev, schema)
         if issues:
             bad += 1
             for i in issues:
                 print(f"line {n}: {i.code} {i.path}: {i.message}")
-    print(f"{len(rows) - bad}/{len(rows)} valid ({schema.config})")
+    print(f"{checked - bad}/{checked} valid ({schema.config}), {skipped} skipped (no output)")
     return 1 if bad else 0
 
 
@@ -114,8 +142,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     from siem_bench.experiment import load_experiment, run
 
     exp = load_experiment(args.config)
-    out = Path(args.out) if args.out else Path("results") / exp.name
-    report = run(exp, out, command=" ".join(sys.argv))
+    report = run(exp, Path(args.out) if args.out else None, command=" ".join(sys.argv))
+    out = Path(report["_out_dir"])
     print(f"wrote {out / 'report.json'}, {out / 'report.md'}, {out / 'manifest.json'}")
     for name, m in report["mappers"].items():
         mt = m["metrics"]
@@ -134,20 +162,22 @@ def build_parser() -> argparse.ArgumentParser:
     def selection(sp):
         sp.add_argument("--registry", default=DEFAULT_REGISTRY)
         sp.add_argument("--data-dir", default="data")
-        sp.add_argument("--split", choices=["dev", "test"])
-        sp.add_argument("--seed", default="siem-bench-v0.1")
-        sp.add_argument("--test-fraction", type=float, default=0.3)
+        sp.add_argument("--split", choices=["dev", "test"], help="use the pinned split file")
+        sp.add_argument("--split-file", default=DEFAULT_SPLIT_FILE)
         sp.add_argument("--ids", nargs="*")
-        sp.add_argument("--limit", type=int)
+        sp.add_argument("--select", type=int, help="pick N datasets, stratified by tactic")
+        sp.add_argument("--select-seed", default="v0.1-select")
 
     sp = sub.add_parser("fetch", help="download registry files (network) and verify SHA-256")
     selection(sp)
+    sp.add_argument("--experiment", help="fetch exactly the registry datasets an experiment uses")
     sp.set_defaults(func=cmd_fetch)
 
     sp = sub.add_parser("splits", help="print the dataset-level dev/test split")
     sp.add_argument("--registry", default=DEFAULT_REGISTRY)
     sp.add_argument("--seed", default="siem-bench-v0.1")
     sp.add_argument("--test-fraction", type=float, default=0.3)
+    sp.add_argument("--write", help="write the split document (e.g. specs/splits/otrf-atomic-windows.json)")
     sp.set_defaults(func=cmd_splits)
 
     sp = sub.add_parser("profile", help="event-type profile of local data")
@@ -158,6 +188,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("lint-specs", help="check G1 specs against the OCSF schema")
     sp.add_argument("--specs", default=DEFAULT_SPECS)
     sp.add_argument("--config", default="C1", choices=["C0", "C1"])
+    sp.add_argument("--ocsf-pin", default="specs/ocsf/CONFIG")
     sp.set_defaults(func=cmd_lint)
 
     sp = sub.add_parser("map", help="map an OTRF-style JSONL file and print OCSF JSONL")

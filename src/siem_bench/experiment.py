@@ -5,6 +5,11 @@ Steps: load inputs -> G0 (adapter) -> optional per-(dataset, type) sampling
 counters -> dataset-cluster bootstrap -> report.json / report.md /
 manifest.json. ``report.json`` is byte-identical across runs with the same
 inputs; times and host details go to ``manifest.json`` only.
+
+Relative paths in an experiment file are resolved against the directory of
+that file (review m15). ``report.json`` carries fingerprints of everything
+that can change the numbers: expanded specs (includes merged), mapper
+mapping files, the vendored schema and ``uv.lock`` (review M4).
 """
 
 from __future__ import annotations
@@ -14,6 +19,7 @@ import platform
 import subprocess
 import sys
 import time
+import uuid
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -29,10 +35,12 @@ from siem_bench.gold.spec import GoldSpec, generate, lint, load_specs
 from siem_bench.mappers import get_mapper
 from siem_bench.mappers.base import MapperError
 from siem_bench.ocsf import load_schema, validate_event
+from siem_bench.ocsf import schema as schema_mod
 from siem_bench.scoring import loss, mapping, stats
 from siem_bench import splits as splits_mod
 
 BENCHMARK_ID = "siem-bench-0.1"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 @dataclass
@@ -48,28 +56,65 @@ class Experiment:
     gold_status: str = "silver"
     write_outputs: bool = True
     data_dir: Path = Path("data")
+    ocsf_pin: Path | None = None
+    base_dir: Path = Path(".")
     raw: dict[str, Any] = field(default_factory=dict)
 
 
+def _resolve(base: Path, value: str | None) -> Path | None:
+    if value is None:
+        return None
+    p = Path(value)
+    return p if p.is_absolute() else (base / p).resolve()
+
+
 def load_experiment(path: str | Path) -> Experiment:
+    path = Path(path).resolve()
+    base = path.parent
     with open(path, encoding="utf-8") as fh:
         raw = yaml.safe_load(fh)
     sampling = raw.get("sampling") or {}
     boot = raw.get("bootstrap") or {}
+    inputs = []
+    for spec in raw["inputs"]:
+        spec = dict(spec)
+        for key in ("path", "registry", "split_file"):
+            if key in spec:
+                spec[key] = str(_resolve(base, spec[key]))
+        inputs.append(spec)
     return Experiment(
         name=raw["name"],
         ocsf_config=raw.get("ocsf_config", "C1"),
-        specs_dir=Path(raw.get("specs", "specs/gold/dev")),
+        specs_dir=_resolve(base, raw.get("specs", "../specs/gold/dev")),
         mappers=list(raw["mappers"]),
-        inputs=list(raw["inputs"]),
+        inputs=inputs,
         max_records_per_type_per_dataset=sampling.get("max_records_per_type_per_dataset"),
         resamples=int(boot.get("resamples", stats.DEFAULT_RESAMPLES)),
         seed=int(boot.get("seed", 0)),
         gold_status=raw.get("gold_status", "silver"),
         write_outputs=bool(raw.get("write_outputs", True)),
-        data_dir=Path(raw.get("data_dir", "data")),
+        data_dir=_resolve(base, raw.get("data_dir", "../data")),
+        ocsf_pin=_resolve(base, raw.get("ocsf_pin")),
+        base_dir=base,
         raw=raw,
     )
+
+
+def registry_dataset_ids(spec: dict[str, Any]) -> list[str]:
+    """Dataset ids selected by a ``kind: registry`` input (also used by ``fetch --experiment``)."""
+    reg = load_registry(spec["registry"])
+    ids = [f.id for f in reg.files]
+    if "split" in spec:
+        if "split_file" not in spec:
+            raise ValueError("a registry input with `split` needs `split_file` (see `siem-bench splits --write`)")
+        doc = splits_mod.load_split_file(spec["split_file"], spec["registry"])
+        ids = splits_mod.split_ids(doc["assignment"], spec["split"])
+    if spec.get("ids"):
+        wanted = set(spec["ids"])
+        ids = [i for i in ids if i in wanted]
+    if spec.get("select"):
+        ids = splits_mod.select(ids, n=int(spec["select"]["n"]), seed=str(spec["select"]["seed"]))
+    return ids
 
 
 def _load_events(exp: Experiment) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -80,23 +125,16 @@ def _load_events(exp: Experiment) -> tuple[list[dict[str, Any]], list[dict[str, 
         if kind == "otrf-jsonl":
             p = Path(spec["path"])
             evs = list(otrf.iter_jsonl(p, spec["dataset"]))
-            inputs_meta.append({"kind": kind, "path": str(spec["path"]), "dataset": spec["dataset"], "sha256": jsonutil.sha256_file(p), "records": len(evs)})
+            inputs_meta.append({"kind": kind, "path": Path(spec["path"]).name, "dataset": spec["dataset"], "sha256": jsonutil.sha256_file(p), "records": len(evs)})
             events.extend(evs)
         elif kind == "registry":
             reg = load_registry(spec["registry"])
-            ids = [f.id for f in reg.files]
-            if "split" in spec:
-                assignment = splits_mod.assign(ids, seed=str(spec["split_seed"]), test_fraction=float(spec.get("test_fraction", 0.3)))
-                ids = splits_mod.split_ids(assignment, spec["split"])
-            if spec.get("ids"):
-                ids = [i for i in ids if i in set(spec["ids"])]
-            if spec.get("limit"):
-                ids = ids[: int(spec["limit"])]
-            for ds in ids:
+            for ds in registry_dataset_ids(spec):
                 f = reg.get(ds)
                 p = verify_local(reg, f, exp.data_dir)
                 evs = list(otrf.iter_zip(p, ds))
-                inputs_meta.append({"kind": kind, "registry": reg.id, "commit": reg.commit, "dataset": ds, "sha256": f.sha256, "records": len(evs)})
+                meta = {"kind": kind, "registry": reg.id, "commit": reg.commit, "dataset": ds, "sha256": f.sha256, "records": len(evs)}
+                inputs_meta.append(meta)
                 events.extend(evs)
         else:
             raise ValueError(f"unknown input kind {kind!r}")
@@ -128,8 +166,31 @@ def _summaries(by_cluster: dict[str, Counter], exp: Experiment) -> dict[str, Any
     return out
 
 
-def run(exp: Experiment, out_dir: Path, *, command: str = "") -> dict[str, Any]:
+def spec_fingerprint(spec: GoldSpec) -> str:
+    """Hash of the spec after includes are merged, so edits to include files count."""
+    return jsonutil.sha256_bytes(jsonutil.dumps(spec.doc.raw).encode())
+
+
+def _git_state() -> dict[str, Any]:
+    def git(*args: str) -> str | None:
+        try:
+            r = subprocess.run(["git", "-C", str(PROJECT_ROOT), *args], capture_output=True, text=True, timeout=10, check=False)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return r.stdout if r.returncode == 0 else None
+
+    commit = git("rev-parse", "HEAD")
+    status = git("status", "--porcelain")
+    return {"commit": commit.strip() if commit else None, "dirty": None if status is None else bool(status.strip())}
+
+
+def run(exp: Experiment, out_dir: Path | None = None, *, command: str = "") -> dict[str, Any]:
     started = time.time()
+    run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(started)) + "-" + uuid.uuid4().hex[:8]
+    if out_dir is None:
+        out_dir = Path("results") / exp.name / run_id
+    if exp.ocsf_pin is not None:
+        schema_mod.verify_vendored(exp.ocsf_pin)
     schema = load_schema(exp.ocsf_config)
     specs: dict[str, GoldSpec] = load_specs(exp.specs_dir)
     problems = [p for s in specs.values() for p in lint(s, schema)]
@@ -151,10 +212,12 @@ def run(exp: Experiment, out_dir: Path, *, command: str = "") -> dict[str, Any]:
         if spec is None:
             unscored_types[ev["type_key"]] += 1
             continue
-        scored += 1
         gold, assignments = generate(spec, ev)
         if validate_event(gold, schema):
+            # DESIGN.md §5.3: invalid gold is not accepted; such records are not scored (review m5)
             gold_invalid[ev["type_key"]] += 1
+            continue
+        scored += 1
         if exp.write_outputs:
             gold_rows.append({"uid": ev["uid"], "ocsf": gold})
         alternatives = spec.alternatives()
@@ -165,7 +228,7 @@ def run(exp: Experiment, out_dir: Path, *, command: str = "") -> dict[str, Any]:
             except MapperError:
                 pred, error = None, True
             c = mapping.score_record(ev, gold, pred, schema=schema, unscored=spec.unscored, alternatives=alternatives, error=error)
-            c.update(loss.score_record(ev, spec, assignments, pred))
+            c.update(loss.score_record(ev, spec, assignments, pred, schema))
             per[m.name]["dataset"][ev["dataset"]].update(c)
             per[m.name]["type"][ev["type_key"]].update(c)
             per_type_dataset[m.name][ev["type_key"]][ev["dataset"]].update(c)
@@ -177,13 +240,19 @@ def run(exp: Experiment, out_dir: Path, *, command: str = "") -> dict[str, Any]:
         "experiment": exp.name,
         "ocsf": {"version": schema.version, "config": schema.config, "profiles": list(schema.profiles)},
         "gold_status": exp.gold_status,
-        "specs": {k: jsonutil.sha256_file(s.path) for k, s in sorted(specs.items()) if s.path},
+        "specs": {k: spec_fingerprint(s) for k, s in sorted(specs.items())},
+        "fingerprints": {
+            "mappers": {m.name: m.fingerprint() for m in mappers},
+            "ocsf_schema": schema_mod.vendored_sha256(),
+            "uv_lock": jsonutil.sha256_file(PROJECT_ROOT / "uv.lock") if (PROJECT_ROOT / "uv.lock").exists() else None,
+        },
         "inputs": inputs_meta,
         "counts": {
             "events": len(events),
             "scored_events": scored,
             "unscored_events_by_type": dict(sorted(unscored_types.items())),
             "gold_invalid_by_type": dict(sorted(gold_invalid.items())),
+            "gold_invalid_excluded": sum(gold_invalid.values()),
         },
         "bootstrap": {"resamples": exp.resamples, "seed": exp.seed, "cluster": "dataset"},
         "mappers": {},
@@ -195,6 +264,8 @@ def run(exp: Experiment, out_dir: Path, *, command: str = "") -> dict[str, Any]:
         for t in sorted(per_type_dataset[m.name]):
             s = _summaries(per_type_dataset[m.name][t], exp)
             entry["by_type"][t] = {"records": s["records"], "metrics": s["metrics"], "ci": {"field_f1": s["ci"]["field_f1"]}, "loss_status": s["loss_status"]}
+        type_f1 = [v["metrics"]["field_f1"] for v in entry["by_type"].values() if v["metrics"]["field_f1"] is not None]
+        entry["metrics"]["field_f1_macro_by_type"] = round(sum(type_f1) / len(type_f1), 6) if type_f1 else None
         entry["by_dataset"] = {d: {"records": int(c["records"]), "metrics": stats.compute(c)} for d, c in sorted(per[m.name]["dataset"].items())}
         report["mappers"][m.name] = entry
     data = jsonutil.dumps(report, indent=1) + "\n"
@@ -207,7 +278,8 @@ def run(exp: Experiment, out_dir: Path, *, command: str = "") -> dict[str, Any]:
         for name, rows in outputs.items():
             jsonutil.write_jsonl(out_dir / f"outputs.{name}.jsonl", rows)
     manifest = {
-        "run_id": jsonutil.sha256_bytes(data.encode())[:16],
+        "run_id": run_id,
+        "out_dir": str(out_dir),
         "report_sha256": jsonutil.sha256_bytes(data.encode()),
         "experiment": exp.raw,
         "command": command,
@@ -216,15 +288,7 @@ def run(exp: Experiment, out_dir: Path, *, command: str = "") -> dict[str, Any]:
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "siem_bench_version": __version__,
-        "git_commit": _git_commit(),
+        "git": _git_state(),
     }
     (out_dir / "manifest.json").write_text(jsonutil.dumps(manifest, indent=1) + "\n", encoding="utf-8")
-    return report
-
-
-def _git_commit() -> str | None:
-    try:
-        r = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=5, check=False)
-    except (OSError, subprocess.SubprocessError):
-        return None
-    return r.stdout.strip() or None
+    return {**report, "_out_dir": str(out_dir)}
