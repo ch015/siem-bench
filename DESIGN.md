@@ -1,6 +1,6 @@
 # siem-bench 설계 문서 (DESIGN.md)
 
-- 상태: **초안 r2 (코드 없음)**. 독립 검토(REVIEW.md)를 반영한 개정판. 지적별 처리 내역은 REVIEW-RESPONSE.md 참조.
+- 상태: **초안 r2 (코드 없음)**. 독립 검토를 반영한 개정판. 
 - 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2)
 - 라이선스: MIT (본 저장소의 코드와 문서. 외부 데이터와 규칙은 각자의 라이선스를 따른다. §4 참조)
 
@@ -494,7 +494,7 @@ RunContext = { ocsf_config: "C1", class_hint: list[int] | None, ... }
 
 ```
 siem-bench/
-├── DESIGN.md  README.md  LICENSE  REVIEW.md  REVIEW-RESPONSE.md
+├── DESIGN.md  README.md  LICENSE
 ├── NOTICE  CONTRIBUTING.md  CITATION.cff                      # v0.1에서 추가
 ├── pyproject.toml  uv.lock
 ├── src/siem_bench/

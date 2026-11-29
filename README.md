@@ -1,6 +1,6 @@
 # siem-bench
 
-> **상태: 설계 단계 (pre-alpha).** 아직 코드가 없다. 설계는 [DESIGN.md](DESIGN.md)에 있고, 독립 검토와 그 처리 내역은 [REVIEW.md](REVIEW.md), [REVIEW-RESPONSE.md](REVIEW-RESPONSE.md)에 있다.
+> **상태: 설계 단계 (pre-alpha).** 아직 코드가 없다. 설계는 [DESIGN.md](DESIGN.md)에 있다. 독립 설계 검토를 반영했다(검토 기록은 저장소 밖에 별도 보관).
 
 **siem-bench**는 보안 로그를 [OCSF](https://github.com/ocsf/ocsf-schema)로 정규화하는 과정을 측정하는 공개 연구 벤치마크다. 측정 대상은 세 가지다.
 
