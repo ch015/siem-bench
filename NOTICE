@@ -1,0 +1,56 @@
+siem-bench
+Copyright (c) 2026 CH015
+Licensed under the MIT License (see LICENSE).
+
+This repository includes or references third-party material listed below.
+
+------------------------------------------------------------------------
+1. OCSF schema subset (included)
+------------------------------------------------------------------------
+File: src/siem_bench/ocsf/data/ocsf-1.10.0-win-host.json
+
+A subset of the compiled Open Cybersecurity Schema Framework (OCSF) schema,
+version 1.10.0, exported from
+  https://schema.ocsf.io/1.10.0/export/schema?extensions=win&profiles=host
+on 2026-11-29 and reduced by scripts/vendor_ocsf_schema.py: only the classes
+and objects siem-bench uses are kept, descriptions are removed, and enum
+definitions are reduced to their keys.
+
+The upstream NOTICE reads:
+
+  Open Cybersecurity Schema Framework
+
+  Copyright © OCSF a Series of LF Projects, LLC
+  For web site terms of use, trademark policy and other project policies
+  please see https://lfprojects.org.
+
+  This project includes the ICD Schema developed by Symantec, a division of
+  Broadcom.
+
+  Licensed under the Apache 2 license.
+  Refer to the Apache 2 license in the file LICENSE.
+
+Source repository: https://github.com/ocsf/ocsf-schema (release tag 1.10,
+commit 2d209039d9c476ab76e83fb58b6f99374d40a994).
+License: Apache License 2.0, see third_party/LICENSES/Apache-2.0.txt.
+
+------------------------------------------------------------------------
+2. Datasets (NOT included; downloaded by `siem-bench fetch`)
+------------------------------------------------------------------------
+OTRF Security-Datasets, https://github.com/OTRF/Security-Datasets
+  Pinned commit d9d40ef123d2c87d5d3df28c96bcab4f0faccc87.
+  The LICENSE file is MIT ("Copyright (c) 2021 Open Threat Research Forge"),
+  but the README still contains a "License: GPL-3.0" section; the LICENSE
+  file was GPL-3.0 until 2021-08-02. siem-bench therefore does not
+  redistribute OTRF records or records derived from their values. Files are
+  downloaded to data/ (git-ignored) and verified by SHA-256.
+
+------------------------------------------------------------------------
+3. Synthetic sample data (included, original work)
+------------------------------------------------------------------------
+examples/sample/*.jsonl and tests/fixtures/* are synthetic records written
+for this project. They imitate the field layout of OTRF records but contain
+no values copied from any dataset. Host names use the reserved example.test
+domain and addresses come from documentation ranges (RFC 5737, RFC 3849).
+
+MITRE ATT&CK® is a registered trademark of The MITRE Corporation.

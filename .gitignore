@@ -1,0 +1,22 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+# Data and results (never committed; see DESIGN.md §4.4)
+data/
+cache/
+results/
+private/
+
+# Secrets
+.env
+.env.*
+!.env_template
+
+# OS
+.DS_Store

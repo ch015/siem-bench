@@ -1,0 +1,28 @@
+[project]
+name = "siem-bench"
+version = "0.1.0"
+description = "Benchmark for OCSF normalization accuracy, information loss, and (later) Sigma detection impact"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "third_party/LICENSES/*"]
+authors = [{ name = "ch015" }]
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "pyyaml==6.0.3",
+]
+
+[project.scripts]
+siem-bench = "siem_bench.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+]
+
+[build-system]
+requires = ["uv_build==0.12.19"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
