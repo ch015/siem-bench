@@ -1,7 +1,7 @@
 # siem-bench 설계 문서 (DESIGN.md)
 
-- 상태: **r5, v0.1 구현됨**. 독립 검토를 반영한 개정판(r2), 미확인 항목 보강(r3), v0.1 구현(r4)에 이어 v0.1 구현 독립 검토의 지적을 반영했다(r5). 구현된 것과 안 된 것은 **§16**에 정리했다.
-- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3, r4, r5)
+- 상태: **r6, v0.2 구현됨**. 독립 검토를 반영한 개정판(r2), 미확인 항목 보강(r3), v0.1 구현(r4), v0.1 구현 검토 반영(r5)에 이어 v0.2(Sigma 탐지 영향)와 v0.3의 LLM 매퍼 기반(공급자 인터페이스, 오프라인 재생, opt-in 실호출)을 구현했다(r6). v0.1은 **§16**, v0.2는 **§17**에 정리했다.
+- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3, r4, r5), 2026-11-30 (r6)
 - 라이선스: MIT (본 저장소의 코드와 문서. 외부 데이터와 규칙은 각자의 라이선스를 따른다. §4 참조)
 
 > **사실 확인 표기 규칙**
@@ -28,6 +28,7 @@
 14. [사실 확인 로그](#14-사실-확인-로그)
 15. [열린 질문](#15-열린-질문)
 16. [v0.1 구현 현황과 설계 차이](#16-v01-구현-현황과-설계-차이)
+17. [v0.2 구현 현황과 실측](#17-v02-구현-현황과-실측)
 
 ---
 
@@ -522,6 +523,16 @@ RunContext = { ocsf_config: "C1", class_hint: list[int] | None, ... }
   - 정답 정렬 파이프라인: G1에서 자동 생성(§6.4). 비교 조건.
   - **1.10.0 C1 호환성 점검 (r3)** ✅: HEAD `3a84aec8`의 `ocsf.py`에서 필드 매핑 블록 38개, 매핑 261개를 추출해 OCSF 1.10.0 C1 스키마(schema.ocsf.io export, `extensions=win&profiles=host`)의 클래스·객체 트리로 경로를 풀어 봤다. 결과: **149개는 유효한 OCSF 경로**, **49개는 의도적으로 `unmapped.*`**에 넣는 매핑, **63개는 원본 필드명을 그대로 두는 항등 매핑**(예: `windows_security`의 `SubjectUserName → SubjectUserName`, `pipe_created`), **스키마에 없는 OCSF 경로는 0개**였다. 경로 존재만 본 점검이며, 각 경로가 그 logsource의 대상 클래스에 속하는지는 v0.2에서 클래스별로 다시 검사한다. 항등 매핑 63개를 참조하는 규칙은 OCSF 출력에서 발화할 수 없으므로 Rule Convertibility에서 "미매핑 필드"로 분류한다.
   - 관찰 사항(HEAD `3a84aec8`): `dns_query` 매핑에서 `Image`가 `query.hostname`으로 매핑되어 있다 ✅. 경로 자체는 유효하지만 의미상 결함으로 보이며 Δ_pipeline이 잡아낼 사례다. 2026-11-29 기준 upstream에 관련 이슈는 없다(저장소 이슈 검색 "dns" ✅. 열린 PR #36은 레지스트리 카테고리의 `Image` 매핑을 다룬다). upstream 보고는 외부 공개 행동이므로 **소유자 결정 사항**으로 남긴다.
+- **v0.2 구현과 다른 점 (r6)**:
+  - 주 참조 OCSF 파이프라인은 릴리스 v0.1.2가 아니라 **HEAD 커밋 `3a84aec8`(pyproject 0.1.3, 미릴리스)**로 고정했다. v0.1.2는 `pysigma<2.0`을 요구해 `pySigma-pipeline-sysmon`/`-windows` 3.0.0(`pysigma>=2`)과 함께 설치할 수 없다 ✅(PyPI 메타데이터, 2026-11-30).
+  - native 파이프라인은 두 변형이다: Sysmon(`sysmon_pipeline` + `windows_logsource_pipeline`)과 Security 감사(`windows_audit_pipeline` + `windows_logsource_pipeline`). 규칙의 logsource를 다루는 변형 중 하나라도 발화하면 native 경보다. `windows_audit_pipeline`은 process_creation에 `EventID: 4688` 조건만 더하고 필드 이름(`Image` → `NewProcessName`)은 바꾸지 않으므로, Sysmon 필드명을 쓰는 규칙은 4688에서 native로도 발화하지 않는다. 이것은 공식 파이프라인의 동작 그대로다.
+  - **정답 정렬 조건(A_gold\*)은 pySigma 파이프라인으로 만들지 않았다.** native 변환 결과를 그대로 쓰고, 필드 이름을 레코드 유형의 G1에서 만든 표(Sigma 필드 → G1이 그 원본 필드에 준 OCSF 경로)로 정답 OCSF 레코드에서 찾는다. 유형마다 표가 달라도 되고(같은 Sigma 필드가 유형에 따라 다른 경로), native의 `EventID`/`Channel` 조건도 G1의 `metadata.event_code`/`metadata.log_name`으로 그대로 풀린다. G1이 `unmapped`나 `drop`으로 판정한 필드는 경로가 없어 조건이 참이 될 수 없다. 변환이 값을 바꾸는 필드(`user_name`, `sysmon_hashes`, `reg_key_path` 등)는 바뀐 값으로 비교한다. 값을 보존하는 변환(`int`, `str`, `bool`, `lower`)이 있으면 그 경로를 먼저 쓴다.
+  - 규칙 선택은 `specs/sigma/logsources.yaml`(G1 명세가 있는 유형이 다루는 logsource)로 범위를 정한다. service 규칙(`service: security` 등)은 `EventID` 값이 다루는 유형과 겹칠 때만 넣는다.
+  - 평가 대상 레코드(P_det)는 G1 명세가 있는 유형의 레코드 전부다(정답이 스키마 검증을 통과한 것만).
+  - 지원하지 않는 값(`expand` 자리표시자, 질의 표현식, 시간 부분 수식어)이나 Python `re`로 컴파일되지 않는 정규식을 쓰는 규칙은 변환 단계에서 제외하고 사유별로 센다.
+  - OCSF 파이프라인이 클래스·이벤트 조건(`type_uid`, `class_name`, `category_uid`, `metadata.event_code` 등)을 하나도 더하지 않으면 그 규칙은 OCSF 쪽에서 평가하지 않는다(모든 레코드에 걸리므로). 사유는 `no_logsource_condition`.
+  - Rule Convertibility = 평가한 규칙 중 OCSF 파이프라인이 오류 없이 변환하고, 모든 필드가 그 클래스의 OCSF 경로인 규칙의 비율. `unmapped.*` 경로를 쓰는 규칙과 OCSF에 없는 이름을 남기는 규칙은 따로 센다.
+  - Error Attribution은 Δ_mapper에 대해 §6.4 알고리즘 그대로 구현했다(단일 → 쌍 → ddmin, 경보당 평가 200회 상한). Δ_schema Lost는 **단일 필드 치환**(그 필드만 G0에서 읽으면 경보가 살아나는가)으로, Δ_pipeline Lost는 **후보 원인 나열**(변환 실패 사유, 정답에서 거짓인 logsource 조건, G1과 다른 경로로 매핑된 필드)로 분해한다. 후자는 치환 검증이 아니라 후보 목록이다.
 - **평가 방식**: pySigma로 규칙을 파싱해 AST를 얻고, **AST를 JSON 레코드에 직접 평가하는 자체 평가기**를 쓴다. SIEM 백엔드 의존성과 백엔드 변환 버그를 측정에서 빼기 위해서다.
 - **수식어 지원**: Sigma 명세의 수식어 전체 목록 ✅ — generic(`all`, `startswith`, `endswith`, `contains`, `exists`, `cased`, `neq`), string(`windash`, `re`와 하위 수식어), encoding(`base64`, `base64offset`, `utf16le`, `utf16be`, `utf16`, `wide`), numeric(`lt`, `lte`, `gt`, `gte`), time(`minute`~`year`), IP(`cidr`), specific(`expand`, `fieldref`). v0.2에서 선택된 규칙의 **수식어 사용 빈도를 먼저 측정**하고, 사용 규칙 비율이 높은 순으로 지원 목록을 정한다. 지원하지 않는 수식어를 쓰는 규칙은 제외하고 비율을 보고한다(목표: 제외 5% 이하).
 - **평가기 검증**: 명세 테스트(합성 규칙과 합성 레코드, §4.4-6)와 `pySigma-backend-sqlite`(LGPL-3.0) 결과의 표본 교차 비교.
@@ -611,6 +622,7 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 - 반복 측정(k=3) 모드에서는 **캐시 읽기를 끄고 쓰기만** 한다. 각 반복은 실제 독립 호출이다.
 - 캐시는 **재채점용 기록 저장소**다. 채점기만 바꿨을 때 LLM을 다시 부르지 않고 결과를 재현하는 데 쓴다.
 - 상용 모델은 단종되면 재현할 수 없으므로 오픈 가중치 모델 결과를 기준선으로 함께 둔다.
+- **구현(r6)**: 키 = SHA-256(모델, 매개변수(프롬프트 버전, 매퍼 종류, effort 등), 시스템 프롬프트, 사용자 프롬프트, `replicate_id`, `max_tokens`). 실호출 응답은 재생 파일과 같은 JSONL 형식으로 덧붙여 기록하고, `provider: replay`로 그대로 재채점한다. 재생에서 키가 없으면 오류이며 실호출로 넘어가지 않는다. "캐시 읽기 끄고 쓰기만" 모드는 아직 없다(실호출이 항상 쓰기만 하므로, k회 반복은 `replicate_id`를 바꿔 별도 매퍼로 둔다).
 - 응답 캐시 공개 여부는 제공자 약관 확인 후 결정한다 ⚠️. 비공개 분할에 대한 응답은 공개하지 않는다(정답 유추 방지).
 
 ### 9.5 비공개 분할의 재현성
@@ -686,6 +698,7 @@ r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r
 
 - Batch API(Anthropic 50% 할인)를 쓰면 지연 측정이 어려워지므로 지연 측정용 표본만 표준 호출로 하고 나머지는 배치로 돌리는 방안을 v0.3에서 검토한다. 위 표는 할인 없는 상한이다.
 - 프롬프트 캐싱(스키마 발췌 고정 부분)을 쓰면 입력 비용이 더 줄 수 있으나 위 추정에는 넣지 않았다.
+- **구현(r6)**: 매퍼 구성마다 `budget`(`max_calls`, `max_input_tokens`, `max_output_tokens`, `max_usd`)과 `prices`가 모두 있어야 실호출 공급자가 만들어진다. 호출 전에 입력(문자 수 / 3로 보수 추정)과 `max_tokens`로 상한을 검사하고, 넘을 수 있으면 보내지 않고 실행을 멈춘다. 이번 작업에서 실호출은 0건이다.
 - **갱신 조건**: 파일럿(900호출)에서 호출당 실제 입력·출력 토큰을 측정하고, 그 시점 단가로 이 표를 다시 계산한다. 실행 구성에는 **`budget_usd` 상한**(v0.3 제안 $800)을 두고 누적 비용이 넘으면 멈춘다.
 - `llm-spec-author`는 유형 수 × 소수 호출이라 무시할 만하다.
 - 탐지 평가(P_det 전체 레코드)는 비용이 크므로 LLM 매퍼는 **P_det의 부분집합**(test 데이터셋 중 일부 전체)에만 돌린다. 범위는 파일럿 결과로 정한다.
@@ -724,6 +737,7 @@ r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r
 - **DoD**: `siem-bench run experiments/v0.1-rule.yaml` 한 번으로 정확도와 손실 보고서가 나오고, 다시 실행하면 같은 수치가 나온다.
 
 ### v0.2: 탐지 영향
+> **상태(2026-11-30)**: 규칙 선택, 수식어 빈도, AST 평가기(SQLite 백엔드와 교차 검증), native / G1 정렬 / 공식 OCSF 파이프라인, A_native·A_gold\*·A_gold·A_mapper, Lost/Gained 분해와 원인 분석이 구현되고 실제 OTRF 데이터로 실행됐다. C0 비교, Splunk attack_data, EVTX-ATTACK-SAMPLES, `regression_data`, Technique Recall은 안 됨. 자세한 내용은 §17.
 - 규칙 선택 규칙, 수식어 빈도 측정, AST 평가기, native/공식 OCSF/G1 정렬 파이프라인.
 - A_native, A_gold\*, A_gold, A_mapper. Δ_schema / Δ_pipeline / Δ_mapper(Lost, Gained), Error Attribution.
 - C0 비교 실행. Splunk attack_data 허용 목록 하위 집합. EVTX-ATTACK-SAMPLES 로컬 경로. `regression_data` 라이선스 확인.
@@ -731,6 +745,7 @@ r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r
 - **DoD**: 규칙별 Lost/Gained 목록과 원인(스키마/파이프라인/매퍼)이 보고서에 나온다.
 
 ### v0.3: LLM 매퍼
+> **상태(2026-11-30)**: 공급자 인터페이스, 캐시/재생(replicate_id 포함 키), `llm-direct`·`llm-spec-author`(hint/no-hint), 호출·토큰·비용 상한, opt-in Anthropic 공급자를 v0.2에서 먼저 만들었다. **실제 모델로 실행한 결과는 없다**(유료 API를 부르지 않았다). 사전 등록, 파일럿, 외부 매퍼, 오픈 가중치 모델, k=3 반복은 안 됨. 자세한 내용은 §17.
 - **착수 전**: `docs/prereg.md` 동결(가설, 임계값, 비교 가족), 예산표 갱신(파일럿), `budget_usd` 설정, DSL 적합성 검증.
 - `llm-direct-*`(hint/no-hint), `llm-spec-author`, 외부 매퍼 1개 이상. 제공자 어댑터, 캐시(replicate_id), 비용과 지연 계측.
 - 상용 1~2개 + 오픈 가중치 1~2개, k=3 독립 반복. canary 탐침.
@@ -822,6 +837,19 @@ r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r
 | GPL 데이터 파생 정답의 배포 가능성 | 법적 해석 필요 | ⚖️ |
 | LGPL(2.1, 3.0) 라이브러리 import와 MIT 배포의 양립 | 일반적 해석상 가능 | ⚖️ |
 
+
+### 14.1 r6 추가 확인 (2026-11-30)
+
+| 항목 | 결과 | 상태 |
+|---|---|---|
+| SigmaHQ 릴리스 고정 | 최신 릴리스는 여전히 `r2026-07-01`. 주석 태그 `19aee0af` → 커밋 `552f3fee420ef232a8e5790c4fae591847e32347`. `rules/windows/*.yml` 2,403개, 파일별 SHA-256을 `specs/sigma/sigmahq-rules.json`에 기록 | ✅ (GitHub API, 아카이브 전수) |
+| pySigma와 파이프라인 버전·라이선스 | PyPI: pysigma 2.2.0(LGPL-2.1-only, pyyaml>=6.0.4 요구), pysigma-pipeline-sysmon 3.0.0, -windows 3.0.0(LGPL-2.1-only, pysigma>=2), pysigma-pipeline-ocsf 0.1.2(pysigma<2.0 요구), pysigma-backend-sqlite 2.3.0(LGPL-3.0-only) | ✅ (PyPI JSON) |
+| pySigma-pipeline-ocsf HEAD | `3a84aec8`(2026-11-18, pyproject 0.1.3, `pysigma>=2.0.1,<3`, MIT) | ✅ (GitHub API) |
+| OCSF 파이프라인의 Security 4624 조건 | `ocsf_windows_eventid_mapping`이 4624/4625에 `type_uid: 3002001`을 준다. OCSF 1.10.0 Authentication(3002) Logon(1)의 type_uid는 300201이다. 3002001 // 100 = 30020은 없는 클래스다 | ✅ (코드와 스키마, 실행 결과 §17.3) |
+| OCSF 파이프라인의 registry_set `Image` | `Image → reg_key.path`. Registry Value Activity(201002) 클래스에는 `reg_key` 속성이 없다(C1 스키마) | ✅ (코드와 스키마) |
+| anthropic Python SDK | 2.14.0, Apache-2.0, Python >= 3.10 | ✅ (PyPI JSON) |
+| Anthropic 단가 | 예시 opt-in 구성의 가격 값: Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 per 1M 토큰. Sonnet/Haiku는 §12.1(2026-11-29 공식 가격 페이지 조회)과 같다. Opus 5.5는 공식 페이지를 이번에 다시 열지 않았고, 도구에 내장된 가격표(2026-11-03 캐시)에서 가져왔다 | ⚠️ Opus 5.5 단가는 실호출 전에 공식 페이지로 다시 확인 |
+
 ## 15. 열린 질문
 
 1. `unmapped` 보존에 Weighted Retention 0.5점을 주는 것이 적절한가? 민감도 분석 후 확정한다.
@@ -870,7 +898,7 @@ v0.1 구현(2026-11-29)의 실제 범위다. 설계 본문과 다른 점은 여�
 | 구조 변형(structural variant) 선택 | 안 됨 | 경로별 대안(`alt`)만 구현 |
 | C0 구성 실행 비교 | 부분 | 스키마는 C0를 지원하지만 G1 명세가 C1 전용이라 C0 실행은 의미가 없다 |
 | 공개 원격 저장소 | 해당 없음 | 원격은 소유자 계정에 비공개로 있다. README의 clone URL은 공개 전까지 접근 권한이 있어야 동작한다 |
-| Sigma 평가, LLM 매퍼 | 범위 밖 | v0.2, v0.3 |
+| Sigma 평가, LLM 매퍼 | 범위 밖 | §17(v0.2)에서 구현 |
 
 ### 16.3 v0.1 실측 결과 (참고용, silver 정답 기준, r5 코드)
 
@@ -889,3 +917,80 @@ v0.1 구현(2026-11-29)의 실제 범위다. 설계 본문과 다른 점은 여�
 | Loss status (queryable / misplaced / lost) | 42,121 / 1,169 / 54,605 | 1,029 / 0 / 0 (unmapped 96,866) |
 
 이 수치는 **같은 작성자가 쓴 silver 정답 대비** 값이라 매퍼 품질의 증거로 쓰면 안 된다. rule-ref의 손실은 대부분 설계상 선택(`unmapped`를 보존하지 않음, 사용자 문자열을 나누지 않음, 해시를 파싱하지 않음)에서 온다. 채점기가 이런 차이를 잡아내는지 확인하는 용도다.
+
+## 17. v0.2 구현 현황과 실측
+
+v0.2 구현(2026-11-30)의 실제 범위와 실측이다. 설계와 다른 점은 §8.2 "v0.2 구현과 다른 점"에 함께 적었다. **"구현됨"은 실제 데이터와 실제 도구로 끝까지 실행해 결과를 얻은 항목만 뜻한다.**
+
+### 17.1 구현된 것
+
+| 항목 | 위치 | 실행 확인 |
+|---|---|---|
+| SigmaHQ 규칙 고정과 체크섬 검증 다운로드 | `specs/sigma/sigmahq.yaml`, `specs/sigma/sigmahq-rules.json`, `siem-bench fetch-sigma` | `r2026-07-01`(커밋 `552f3fee`) 아카이브에서 2,403개를 꺼내 파일별 SHA-256 검증. 규칙은 커밋하지 않음(DRL-1.1) |
+| 규칙 선택과 수식어 빈도 | `detection/rules.py`, `specs/sigma/logsources.yaml` | 2,403개 → 1528개. 제외 {'out_of_scope_eventid': 134, 'out_of_scope_logsource': 621, 'status': 120} |
+| AST 평가기 | `detection/evaluator.py` | pySigma 조건 트리를 JSON에 직접 평가. 범위 안 규칙의 수식어(contains, endswith, all, startswith, windash, re, cidr, base64offset)는 모두 지원해 변환 단계 제외 0개 |
+| 평가기 교차 검증 | `detection/crosscheck.py`, `siem-bench crosscheck-sqlite` | 같은 12개 데이터셋 27,903건, 규칙 1,528개: 평가기 145건, `pySigma-backend-sqlite` 2.3.0 145건, 일치 145건, 불일치 0건, 백엔드 변환 실패 0개. 4분 25초 |
+| 네 가지 경보 집합과 Δ 분해, 원인 분석 | `detection/pipelines.py`, `detection/impact.py` | 아래 §17.3 |
+| Gained 경보 검토 양식 | 실행마다 `review-gained-alerts.csv` | 빈 양식(PENDING)만 생성 |
+| 정답 검토 도구와 절차 | `gold/review.py`, `siem-bench review-form` / `review-summary`, `docs/review-procedure.md` | 양식 생성과 집계를 테스트로 확인. **검토 자체는 하지 않음** |
+| LLM 공급자 인터페이스, 캐시/재생, 상한 | `llm/providers.py`, `llm/budget.py` | 재생은 샘플과 테스트에서 실행. Anthropic 공급자는 공식 SDK로 **루프백 스텁 서버**에 대해서만 실행(요청 본문, usage, 캐시 기록, refusal, 다른 모델 응답 거부, 상한 초과 시 HTTP 호출 전 중단) |
+| LLM 매퍼 2종 | `mappers/llm.py`(`llm-direct`, `llm-spec-author`) | **합성 응답 재생으로만 실행.** 실제 모델 결과 없음 |
+
+### 17.2 구현되지 않은 것
+
+| 항목 | 상태 | 이유 / 다음 단계 |
+|---|---|---|
+| **실제 LLM 실행 결과** | 안 됨 | 이번 작업 범위에서 유료 API 호출을 하지 않기로 했다. 실행 경로는 `experiments/llm-live.example.yaml`(opt-in, 상한 필수). v0.3 파일럿(§12.1) 전에 사전 등록과 단가 재확인이 먼저다 |
+| 사람이 검토한 정답, Gained 경보 원인 판정 | 안 됨 | 사람이 해야 하는 판정이라 대신 만들지 않았다. 도구와 절차만 있다(`docs/review-procedure.md`) |
+| Δ_pipeline Lost의 치환 검증 | 부분 | 후보 원인 나열만 한다. 공식 파이프라인 변환 트리와 G1 변환 트리를 경로 단위로 맞바꿔 검증하는 방법은 v0.3 |
+| C0 구성 비교 실행 | 안 됨 | G1 명세가 C1 전용(§16.2) |
+| Splunk attack_data, EVTX-ATTACK-SAMPLES, `regression_data` | 안 됨 | 레지스트리와 라이선스 재확인이 먼저다 |
+| Technique Recall(공격 구간 레이블) | 안 됨 | 메타데이터 기반 공격 구간 레이블을 아직 만들지 않았다 |
+| tier-1의 Sigma 기반 자동 계산 | 안 됨 | 규칙별 사용 필드는 계산하지만 tier에 반영하지 않았다. 반영하면 v0.1 지표의 정의가 바뀌므로 별도 버전으로 한다 |
+| 레코드 단위 정답(dev) 공개 여부 결정 | 안 됨 | 소유자 결정 사항 |
+| upstream(`pySigma-pipeline-ocsf`)에 4624 `type_uid`, registry `Image` 문제 보고 | 안 됨 | 외부 공개 행동이라 소유자 결정 사항(§8.2) |
+| `rules-threat-hunting`, `rules-emerging-threats`, experimental 상태 규칙 | 안 됨 | §8.2의 탐색적 추가 실험 |
+
+### 17.3 v0.2 실측 결과 (참고용, silver 정답 기준)
+
+`experiments/v0.2-detect.yaml`: v0.1과 같은 12개 데이터셋(dev 분할, 전술 층화), **표본 추출 없이** G1 명세가 있는 6개 유형의 레코드 27,903건(유형별 {'security:4624': 325, 'security:4688': 721, 'sysmon:1': 590, 'sysmon:11': 1210, 'sysmon:13': 24218, 'sysmon:3': 839}). 이 유형의 레코드가 있는 데이터셋은 11개다. SigmaHQ `r2026-07-01` Windows 규칙 1,528개. 실행 시간은 이 기기(Apple Silicon, 단일 프로세스)에서 10분 51초(첫 전체 실행은 11분 57초)였다(규칙 변환 10~14초, 평가 10~11분). 30분 상한 안이다. 먼저 (데이터셋, 유형)별 50건 표본 1,733건으로 76초를 확인하고 전체 실행 시간을 약 14분으로 추정한 뒤 실행했다.
+
+| 항목 | 값 |
+|---|---|
+| Rule Convertibility (공식 OCSF 파이프라인) | 0.921 ({'converted': 1407, 'converted_with_non_ocsf_field': 82, 'converted_with_unmapped_field': 39}) |
+| 없는 클래스를 가리키는 `type_uid` 조건 | {'3002001': 16} (규칙 수) |
+| OCSF 경로가 아닌 필드를 남기는 규칙(상위) | `reg_key.path` 73개, `AuthenticationPackageName` 5개 등 |
+| 경보 수 (native / gold\* / gold / rule-ref) | 145 / 177 / 453 / 486 |
+| 발화 규칙 수 (native / gold\* / gold / rule-ref) | 44 / 38 / 31 / 38 |
+| 규칙 단위 보존율 vs native (gold\* / gold / rule-ref) | 0.818 / 0.636 / 0.795 |
+
+| 분해 | Lost (비율) | Gained (비율) |
+|---|---|---|
+| Δ_schema (native → gold\*) | 16 (0.110) | 48 (0.271) |
+| Δ_pipeline (gold\* → gold) | 62 (0.350) | 338 (0.746) |
+| Δ_mapper rule-ref (gold → rule-ref) | 9 (0.020) | 42 (0.086) |
+| Δ_mapper unmapped-baseline | 453 (1.000) | 0 (–) |
+
+원인 분석(상위):
+
+- Δ_schema Lost: multiple_or_unknown 1; sysmon:1 EventData.User (map_transformed, user_name) 11; sysmon:13 EventData.TargetObject (map_transformed, reg_key_path) 4.
+- Δ_pipeline Lost: security:4624 logsource:type_uid=3002001 (gold 300201) 52; security:4624 path_differs:ProcessName pipeline=ProcessName g1=actor.process.file.path 1; security:4688 field_not_mapped_by_pipeline:NewProcessName 3; security:4688 field_not_mapped_by_pipeline:ParentProcessName 5.
+- Δ_mapper Lost (rule-ref): sysmon:13 EventData.TargetObject 9.
+
+해석과 주의:
+
+1. **Δ_pipeline Lost의 대부분은 공식 파이프라인의 Security 4624 조건 결함 하나에서 온다.** 파이프라인이 4624에 붙이는 `type_uid: 3002001`은 OCSF에 없는 값이라(Authentication Logon은 300201), 4624 규칙은 OCSF 쪽에서 절대 발화하지 않는다(§14.1).
+2. **Δ_pipeline Gained는 규칙 하나("Scheduled TaskCache Change by Uncommon Program", `registry_set`)에 몰려 있다.** 파이프라인이 `Image`를 Registry Value Activity에 없는 `reg_key.path`로 바꾸므로 `Image` 기반 제외 필터가 언제나 거짓이 되고, 제외되어야 할 레코드에서 경보가 난다. 경보가 늘었다고 탐지가 좋아진 것이 아니라 오탐이 늘어난 것이다. 그래서 Lost와 Gained를 항상 따로 보고한다.
+3. Δ_schema Gained는 주로 "External Remote SMB Logon from Public IP" 규칙이다. 원본의 `IpAddress: '-'`는 G1에서 빈 값으로 정규화되어 OCSF에 남지 않으므로 `'-'`을 제외하는 필터가 동작하지 않는다. 표현 차이가 오탐으로 이어지는 사례이며, 사람 검토 대상이다.
+4. rule-ref의 Δ_mapper Gained 42건 중 30건은 "Potential AutoLogger Sessions Tampering"(`registry_set`) 규칙이다. rule-ref는 `TargetObject` 전체(값 이름 포함)를 `reg_value.path`에 두고, G1은 값 이름을 뺀 키 경로를 `reg_value.path`에, 값 이름을 `reg_value.name`에 둔다(OCSF `reg_value.path`의 뜻에 대한 해석 차이 ⚠️). 그래서 `TargetObject|endswith: '\Enabled'` 조건은 rule-ref 출력에서만 참이 된다. 여기에 2번의 `Image → reg_key.path` 결함으로 `wevtutil.exe` 제외 필터가 동작하지 않아 경보가 난다. native에서는 이 필터가 같은 레코드를 제외한다. 어느 쪽 표현이 맞는지는 검토 양식으로 사람이 판정해야 한다.
+5. 같은 실행의 매핑 정확도(표본 추출 없음): rule-ref Field F1 0.873 [0.844, 0.879](데이터셋 클러스터 11). 레코드의 87%가 Sysmon 13이라 v0.1 표본 결과(§16.3)와 직접 비교하지 않는다.
+6. 모든 수치는 **같은 작성자가 쓴 silver 정답 대비**다. 파이프라인 결함 두 건은 정답과 무관하게 코드와 스키마로 확인했다(§14.1). 나머지는 사람 검토 전까지 잠정이다.
+
+### 17.4 합성 샘플의 LLM 경로 (실제 모델 결과 아님)
+
+`experiments/sample.yaml`은 `llm-direct-mock`과 `llm-spec-author-mock`을 포함한다. 이 둘은 `examples/llm/`의 **합성 응답**(rule-ref 출력에 일부러 넣은 오류: 필드 누락, OCSF에 없는 이름, 잘못된 activity, 코드 블록 감싸기, 깨진 JSON, 명세의 잘못된 경로)을 재생한다. 보고서는 이 매퍼들에 "replay of SYNTHETIC fixtures: not a model result"를 붙인다. 샘플에서 `llm-direct-mock` Field F1 0.716, 깨진 JSON 7건이 실패로 집계된다. 이 수치는 채점과 실패 집계 경로가 동작한다는 확인일 뿐이다.
+
+### 17.5 비용과 호출
+
+이번 작업에서 실제 LLM API 호출은 0건, 비용은 $0이다. opt-in 실호출은 `SIEM_BENCH_LLM_LIVE=1`, 호출 수·입력 토큰·출력 토큰·USD 상한과 단가가 모두 있어야 시작되고, 상한을 넘을 수 있는 호출은 보내기 전에 거부되어 실행이 멈춘다. §12.1의 v0.3 추정($611)은 그대로이며 파일럿 측정 후 갱신한다.
+

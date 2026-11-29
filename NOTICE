@@ -45,12 +45,37 @@ OTRF Security-Datasets, https://github.com/OTRF/Security-Datasets
   redistribute OTRF records or records derived from their values. Files are
   downloaded to data/ (git-ignored) and verified by SHA-256.
 
+SigmaHQ rules, https://github.com/SigmaHQ/sigma
+  Release r2026-07-01, commit 552f3fee420ef232a8e5790c4fae591847e32347.
+  Detection Rule License (DRL) 1.1. The rules are NOT included: only their
+  paths and SHA-256 hashes are (specs/sigma/sigmahq-rules.json). They are
+  downloaded by `siem-bench fetch-sigma` to data/sigma/ (git-ignored).
+  Reports name rules by their id, title and path, which credits the rule
+  authors as DRL-1.1 asks when results are shared.
+
 ------------------------------------------------------------------------
-3. Synthetic sample data (included, original work)
+3. Python dependencies (NOT included; installed from PyPI / GitHub by uv)
+------------------------------------------------------------------------
+pySigma (LGPL-2.1), pySigma-pipeline-sysmon and pySigma-pipeline-windows
+(LGPL-2.1-only), pySigma-pipeline-ocsf (MIT; installed from commit
+3a84aec8723431341ab4d6f082e4fade33289960), and, in the dev group only,
+pySigma-backend-sqlite (LGPL-3.0-only) and the anthropic SDK (Apache-2.0;
+also the optional `llm` extra). siem-bench
+uses them as unmodified, separately installed libraries.
+
+------------------------------------------------------------------------
+4. Synthetic data (included, original work)
 ------------------------------------------------------------------------
 examples/sample/*.jsonl and tests/fixtures/* are synthetic records written
 for this project. They imitate the field layout of OTRF records but contain
 no values copied from any dataset. Host names use the reserved example.test
 domain and addresses come from documentation ranges (RFC 5737, RFC 3849).
+
+examples/sigma/*.yml are synthetic Sigma-format rules written for this
+project (not SigmaHQ rules).
+
+examples/llm/*.jsonl are synthetic "recorded LLM responses" produced by
+scripts/make_mock_llm_fixtures.py from the rule-ref mapping with labelled
+perturbations. They are not outputs of any language model.
 
 MITRE ATT&CK® is a registered trademark of The MITRE Corporation.

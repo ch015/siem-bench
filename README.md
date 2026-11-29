@@ -1,6 +1,6 @@
 # siem-bench
 
-> **상태: v0.1 (pre-alpha).** 매핑 정확도와 정보 손실 측정이 동작한다. Sigma 탐지 영향(v0.2)과 LLM 매퍼(v0.3)는 아직 없다. 정답은 아직 사람이 검토하지 않은 **silver**다. 무엇이 되고 안 되는지는 [아래](#v01에서-되는-것과-안-되는-것)에 있다. 설계는 [DESIGN.md](DESIGN.md)에 있다.
+> **상태: v0.2 (pre-alpha).** 매핑 정확도·정보 손실 측정과 **Sigma 탐지 영향 분해**(실제 OTRF 데이터와 고정된 SigmaHQ 규칙으로 실행함)가 동작한다. **LLM 매퍼는 인터페이스와 오프라인 재생 경로만 있고, 실제 모델 결과는 없다.** 정답은 아직 사람이 검토하지 않은 **silver**다. 무엇이 되고 안 되는지는 [아래](#v02에서-되는-것과-안-되는-것)에 있다. 설계는 [DESIGN.md](DESIGN.md)에 있다.
 
 **siem-bench**는 보안 로그를 [OCSF](https://github.com/ocsf/ocsf-schema)로 정규화하는 과정을 측정하는 공개 연구 벤치마크다. 측정 대상은 세 가지다.
 
@@ -29,18 +29,25 @@ uv run siem-bench run experiments/sample.yaml --out results/sample   # 합성 �
 cat results/sample/report.md
 ```
 
-샘플 실행은 `results/sample/`에 `report.json`(같은 입력이면 바이트 단위로 같음), `report.md`, `manifest.json`(run_id, 실행 시각, 환경, git 커밋과 작업 트리 변경 여부), `gold.jsonl`, 매퍼별 출력 `outputs.<mapper>.jsonl`을 쓴다. `--out`을 빼면 `results/<실험 이름>/<run_id>/`에 쓴다. `results/`는 git에서 제외된다. `report.json`에는 결과를 만든 입력의 지문(include를 펼친 명세, 매퍼 매핑 파일, 벤더링 스키마, `uv.lock`)이 들어 있다.
+샘플 실행은 매퍼 4종(`rule-ref`, `unmapped-baseline`, 그리고 **합성 응답을 재생하는** `llm-direct-mock`, `llm-spec-author-mock`)과 합성 Sigma 규칙 12개(`examples/sigma/`)로 정확도·손실·탐지 영향을 모두 계산한다. `results/sample/`에 `report.json`(같은 입력이면 바이트 단위로 같음), `report.md`, `manifest.json`(run_id, 실행 시각, 환경, git 커밋과 작업 트리 변경 여부), `gold.jsonl`, 매퍼별 출력 `outputs.<mapper>.jsonl`, 탐지 상세 `detection.json`, 사람 검토용 빈 양식 `review-gained-alerts.csv`를 쓴다. `--out`을 빼면 `results/<실험 이름>/<run_id>/`에 쓴다. `results/`는 git에서 제외된다. `report.json`에는 결과를 만든 입력의 지문(include를 펼친 명세, 매퍼 매핑 파일, 벤더링 스키마, `uv.lock`)이 들어 있다.
 
 실험 파일 안의 상대 경로는 그 파일의 위치를 기준으로 풀린다. 그래서 다른 디렉터리에서 `uv run --project <저장소> siem-bench run <저장소>/experiments/sample.yaml --out <어디든>`으로도 실행된다.
 
 ### 실제 데이터로 실행 (선택, 네트워크 필요)
 
 ```bash
-uv run siem-bench fetch --experiment experiments/v0.1-rule.yaml   # 실험이 쓰는 OTRF zip 12개만 받아 SHA-256 검증 (data/, git 제외)
+# v0.1: 정확도와 손실 (OTRF zip 12개, 레코드 유형·데이터셋당 200건 표본)
+uv run siem-bench fetch --experiment experiments/v0.1-rule.yaml   # 실험이 쓰는 OTRF zip만 받아 SHA-256 검증 (data/, git 제외)
 uv run siem-bench run experiments/v0.1-rule.yaml --out results/v0.1-rule
+
+# v0.2: 탐지 영향 (같은 12개 데이터셋 전체 레코드 + SigmaHQ r2026-07-01 Windows 규칙)
+uv run siem-bench fetch --experiment experiments/v0.2-detect.yaml
+uv run siem-bench fetch-sigma                                      # SigmaHQ 규칙 2,403개, 파일마다 SHA-256 검증 (data/sigma/, git 제외)
+uv run siem-bench run experiments/v0.2-detect.yaml --out results/v0.2-detect   # 이 기기(Apple Silicon)에서 약 11분
+uv run siem-bench crosscheck-sqlite --experiment experiments/v0.2-detect.yaml    # 평가기를 pySigma SQLite 백엔드와 대조(약 4분)
 ```
 
-`fetch`는 `specs/datasets/otrf-atomic-windows.yaml`에 고정된 커밋과 SHA-256으로 받고, 체크섬이 다르면 실패한다. 받은 파일은 저장소 안 경로 그대로 `data/raw/<레지스트리>/` 아래에 두므로 이름이 같은 파일끼리 덮어쓰지 않는다. 모두 받은 뒤 다시 검증한다. 데이터셋 선택은 고정된 분할 파일(`specs/splits/otrf-atomic-windows.json`)의 dev 분할에서 전술별 층화로 12개다. 테스트와 샘플 실행은 이 단계를 쓰지 않는다.
+`fetch`는 `specs/datasets/otrf-atomic-windows.yaml`에 고정된 커밋과 SHA-256으로 받고, 체크섬이 다르면 실패한다. 받은 파일은 저장소 안 경로 그대로 `data/raw/<레지스트리>/` 아래에 두므로 이름이 같은 파일끼리 덮어쓰지 않는다. 모두 받은 뒤 다시 검증한다. 데이터셋 선택은 고정된 분할 파일(`specs/splits/otrf-atomic-windows.json`)의 dev 분할에서 전술별 층화로 12개다. `fetch-sigma`는 `specs/sigma/sigmahq.yaml`(릴리스 `r2026-07-01`, 커밋 `552f3fee`)의 소스 아카이브를 받아 `specs/sigma/sigmahq-rules.json`에 적힌 파일만 꺼내고 각각의 SHA-256을 검사한다. 규칙(DRL-1.1)은 저장소에 넣지 않는다. 테스트와 샘플 실행은 이 단계들을 쓰지 않는다.
 
 ### 그 밖의 명령
 
@@ -52,32 +59,35 @@ uv run siem-bench run experiments/v0.1-rule.yaml --out results/v0.1-rule
 | `siem-bench splits [--write FILE]` | 시뮬레이션 그룹 단위 dev/test 분할 출력 또는 고정 파일 작성 |
 | `siem-bench fetch --split dev --select N` | 고정 분할에서 전술별 층화로 N개를 골라 받기 |
 | `siem-bench profile [--input FILE.jsonl]` | 이벤트 유형 분포 집계 |
+| `siem-bench fetch-sigma` | 고정된 SigmaHQ 규칙을 받아 파일별 SHA-256 검증 (네트워크) |
+| `siem-bench crosscheck-sqlite --experiment FILE` | native 경보를 자체 평가기와 pySigma-backend-sqlite로 각각 계산해 비교 |
+| `siem-bench review-form --experiment FILE --out F.csv` | 정답 사람 검토용 빈 양식 내보내기 ([docs/review-procedure.md](docs/review-procedure.md)) |
+| `siem-bench review-summary F.csv ...` | 채운 검토 양식의 판정 집계 |
 
-## v0.1에서 되는 것과 안 되는 것
+## v0.2에서 되는 것과 안 되는 것
+
+"된다"는 실제 데이터와 실제 도구로 끝까지 한 번 실행해 결과를 얻었다는 뜻이다. 실행한 명령과 결과는 [DESIGN.md §17](DESIGN.md#17-v02-구현-현황과-실측)에 있다.
 
 **되는 것**
 
-- OCSF 1.10.0 스키마(core + host 프로파일 + windows 확장, 클래스 88개 전부) 고정, 실행 시 해시 검사, 자체 검증기
-- OTRF Security-Datasets 레코드(네 가지 수집기 형식)를 G0로 바꾸는 어댑터. 수집기가 붙인 필드는 분리한다
-- 이벤트 유형 6종의 G1 정답 명세: Sysmon 1/3/11/13, Security 4624/4688
-- 매퍼 2종: 규칙 기반 참조 매퍼 `rule-ref`, 하한 확인용 `unmapped-baseline`
-- 지표: Field F1(경로+값, 경로만, 유형별 macro), Class/Activity Accuracy, Schema Validity, Hallucinated Attribute Rate, Unsupported Value Rate, Source Field / Queryable Coverage, Weighted Retention(unmapped 점수 0/0.5/1, tier 동일 가중 병기), Critical Field Loss(표현 가능한 tier-1 기준)와 Tier-1 Unrepresentable Rate, 데이터셋 단위 클러스터 부트스트랩 95% CI. 값은 스키마 타입으로 바꾼 뒤 비교한다
-- 체크섬 검증 다운로드, 시뮬레이션 그룹 단위로 고정된 분할, 결과 지문이 들어간 결정론적 보고서, 손으로 쓴 골든 파일을 포함한 오프라인 테스트, CI(액션은 커밋 SHA로 고정)
+- (v0.1) OCSF 1.10.0 스키마(core + host 프로파일 + windows 확장, 클래스 88개) 고정과 해시 검사, 자체 검증기. OTRF 레코드(네 가지 수집기 형식) → G0 어댑터. 이벤트 유형 6종(Sysmon 1/3/11/13, Security 4624/4688)의 G1 정답 명세. `rule-ref`, `unmapped-baseline`. Field F1 등 정확도·손실 지표와 데이터셋 클러스터 부트스트랩 CI. 체크섬 검증 다운로드, 고정 분할, 결정론적 보고서
+- **Sigma 탐지 영향(v0.2)**: SigmaHQ `r2026-07-01`(커밋 고정, 파일별 SHA-256)의 Windows 규칙을 범위·상태·단일 이벤트 조건으로 고르고, 원본(G0)·정답 정렬(G1)·공식 OCSF 파이프라인(`pySigma-pipeline-ocsf`)·매퍼 출력 네 가지에 같은 규칙을 적용한다. Δ_schema / Δ_pipeline / Δ_mapper를 Lost와 Gained로 따로 내고, 원인을 필드 단위로 분해한다. Rule Convertibility, 규칙 단위 보존율, 수식어 사용 빈도를 보고한다. **실제 OTRF 데이터(12개 데이터셋, 27,903건)와 규칙 1,528개로 실행했다**. 경보는 native 145 / G1 정렬 177 / 공식 OCSF 파이프라인 453건이었고, 공식 파이프라인(커밋 `3a84aec8`)의 결함 두 가지(Security 4624에 없는 `type_uid` 3002001을 붙임, registry 규칙의 `Image`를 클래스에 없는 `reg_key.path`로 바꿈)가 Δ_pipeline의 대부분을 설명했다(silver 정답 기준 잠정 수치, [DESIGN.md §17.3](DESIGN.md#173-v02-실측-결과-참고용-silver-정답-기준))
+- 평가기 교차 검증: 같은 규칙을 공식 `pySigma-backend-sqlite`로 SQL로 바꿔 돌린 결과와 비교한다. 실제 데이터 실행에서 native 경보 145건이 완전히 일치했다
+- **LLM 매퍼 코드 경로(v0.3 준비)**: `llm-direct`(이벤트마다 OCSF JSON 생성), `llm-spec-author`(유형마다 매핑 명세 작성 → 결정론적 실행), 클래스 힌트 on/off, 요청 키 캐시와 재생, 호출 수·토큰·비용 상한, opt-in Anthropic 공급자(공식 SDK). 테스트와 샘플은 **합성 응답 재생**으로 돈다
+- 사람 검토 도구: 정답 검토 양식 내보내기와 집계(`review-form`, `review-summary`), Gained 경보 검토 양식(실행마다 생성), 절차 문서([docs/review-procedure.md](docs/review-procedure.md))
 
 **안 되는 것 (아직)**
 
-- **사람이 검토한 정답이 없다.** 모든 정답은 G1 명세에서 생성한 silver다. 또 `rule-ref`와 G1 명세를 같은 작성자가 썼다. 그래서 v0.1의 점수는 채점기가 동작한다는 확인일 뿐이고, 매퍼 품질의 증거가 아니다
-- Sigma 규칙 평가와 탐지 영향(Δ_schema / Δ_pipeline / Δ_mapper): v0.2
-- LLM 매퍼, 비용·지연·재현성 지표: v0.3
-- tier-1 필드를 Sigma 규칙에서 자동 계산하기: v0.2. 현재 tier는 손으로 매긴 잠정값이다
-- ocsf-server와 JSON Schema로 교차 검증, 커밋에서 스키마 직접 컴파일
-- Loss Taxonomy의 truncated / coerced / merged 판정, 와일드 클러스터 부트스트랩, 구조 변형 선택
-- OTRF 이외 소스(Splunk attack_data, EVTX 직접 파싱, Linux, CloudTrail)
-- test/held-out 분할의 비공개 정답 저장소
+- **실제 LLM 결과가 없다.** 유료 API를 한 번도 부르지 않았다. 보고서의 `llm-direct-mock`, `llm-spec-author-mock` 수치는 `scripts/make_mock_llm_fixtures.py`가 rule-ref 출력을 일부러 망가뜨려 만든 **합성 응답**의 점수이고, 어떤 모델의 성능도 아니다. 실호출 구성 예시는 `experiments/llm-live.example.yaml`(실행하지 않음)
+- **사람이 검토한 정답이 없다.** 정답은 모두 G1 명세에서 생성한 silver다. `rule-ref`와 G1 명세도 같은 작성자가 썼다. 검토 도구와 절차는 있지만 검토는 하지 않았다(사람이 해야 하는 일). 그래서 점수는 채점기와 분해 절차가 동작한다는 확인이지, 매퍼나 파이프라인 품질의 확정된 증거가 아니다
+- Gained 경보의 원인 판정(정답 오류 / 매퍼가 파이프라인 경로에 맞춤 / 우연): 양식만 있고 미판정
+- Δ_pipeline Lost의 원인은 치환 검증이 아니라 후보 목록이다(DESIGN §8.2). Δ_schema Lost는 단일 필드 치환만 한다
+- C0 구성 비교, Splunk attack_data, EVTX-ATTACK-SAMPLES, `regression_data`, Technique Recall(공격 구간 레이블): 안 됨
+- tier-1 필드를 Sigma 규칙에서 자동 계산하기: 안 됨(수식어·필드 사용 빈도는 보고하지만 tier에 반영하지 않음)
+- 외부 매퍼(Matryoshka 등), 오픈 가중치 모델, k=3 반복, 사전 등록(`docs/prereg.md`): 안 됨
+- ocsf-server와 JSON Schema로 교차 검증, 커밋에서 스키마 직접 컴파일, test/held-out 비공개 정답 저장소: 안 됨
 
-전체 목록은 [DESIGN.md §16](DESIGN.md#16-v01-구현-현황과-설계-차이)에 있다.
-
-비밀값은 필요 없다. v0.1에는 외부 API 호출이 없어서 `.env`가 필요 없다(`.env`는 `.gitignore`에 있다).
+비밀값은 필요 없다. 테스트, 샘플, 실제 데이터 실행 모두 키 없이 돈다. `.env_template`에는 opt-in 실호출용 변수 이름만 있고, siem-bench는 `.env`를 읽지 않는다(`.env`는 `.gitignore`에 있다). CI는 `SIEM_BENCH_LLM_LIVE=0`으로 돌고 비밀값을 쓰지 않는다.
 
 ## 측정 방식 (요약)
 
@@ -96,7 +106,7 @@ uv run siem-bench run experiments/v0.1-rule.yaml --out results/v0.1-rule
 
 ## 데이터와 표준
 
-siem-bench는 공개 데이터와 공개 표준만 사용한다. **현재 방침은 원본 로그와 Sigma 규칙을 이 저장소에 재배포하지 않는 것이다.** 고정된 커밋과 해시로 사용자 환경에 내려받는다. 원본 값을 담은 레코드 단위 정답(dev 분할, MIT/Apache 출처)을 공개할지는 v0.2에 다시 검토한다.
+siem-bench는 공개 데이터와 공개 표준만 사용한다. **현재 방침은 원본 로그와 Sigma 규칙을 이 저장소에 재배포하지 않는 것이다.** 고정된 커밋과 해시로 사용자 환경에 내려받는다. 원본 값을 담은 레코드 단위 정답(dev 분할, MIT/Apache 출처)을 공개할지는 아직 정하지 않았다(v0.2에서도 공개하지 않음).
 
 LLM 학습 데이터 오염을 막기 위해 **보류(held-out) 유형의 명세와 참조 매핑, test 분할의 검토된 정답은 공개하지 않을 계획**이다(v0.1에는 아직 없다). 공개 명세 파일에는 canary 문자열(`specs/CANARY`)을 넣는다. 자세한 내용은 [DESIGN.md §4.4](DESIGN.md#44-라이선스-준수와-공개-정책)와 [§7.4](DESIGN.md#74-분할과-오염-대응-r2-개정)에 있다.
 
@@ -123,11 +133,12 @@ LLM 매퍼 실험(v0.3)의 비용은 공식 단가 기준으로 약 $611(54,000�
 
 | 경로 | 내용 |
 |---|---|
-| `src/siem_bench/` | 패키지: `adapters`(G0), `ocsf`(스키마, 검증), `mapping`(엔진, 변환), `gold`(G1, 생성기), `mappers`, `scoring`, `datasets`, `experiment.py`, `cli.py` |
-| `specs/` | 고정값: `ocsf/CONFIG`, `datasets/*.yaml`(레지스트리), `gold/dev/*.yaml`(G1), `CANARY` |
-| `experiments/` | 실행 구성 |
-| `examples/sample/` | 합성 샘플(직접 생성, 실제 데이터 아님) |
-| `scripts/` | 스키마 벤더링, 레지스트리 생성, 합성 샘플 생성(앞의 둘은 네트워크 필요) |
+| `src/siem_bench/` | 패키지: `adapters`(G0), `ocsf`(스키마, 검증), `mapping`(엔진, 변환), `gold`(G1, 생성기, 검토 양식), `mappers`(rule-ref, baseline, LLM), `llm`(공급자, 상한, 프롬프트), `detection`(Sigma 평가기, 파이프라인, 탐지 영향, SQLite 교차 검증), `scoring`, `datasets`, `experiment.py`, `cli.py` |
+| `specs/` | 고정값: `ocsf/CONFIG`, `datasets/*.yaml`(레지스트리), `gold/dev/*.yaml`(G1), `sigma/`(SigmaHQ 커밋과 파일 해시, 범위), `CANARY` |
+| `experiments/` | 실행 구성(`sample`, `v0.1-rule`, `v0.2-detect`, 실행하지 않는 `llm-live.example`) |
+| `examples/` | 합성 샘플 `sample/`, 합성 Sigma 규칙 `sigma/`, 합성 LLM 응답 `llm/`(모두 직접 생성, 실제 데이터나 모델 출력 아님) |
+| `docs/` | 사람 검토 절차 |
+| `scripts/` | 스키마 벤더링, 레지스트리·Sigma 해시 목록 생성(네트워크 필요), 합성 샘플·합성 LLM 응답 생성 |
 | `tests/` | 오프라인 테스트와 합성 픽스처 |
 
 ## 로드맵
@@ -135,9 +146,9 @@ LLM 매퍼 실험(v0.3)의 비용은 공식 단가 기준으로 약 $611(54,000�
 | 버전 | 내용 |
 |---|---|
 | v0.0 | 설계 확정 전 선행 과제: 관련 연구 조사, OCSF 파이프라인과 검증 도구 점검 |
-| **v0.1 (현재)** | Windows(Sysmon, Security) 어댑터, 분할(데이터셋 단위), 정답 명세, 규칙 기반 매퍼, 정확도와 손실 채점. 사람 검토 정답은 아직 없음 |
-| v0.2 | Sigma 평가기, 탐지 영향(Δ_schema / Δ_pipeline / Δ_mapper) |
-| v0.3 | 가설 사전 등록 후 LLM 매퍼와 외부 매퍼 평가, 비용·지연·재현성 지표 |
+| v0.1 | Windows(Sysmon, Security) 어댑터, 분할(데이터셋 단위), 정답 명세, 규칙 기반 매퍼, 정확도와 손실 채점 |
+| **v0.2 (현재)** | Sigma 평가기, 탐지 영향(Δ_schema / Δ_pipeline / Δ_mapper), LLM 매퍼 인터페이스와 오프라인 재생. 사람 검토 정답과 실제 LLM 결과는 아직 없음 |
+| v0.3 | 가설 사전 등록 후 LLM 매퍼(실호출)와 외부 매퍼 평가, 비용·지연·재현성 지표 |
 | v0.4 | Linux / CloudTrail 소스, 주석자 간 일치도 연구 |
 | v0.5 | 일반화(held-out 유형, 값 암기 민감도, 컷오프 이후 데이터), 오류 원인 분석 |
 | v0.6~v0.9 | 제출 형식과 비공개 분할 채점 절차, 보고서 도구, 실험실 안전 지침, 지표 동결 |
@@ -153,7 +164,7 @@ LLM 매퍼 실험(v0.3)의 비용은 공식 단가 기준으로 약 $611(54,000�
 - 라이선스가 없는 저장소의 내용은 복사하지 않는다.
 - 테스트 픽스처는 직접 만든 합성 데이터만 쓴다.
 
-`CONTRIBUTING.md`는 아직 없다(v0.2에 추가 예정).
+`CONTRIBUTING.md`는 아직 없다.
 
 ## 라이선스
 
