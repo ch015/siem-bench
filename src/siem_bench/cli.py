@@ -194,7 +194,17 @@ def cmd_crosscheck(args: argparse.Namespace) -> int:
     files, _ = load_rules(exp.detection, exp.data_dir)
     sel = rules_mod.select_rules(files, rules_mod.Scope.load(exp.detection["scope"]), [s.lower() for s in exp.detection.get("status", ["stable", "test"])])
     prep = impact.prepare(sel, load_schema(exp.ocsf_config), sorted({s.doc.class_uid for s in specs.values()}))
-    res = crosscheck.crosscheck(prep, events)
+    from siem_bench.gold.spec import generate
+    from siem_bench.ocsf import validate_event
+
+    schema = load_schema(exp.ocsf_config)
+    gold = {}
+    for e in events:
+        g, _ = generate(specs[e["type_key"]], e)
+        if not validate_event(g, schema):  # same exclusion as the runner
+            gold[e["uid"]] = g
+    events = [e for e in events if e["uid"] in gold]
+    res = crosscheck.crosscheck(prep, events, gold)
     text = jsonutil.dumps(res, indent=1)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)  # e.g. results/ in a fresh checkout (review J1)
