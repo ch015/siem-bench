@@ -50,7 +50,11 @@ LLM 학습 데이터 오염을 막기 위해 **test와 held-out 분할의 정답
 | [python-evtx](https://github.com/williballenthin/python-evtx) / [evtx (Rust)](https://github.com/omerbenamram/evtx) | EVTX 파싱 | Apache-2.0 / MIT 또는 Apache-2.0 |
 | [MITRE ATT&CK](https://github.com/mitre-attack/attack-stix-data) | 기법 레이블 | MITRE ATT&CK License |
 
-라이선스는 2026-11-29에 **저장소 단위로** 확인했다. 데이터셋 개별 파일의 예외 조건은 아직 확인하지 않았다. 확인한 항목과 미확인 항목은 [DESIGN.md §14](DESIGN.md#14-사실-확인-로그)에 있다.
+라이선스는 2026-11-29에 저장소 단위로 확인했고, OTRF 메타데이터 100개에는 별도 라이선스 언급이 없음을 확인했다. 개별 데이터 파일 안의 예외까지는 확인하지 않았다. 확인한 항목과 미확인 항목은 [DESIGN.md §14](DESIGN.md#14-사실-확인-로그)에 있다.
+
+> **OTRF 라이선스 주의**: OTRF Security-Datasets의 LICENSE 파일은 MIT지만(2021-08-02에 GPL-3.0에서 변경), README에는 아직 "License: GPL-3.0" 절이 있다. siem-bench는 OTRF 데이터를 GPL-3.0일 수도 있다고 보고, 원본과 원본 값이 든 파생 정답을 배포하지 않는다. 자세한 내용은 [DESIGN.md §4.1](DESIGN.md#41-원본-로그-데이터셋)에 있다.
+
+LLM 매퍼 실험(v0.3)의 비용은 공식 단가 기준으로 약 $611(54,000호출)로 추정한다. 이는 호출당 토큰을 가정한 추정치이며 파일럿 측정 후 갱신한다([DESIGN.md §12.1](DESIGN.md#121-llm-호출-수와-비용-추정-r3-금액-추정-추가)).
 
 ## 사용법 (계획, 아직 구현되지 않음)
 
