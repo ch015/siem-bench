@@ -25,20 +25,22 @@ git clone https://github.com/ch015/siem-bench.git
 cd siem-bench
 uv sync --locked                                   # 고정된 의존성 설치(uv.lock)
 uv run pytest                                      # 오프라인 테스트(합성 픽스처만 사용)
-uv run siem-bench run experiments/sample.yaml      # 합성 샘플로 전체 파이프라인 실행
+uv run siem-bench run experiments/sample.yaml --out results/sample   # 합성 샘플로 전체 파이프라인 실행
 cat results/sample/report.md
 ```
 
-샘플 실행은 `results/sample/`에 `report.json`(같은 입력이면 바이트 단위로 같음), `report.md`, `manifest.json`(실행 시각과 환경), `gold.jsonl`, 매퍼별 출력 `outputs.<mapper>.jsonl`을 쓴다. `results/`는 git에서 제외된다.
+샘플 실행은 `results/sample/`에 `report.json`(같은 입력이면 바이트 단위로 같음), `report.md`, `manifest.json`(run_id, 실행 시각, 환경, git 커밋과 작업 트리 변경 여부), `gold.jsonl`, 매퍼별 출력 `outputs.<mapper>.jsonl`을 쓴다. `--out`을 빼면 `results/<실험 이름>/<run_id>/`에 쓴다. `results/`는 git에서 제외된다. `report.json`에는 결과를 만든 입력의 지문(include를 펼친 명세, 매퍼 매핑 파일, 벤더링 스키마, `uv.lock`)이 들어 있다.
+
+실험 파일 안의 상대 경로는 그 파일의 위치를 기준으로 풀린다. 그래서 다른 디렉터리에서 `uv run --project <저장소> siem-bench run <저장소>/experiments/sample.yaml --out <어디든>`으로도 실행된다.
 
 ### 실제 데이터로 실행 (선택, 네트워크 필요)
 
 ```bash
-uv run siem-bench fetch --split dev --limit 12     # OTRF zip 12개를 받아 SHA-256 검증 (data/, git 제외)
-uv run siem-bench run experiments/v0.1-rule.yaml
+uv run siem-bench fetch --experiment experiments/v0.1-rule.yaml   # 실험이 쓰는 OTRF zip 12개만 받아 SHA-256 검증 (data/, git 제외)
+uv run siem-bench run experiments/v0.1-rule.yaml --out results/v0.1-rule
 ```
 
-`fetch`는 `specs/datasets/otrf-atomic-windows.yaml`에 고정된 커밋과 SHA-256으로 받고, 체크섬이 다르면 실패한다. 테스트와 샘플 실행은 이 단계를 쓰지 않는다.
+`fetch`는 `specs/datasets/otrf-atomic-windows.yaml`에 고정된 커밋과 SHA-256으로 받고, 체크섬이 다르면 실패한다. 받은 파일은 저장소 안 경로 그대로 `data/raw/<레지스트리>/` 아래에 두므로 이름이 같은 파일끼리 덮어쓰지 않는다. 모두 받은 뒤 다시 검증한다. 데이터셋 선택은 고정된 분할 파일(`specs/splits/otrf-atomic-windows.json`)의 dev 분할에서 전술별 층화로 12개다. 테스트와 샘플 실행은 이 단계를 쓰지 않는다.
 
 ### 그 밖의 명령
 
@@ -46,20 +48,21 @@ uv run siem-bench run experiments/v0.1-rule.yaml
 |---|---|
 | `siem-bench lint-specs` | G1 명세를 고정 스키마로 검사 |
 | `siem-bench map --input FILE.jsonl [--mapper rule-ref]` | OTRF 형식 JSONL을 OCSF JSONL로 변환해 출력 |
-| `siem-bench validate --input FILE.jsonl` | OCSF JSONL을 스키마(C1)로 검증 |
-| `siem-bench splits` | 데이터셋 단위 dev/test 분할 출력 |
+| `siem-bench validate --input FILE.jsonl` | OCSF JSONL을 스키마(C1)로 검증. 출력이 없는(`"ocsf": null`) 행은 `skipped`로 따로 센다 |
+| `siem-bench splits [--write FILE]` | 시뮬레이션 그룹 단위 dev/test 분할 출력 또는 고정 파일 작성 |
+| `siem-bench fetch --split dev --select N` | 고정 분할에서 전술별 층화로 N개를 골라 받기 |
 | `siem-bench profile [--input FILE.jsonl]` | 이벤트 유형 분포 집계 |
 
 ## v0.1에서 되는 것과 안 되는 것
 
 **되는 것**
 
-- OCSF 1.10.0 스키마 부분집합(core + host 프로파일 + windows 확장) 고정과 자체 검증기
+- OCSF 1.10.0 스키마(core + host 프로파일 + windows 확장, 클래스 88개 전부) 고정, 실행 시 해시 검사, 자체 검증기
 - OTRF Security-Datasets 레코드(네 가지 수집기 형식)를 G0로 바꾸는 어댑터. 수집기가 붙인 필드는 분리한다
 - 이벤트 유형 6종의 G1 정답 명세: Sysmon 1/3/11/13, Security 4624/4688
 - 매퍼 2종: 규칙 기반 참조 매퍼 `rule-ref`, 하한 확인용 `unmapped-baseline`
-- 지표: Field F1(경로+값, 경로만), Class/Activity Accuracy, Schema Validity, Hallucinated Attribute Rate, Unsupported Value Rate, Source Field / Queryable Coverage, Weighted Retention, Critical Field Loss, 데이터셋 단위 클러스터 부트스트랩 95% CI
-- 체크섬 검증 다운로드, 데이터셋 단위 분할, 결정론적 보고서, 오프라인 테스트, CI
+- 지표: Field F1(경로+값, 경로만, 유형별 macro), Class/Activity Accuracy, Schema Validity, Hallucinated Attribute Rate, Unsupported Value Rate, Source Field / Queryable Coverage, Weighted Retention(unmapped 점수 0/0.5/1, tier 동일 가중 병기), Critical Field Loss(표현 가능한 tier-1 기준)와 Tier-1 Unrepresentable Rate, 데이터셋 단위 클러스터 부트스트랩 95% CI. 값은 스키마 타입으로 바꾼 뒤 비교한다
+- 체크섬 검증 다운로드, 시뮬레이션 그룹 단위로 고정된 분할, 결과 지문이 들어간 결정론적 보고서, 손으로 쓴 골든 파일을 포함한 오프라인 테스트, CI(액션은 커밋 SHA로 고정)
 
 **안 되는 것 (아직)**
 
@@ -103,7 +106,7 @@ LLM 학습 데이터 오염을 막기 위해 **보류(held-out) 유형의 명세
 | [Splunk attack_data](https://github.com/splunk/attack_data) | 원본 로그(2차, Windows 로그 파일만 허용 목록으로) | Apache-2.0 |
 | [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES) | 원본 EVTX(로컬 전용) | GPL-3.0 |
 | [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) | 공격 절차 참조 | MIT |
-| [OCSF schema](https://github.com/ocsf/ocsf-schema) | 대상 스키마(부분집합을 포함, [NOTICE](NOTICE)) | Apache-2.0 |
+| [OCSF schema](https://github.com/ocsf/ocsf-schema) | 대상 스키마(설명을 지운 컴파일본을 포함, [NOTICE](NOTICE)) | Apache-2.0 |
 | [SigmaHQ rules](https://github.com/SigmaHQ/sigma) | 탐지 규칙 | Detection Rule License 1.1 |
 | [pySigma](https://github.com/SigmaHQ/pySigma) | 규칙 파싱 | LGPL-2.1 |
 | [pySigma-pipeline-ocsf](https://github.com/SigmaHQ/pySigma-pipeline-ocsf) | Sigma → OCSF 주 참조 파이프라인 | MIT |

@@ -1,7 +1,7 @@
 # siem-bench 설계 문서 (DESIGN.md)
 
-- 상태: **r4, v0.1 구현됨**. 독립 검토를 반영한 개정판(r2), 미확인 항목 보강(r3)에 이어 v0.1을 구현하면서 드러난 사실과 설계 차이를 반영했다(r4). 구현된 것과 안 된 것은 **§16**에 정리했다.
-- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3, r4)
+- 상태: **r5, v0.1 구현됨**. 독립 검토를 반영한 개정판(r2), 미확인 항목 보강(r3), v0.1 구현(r4)에 이어 v0.1 구현 독립 검토의 지적을 반영했다(r5). 구현된 것과 안 된 것은 **§16**에 정리했다.
+- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3, r4, r5)
 - 라이선스: MIT (본 저장소의 코드와 문서. 외부 데이터와 규칙은 각자의 라이선스를 따른다. §4 참조)
 
 > **사실 확인 표기 규칙**
@@ -330,7 +330,7 @@ tier-1은 규칙 집합에서 자동으로 계산한다. **v0.1 구현에서는 
 - 타임스탬프: OCSF `timestamp_t`인 epoch ms(UTC) 정수로 비교한다. EVTX `SystemTime`은 100ns 정밀도이므로 ms로 바꾸면 정밀도 손실이 생긴다. 이 손실은 Loss Taxonomy의 `coerced(precision)`로 기록한다. `*_dt` 속성은 datetime 프로파일을 켠 구성(C1+dt)에서만 채점한다.
 - enum: `*_id` 정수를 기준으로 비교한다. 캡션 문자열은 별도 지표(Caption Consistency)로 본다.
 - 문자열: 앞뒤 공백 제거. 대소문자는 기본으로 구분하고, 명세가 지정한 필드(예: Windows 경로)만 무시한다.
-- 숫자: 스키마 타입으로 바꾼 뒤 비교한다. 바꿀 수 없으면 오답이다.
+- 숫자: 스키마 타입으로 바꾼 뒤 비교한다. 바꿀 수 없으면 오답이다. **구현(r5)**: 값마다 스키마 기본 타입으로 바꾼 태그 값(`("i", 443)`, `("s", "x")`, `("b", True)`)으로 비교한다. 그래서 정수 속성의 `"443"`과 `443`은 같고, `True`와 `1`은 다르며, 바꿀 수 없는 값은 어떤 값과도 같지 않다. 배열 경로의 대안 비교는 `[]`를 뺀 기본 경로로 한다.
 - 메타데이터 필드(`metadata.product`, `metadata.uid` 등)는 별도로 집계하고 기본 F1에서 뺀다.
 
 ### 6.2 매핑 정확도 (RQ1)
@@ -345,7 +345,7 @@ tier-1은 규칙 집합에서 자동으로 계산한다. **v0.1 구현에서는 
 | **Structural F1 (path-only)** | 값을 무시하고 경로 집합만 비교 |
 | **Schema Validity Rate** | 선택된 구성의 스키마 검증(필수 속성, 타입, enum 범위, 객체 구조)을 통과한 레코드 비율. 위반 유형별 집계 |
 | **Parse Failure Rate** | 유효한 JSON 객체를 내지 못한 비율 |
-| **Hallucinated Attribute Rate** | 출력 경로 중 선택된 구성의 스키마에 없는 경로의 비율 |
+| **Hallucinated Attribute Rate** | 출력 경로 중 선택된 구성의 스키마에 없는 경로의 비율. 분모는 free-form 속성(`unmapped`, `json_t`) 아래의 leaf를 뺀 출력 leaf 수다(r5). `unmapped`에 많이 넣어 비율을 낮출 수 없다 |
 | **Unsupported Value Rate** | 출력 값 중 원본에서 유도할 수 없는 값의 비율. supported 판정: (1) G0의 값과 정규화 후 정확히 일치, (2) 명세에 정의된 변환으로 만들 수 있는 값, (3) 스키마 상수(enum, 메타데이터), (4) **길이 4자 이상**이면서 원본 값 안에서 **토큰 경계**(경로 구분자, 공백, 구두점)에 맞춰 나타나는 부분 문자열. 숫자는 정확히 일치해야 한다. 4자 미만 문자열은 (1)~(3)으로만 판정한다. 수집기 필드(`collector.*`)는 G0 판정 대상이 아니므로, 수집기 값에서 만든 출력 값(예: `@timestamp`로 채운 `time`)은 정답에 같은 값이 없으면 unsupported로 센다(v0.1 실측에서 unmapped-baseline의 unsupported 0.292가 이 경우다) |
 
 ### 6.3 정보 손실 (RQ2)
@@ -355,7 +355,7 @@ G0 레코드 s의 판정 대상 leaf 필드 집합을 F(s)라 한다(`collector.
 - `queryable`: f에 대한 정답 경로(또는 경로별 대안) 중 하나에 **정규화한 원본 값과 같은 값**이 있다. 값만 같고 경로가 다르면 queryable이 아니다(흔한 값의 우연 일치 방지).
 - `unmapped`: 출력의 `unmapped` 객체 안에 f의 원본 필드명(또는 그 경로)으로 같은 값이 있다.
 - `raw_only`: `raw_data`, `message` 등 문자열 안에만 값이 나타난다.
-- `misplaced`: 다른 OCSF 경로에 값이 있다(queryable도 unmapped도 아님).
+- `misplaced`: 다른 OCSF 경로에 값이 있다(queryable도 unmapped도 아님). **우연 일치 배제(r5)**: 분류·메타데이터 경로(`class_uid`, `category_uid`, `activity_id`, `type_uid`, `severity_id`, `status_id`, `metadata.*`), 명세의 상수 경로(`const`, `const_if_parent`, `unscored`), 그리고 정답 쌍과 같은 출력 쌍(다른 필드가 제자리에 놓인 것)은 증거로 쓰지 않는다. 값은 타입 태그로 비교하고, 불리언, 정수 0과 1, 4자 미만 문자열은 후보에서 뺀다. v0.1 구현 검토 시점 코드로 실데이터 12개를 채점하면 misplaced가 5,638건이었고, 같은 12개에서 r5 코드로는 555건이다. 남은 것의 대부분은 사용자 문자열을 나누지 않은 경우처럼 실제 배치 오류다.
 - `lost`: 어디에도 없다.
 
 | 지표 | 정의 |
@@ -363,7 +363,9 @@ G0 레코드 s의 판정 대상 leaf 필드 집합을 F(s)라 한다(`collector.
 | **Source Field Coverage** | (queryable + unmapped) / \|F\| |
 | **Queryable Coverage** | queryable / \|F\| |
 | **Weighted Retention** | Σ_f w(f)·(1·[queryable] + 0.5·[unmapped]) / Σ_f w(f). w는 §5.4 가중치. unmapped의 0.5는 민감도 분석 대상(0, 0.5, 1 병기) |
-| **Critical Field Loss Rate** | tier-1 필드 중 queryable이 아닌 비율 |
+| **Critical Field Loss Rate** | 선택된 구성으로 **표현할 수 있는**(명세 판정이 `map`인) tier-1 필드 중 queryable이 아닌 비율(r5). 매퍼 오류만 잰다 |
+| **Tier-1 Unrepresentable Rate** | tier-1 필드 중 명세 판정이 `unmapped`인(구성에 맞는 속성이 없는) 비율. 구성 한계를 따로 보고한다(r5) |
+| **민감도 지표** | `weighted_retention_unmapped_0`, `weighted_retention_unmapped_1`(unmapped 점수 0과 1), `equal_weight_retention`(tier 동일 가중), `field_f1_macro_by_type`(유형별 F1의 단순 평균)을 함께 보고한다(r5) |
 | **Loss Taxonomy** | lost / raw_only / misplaced / truncated / coerced(type, precision) / merged 건수 |
 
 `raw_data`에 원본 전체를 넣어 coverage를 부풀리는 것을 막기 위해 `raw_only`는 coverage에 넣지 않고 따로 보고한다. v0.1 구현은 `truncated`, `coerced`, `merged`를 판정하지 않는다(§16).
@@ -468,7 +470,9 @@ RunContext = { ocsf_config: "C1", class_hint: list[int] | None, ... }
 
 ### 7.4 분할과 오염 대응 (r2 개정)
 
-**분할 단위는 데이터셋(zip 또는 데이터셋 YAML 하나)**이다. 같은 데이터셋(같은 호스트, 세션, GUID)의 레코드는 같은 분할에 들어간다.
+**분할 단위는 시뮬레이션 그룹**이다(r5 정정). OTRF 메타데이터 ID가 같은 zip(같은 시뮬레이션)과 파일 이름이 같은 zip(같은 실행의 host/network 캡처)을 union-find로 묶은 그룹 전체가 한 분할에 들어간다. 155개 zip은 106개 그룹이 된다. r4까지는 zip 단위라 같은 시뮬레이션이 dev와 test로 갈렸다.
+
+**배정은 그룹마다 독립적이다.** `sha256(seed:group) / 2^256 < test_fraction`이면 test다. 레지스트리에 데이터셋을 더해도 기존 배정은 바뀌지 않는다(r4의 순위 기반 배정은 바뀌었다). 결과는 `specs/splits/otrf-atomic-windows.json`에 레지스트리 SHA-256과 함께 고정하고, 실험은 이 파일을 읽는다. 레지스트리가 바뀌면 실험이 멈춘다. 현재 배정: dev 107, test 48(seed `siem-bench-v0.1`, test_fraction 0.3).
 
 | 분할 | 정의 | 공개 |
 |---|---|---|
@@ -476,7 +480,8 @@ RunContext = { ocsf_config: "C1", class_hint: list[int] | None, ... }
 | `test` | test 데이터셋 × 비보류 유형 | 비공개(SHA-256만 공개) |
 | `heldout` | test 데이터셋 × **보류 유형 H**. H 유형은 dev 어디에도 정답, 명세, 예시가 없다. dev 데이터셋 안의 H 유형 레코드는 레이블 없이 버린다 | 비공개 |
 
-- 분할 생성 스크립트와 시드를 공개한다. 비공개 분할의 레코드 목록은 해시만 공개한다.
+- 분할 생성 코드(`siem-bench splits --write`)와 시드를 공개한다. 비공개 분할의 레코드 목록은 해시만 공개한다.
+- 실험에 쓸 데이터셋 일부를 고를 때는 전술(경로 첫 부분)별로 층화해 시드로 돌아가며 고른다(`select`, r5). r4의 "정렬된 목록 앞 N개"는 한 전술에 치우쳤다.
 - **canary**: 프로젝트 고유 GUID를 하나 정해 공개 명세, 정답, 프롬프트 파일에 넣는다(v0.1에서 생성). 결과에 **canary 유도 탐침**(모델에 canary 문자열을 완성하게 하는 질의)을 포함한다. canary는 학습자가 필터링해야만 효과가 있고 일부 개발사는 필터링하지 않는다고 알려져 있다 ✅(검색 확인, §14). 그래서 **비공개 test가 주 대책이고 canary는 보조**다.
 - **결과표에 시점 기록**: 명세 공개일, 데이터 공개일(커밋 날짜), 각 모델의 학습 컷오프.
 - **값 암기 민감도 실험**(r1의 "섭동 세트"를 이름을 바꿈): 호스트명, 사용자명, 비탐지 관련 경로, IP, GUID를 일관되게 치환하고 필드 순서를 섞는다. **tier-1 필드 중 선택 규칙의 조건이 참조하는 값은 치환하지 않는다.** 치환 후 A_native가 바뀌지 않았는지 native 평가기로 확인하고, 바뀐 레코드는 실험에서 뺀다. 이 실험은 "값 암기"만 측정하며, 매핑 지식 자체의 오염은 측정하지 못한다는 것을 명시한다.
@@ -592,6 +597,8 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 ### 9.2 실행 매니페스트
 
 모든 실행은 `results/<run_id>/manifest.json`을 남긴다. 위 고정값 전부, 저장소 커밋(저장소 생성 후), 입력 파일 해시, 실행 명령, 시작/종료 시각, 호스트 정보(CPU/GPU), 누적 비용을 담는다. 보고서의 모든 수치는 run_id로 추적할 수 있어야 한다.
+
+**구현(r5)**: run_id는 실행마다 고유하다(UTC 시각 + 무작위 8자리). `--out`이 없으면 출력 디렉터리는 `results/<실험 이름>/<run_id>/`다. `report.json`의 `specs`는 include를 펼친 명세의 해시이고, `fingerprints`에 매퍼별 지문(매핑 파일 내용과 버전), 벤더링 스키마 SHA-256, `uv.lock` SHA-256이 있다. `manifest.json`의 `git`에는 커밋과 작업 트리 변경 여부(`dirty`)가 있다. 실행 전에 벤더링 스키마가 `specs/ocsf/CONFIG`의 해시와 같은지 검사한다.
 
 ### 9.3 결정론
 
@@ -833,18 +840,18 @@ v0.1 구현(2026-11-29)의 실제 범위다. 설계 본문과 다른 점은 여�
 
 | 항목 | 위치 | 비고 |
 |---|---|---|
-| OCSF 1.10.0 스키마 부분집합(C1/C0) 벤더링과 고정 | `src/siem_bench/ocsf/data/`, `specs/ocsf/CONFIG`, `scripts/vendor_ocsf_schema.py` | schema.ocsf.io export에서 필요한 클래스 8개와 객체 86개만 남김. Apache-2.0, NOTICE에 출처 |
+| OCSF 1.10.0 스키마 벤더링과 고정(C1/C0) | `src/siem_bench/ocsf/data/`, `specs/ocsf/CONFIG`, `scripts/vendor_ocsf_schema.py` | schema.ocsf.io export의 **클래스 88개 전부**와 객체 184개(r5. r4는 8개 클래스만 있어 다른 정당한 클래스를 `class_unknown`으로 처리했다). 설명은 지움. 실행 시 해시 검사. Apache-2.0, NOTICE에 출처 |
 | 자체 인스턴스 검증기(§8.4 방법 3) | `src/siem_bench/ocsf/validate.py` | 필수 속성, 미정의 경로, 타입, 정수 enum, 미선언 프로파일 |
 | OTRF 어댑터(G0) | `src/siem_bench/adapters/otrf.py` | 네 가지 레코드 형식(§4.1.1), `collector.*` 분리 |
 | 데이터셋 레지스트리와 체크섬 검증 다운로드 | `specs/datasets/otrf-atomic-windows.yaml`, `siem-bench fetch` | zip 155개 전부의 SHA-256. 데이터는 커밋하지 않음 |
 | 데이터 조사 명령 | `siem-bench profile` | §4.1.1 표를 재현 |
-| 데이터셋 단위 분할 | `siem-bench splits`, `src/siem_bench/splits.py` | dev/test 결정론적 배정. held-out 유형은 아직 정의만 있고 쓰이지 않음 |
+| 시뮬레이션 그룹 단위 분할과 고정 | `siem-bench splits --write`, `specs/splits/otrf-atomic-windows.json` | §7.4. held-out 유형은 아직 정의만 있고 쓰이지 않음 |
 | G1 명세 6종(dev, canary 포함) | `specs/gold/dev/` | Sysmon 1/3/11/13, Security 4624/4688. OTRF 해당 유형 레코드 전부에서 미판정 필드 0, 생성 정답의 스키마 위반 0을 확인(검사 시점 2026-11-29) |
 | 정답 생성기와 명세 lint | `src/siem_bench/gold/spec.py`, `siem-bench lint-specs` | |
 | 매퍼 2종 | `rule-ref`, `unmapped-baseline` | baseline은 지표 하한 확인용 |
 | 매핑 정확도와 손실 채점, 클러스터 부트스트랩 | `src/siem_bench/scoring/` | §6.2, §6.3 지표 대부분 |
-| 실행기, 보고서, 매니페스트 | `siem-bench run`, `report.json`/`report.md`/`manifest.json` | `report.json`은 같은 입력에서 바이트 단위로 같다(테스트로 확인) |
-| 합성 샘플과 오프라인 테스트 | `examples/sample/`, `tests/` | 테스트 45개, 네트워크 미사용 |
+| 실행기, 보고서, 매니페스트 | `siem-bench run`, `report.json`/`report.md`/`manifest.json` | `report.json`은 같은 입력에서 바이트 단위로 같다(테스트로 확인). 지문과 run_id는 §9.2. 스키마 검증에 실패한 정답 레코드는 채점에서 빼고 개수를 보고한다(§5.3, r5) |
+| 합성 샘플과 오프라인 테스트 | `examples/sample/`, `tests/` | 테스트 79개, 네트워크 미사용. 유형마다 손으로 쓴 정답·rule-ref 기대 출력 골든 파일(`tests/golden/`, r5) |
 | CI | `.github/workflows/ci.yml` | 비밀값 없음. Python 3.12/3.13/3.14 |
 
 ### 16.2 구현되지 않은 것 (v0.1 로드맵 대비)
@@ -862,18 +869,23 @@ v0.1 구현(2026-11-29)의 실제 범위다. 설계 본문과 다른 점은 여�
 | 와일드 클러스터 부트스트랩 | 안 됨 | 5~9 클러스터에서도 일반 부트스트랩 + `few_clusters` 표시 |
 | 구조 변형(structural variant) 선택 | 안 됨 | 경로별 대안(`alt`)만 구현 |
 | C0 구성 실행 비교 | 부분 | 스키마는 C0를 지원하지만 G1 명세가 C1 전용이라 C0 실행은 의미가 없다 |
+| 공개 원격 저장소 | 해당 없음 | 원격은 소유자 계정에 비공개로 있다. README의 clone URL은 공개 전까지 접근 권한이 있어야 동작한다 |
 | Sigma 평가, LLM 매퍼 | 범위 밖 | v0.2, v0.3 |
 
-### 16.3 v0.1 실측 결과 (참고용, silver 정답 기준)
+### 16.3 v0.1 실측 결과 (참고용, silver 정답 기준, r5 코드)
 
-`experiments/v0.1-rule.yaml`: OTRF dev 분할 앞 12개 데이터셋, (데이터셋, 유형)별 최대 200건, 채점 대상 2,199건.
+`experiments/v0.1-rule.yaml`: OTRF dev 분할에서 전술별 층화로 고른 12개 데이터셋(10개 전술), (데이터셋, 유형)별 최대 200건, 채점 대상 4,380건. r4 결과(2,199건)는 앞 12개를 골라 credential_access 11개에 치우쳤으므로 비교하지 않는다.
 
 | 지표 | rule-ref | unmapped-baseline |
 |---|---|---|
-| Field F1 (95% CI, 데이터셋 클러스터 12) | 0.854 [0.837, 0.874] | 0.143 [0.133, 0.156] |
+| Field F1 (95% CI, 데이터셋 클러스터 12) | 0.803 [0.780, 0.846] | 0.137 [0.132, 0.147] |
+| Field F1, 유형별 macro | 0.807 | 0.147 |
 | Class accuracy | 1.000 | 0.000 |
 | Schema validity | 1.000 | 1.000 |
-| Queryable coverage | 0.477 [0.423, 0.538] | 0.014 |
-| Weighted retention (잠정) | 0.629 | 0.504 |
+| Queryable coverage | 0.430 [0.399, 0.494] | 0.011 |
+| Weighted retention (잠정, unmapped 0 / 0.5 / 1) | 0.570 / 0.570 / 0.570 | 0.006 / 0.503 / 1.000 |
+| Critical field loss (표현 가능 tier-1 기준, 잠정) | 0.227 [0.156, 0.258] | 1.000 |
+| Tier-1 unrepresentable rate | 0.021 | 0.021 |
+| Loss status (queryable / misplaced / lost) | 42,121 / 1,169 / 54,605 | 1,029 / 0 / 0 (unmapped 96,866) |
 
 이 수치는 **같은 작성자가 쓴 silver 정답 대비** 값이라 매퍼 품질의 증거로 쓰면 안 된다. rule-ref의 손실은 대부분 설계상 선택(`unmapped`를 보존하지 않음, 사용자 문자열을 나누지 않음, 해시를 파싱하지 않음)에서 온다. 채점기가 이런 차이를 잡아내는지 확인하는 용도다.
