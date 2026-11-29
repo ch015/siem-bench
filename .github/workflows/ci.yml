@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.19"
+      - name: Install (locked)
+        run: uv sync --locked --python ${{ matrix.python }}
+      - name: Tests (offline, synthetic fixtures only)
+        run: uv run --python ${{ matrix.python }} pytest
+      - name: Sample run (offline)
+        run: |
+          uv run --python ${{ matrix.python }} siem-bench lint-specs
+          uv run --python ${{ matrix.python }} siem-bench run experiments/sample.yaml --out results/sample
+          cat results/sample/report.md
