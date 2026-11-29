@@ -1,0 +1,12 @@
+# Pinned SigmaHQ rule source for v0.2 detection impact (DESIGN.md §4.2, §8.2).
+# Fetch (network, per-file SHA-256 checked): uv run siem-bench fetch-sigma
+# Rules are licensed DRL-1.1 and are NOT committed or redistributed here;
+# only their paths and hashes are (sigmahq-rules.json).
+id: sigmahq-sigma
+repo: https://github.com/SigmaHQ/sigma
+release: r2026-07-01            # release tag -> annotated tag 19aee0af -> commit below
+commit: 552f3fee420ef232a8e5790c4fae591847e32347
+license: DRL-1.1
+archive_url: https://codeload.github.com/SigmaHQ/sigma/tar.gz/{commit}
+subdirs: [rules/windows]
+manifest: sigmahq-rules.json

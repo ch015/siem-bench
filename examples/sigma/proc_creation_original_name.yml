@@ -1,0 +1,13 @@
+title: Synthetic - Rundll32 by PE original file name
+id: bb03f163-5449-4bd3-b19e-d5b863851dc7
+status: test
+description: Synthetic rule for siem-bench tests. OriginalFileName has no OCSF 1.10 attribute in G1.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.defense-evasion, attack.t1218.011]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    OriginalFileName: 'RUNDLL32.EXE'
+  condition: selection
+level: medium

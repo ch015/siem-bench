@@ -1,0 +1,15 @@
+title: Synthetic - PowerShell process
+id: 03663e9a-490d-4499-b859-37676a604141
+status: test
+description: Synthetic rule for siem-bench tests. Matches the synthetic PowerShell records.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.execution, attack.t1059.001]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+  filter:
+    ParentImage|endswith: '\explorer.exe'
+  condition: selection and not filter
+level: low

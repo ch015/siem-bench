@@ -1,0 +1,14 @@
+# Sigma log sources in scope for v0.2 detection impact: each maps to the
+# event types that have a G1 spec (specs/gold/dev). Rules for other log
+# sources are excluded and counted as `out_of_scope_logsource`.
+# Service rules are in scope only when their EventID values include a
+# covered event ID (`out_of_scope_eventid` otherwise).
+categories:
+  process_creation: [sysmon:1, security:4688]
+  network_connection: [sysmon:3]
+  file_event: [sysmon:11]
+  registry_set: [sysmon:13]
+  registry_event: [sysmon:13]   # Sysmon 12 and 14 have no G1 spec yet
+services:
+  security: [security:4624, security:4688]
+  sysmon: [sysmon:1, sysmon:3, sysmon:11, sysmon:13]

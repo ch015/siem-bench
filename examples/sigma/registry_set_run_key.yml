@@ -1,0 +1,13 @@
+title: Synthetic - Run key value set
+id: 86d8bb31-d170-4875-9595-a3bd43b9d561
+status: test
+description: Synthetic rule for siem-bench tests.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.persistence, attack.t1547.001]
+logsource: {category: registry_set, product: windows}
+detection:
+  selection:
+    TargetObject|re: '(?i)\\CurrentVersion\\Run\\'
+  condition: selection
+level: medium

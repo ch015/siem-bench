@@ -1,0 +1,24 @@
+# v0.2 detection impact on real OTRF data (12 dev-split datasets, the v0.1 selection).
+# Network once (both steps SHA-256 checked):
+#   uv run siem-bench fetch --experiment experiments/v0.2-detect.yaml
+#   uv run siem-bench fetch-sigma
+# Gold is "silver" (generated from G1 specs, not human-reviewed). Relative paths
+# are resolved from this file's directory.
+name: v0.2-detect
+ocsf_config: C1
+ocsf_pin: ../specs/ocsf/CONFIG
+specs: ../specs/gold/dev
+mappers: [rule-ref, unmapped-baseline]
+gold_status: silver
+data_dir: ../data
+bootstrap: {resamples: 2000, seed: 20261129}
+inputs:
+  - kind: registry
+    registry: ../specs/datasets/otrf-atomic-windows.yaml
+    split_file: ../specs/splits/otrf-atomic-windows.json
+    split: dev
+    select: {n: 12, seed: v0.1-select}
+detection:
+  rules: {source: ../specs/sigma/sigmahq.yaml}
+  scope: ../specs/sigma/logsources.yaml
+  status: [stable, test]

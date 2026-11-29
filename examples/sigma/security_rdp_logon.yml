@@ -1,0 +1,14 @@
+title: Synthetic - Remote interactive logon
+id: c7505f25-936c-487c-974f-288f5d0571b2
+status: test
+description: Synthetic rule for siem-bench tests.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.lateral-movement, attack.t1021.001]
+logsource: {product: windows, service: security}
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 10
+  condition: selection
+level: low

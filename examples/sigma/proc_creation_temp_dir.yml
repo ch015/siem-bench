@@ -1,0 +1,13 @@
+title: Synthetic - Process image in a Temp folder
+id: 5ca9eef9-66ae-466b-b77a-b80656ef5a53
+status: test
+description: Synthetic rule for siem-bench tests.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.execution]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    Image|contains: '\AppData\Local\Temp\'
+  condition: selection
+level: medium

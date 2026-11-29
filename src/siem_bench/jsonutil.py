@@ -36,3 +36,8 @@ def write_jsonl(path: str | Path, rows: list[Any]) -> None:
 def read_jsonl(path: str | Path) -> list[Any]:
     with open(path, encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
+
+
+def load_json(path: str | Path) -> Any:
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)

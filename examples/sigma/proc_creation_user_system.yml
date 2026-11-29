@@ -1,0 +1,14 @@
+title: Synthetic - Process started as SYSTEM
+id: b79041bb-4019-4bb8-a2ac-d43dc6e2d376
+status: test
+description: Synthetic rule for siem-bench tests. The user string is split into name and domain by G1.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.privilege-escalation]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    User|startswith: 'NT AUTHORITY\'
+    IntegrityLevel: System
+  condition: selection
+level: low

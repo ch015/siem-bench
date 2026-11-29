@@ -1,0 +1,12 @@
+title: Synthetic - Experimental rule (excluded by status)
+id: 168021ff-39c4-49d2-9951-cc0a2f9e8d50
+status: experimental
+description: Synthetic rule for siem-bench tests.
+author: siem-bench
+date: 2026-11-30
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    Image|endswith: '\cmd.exe'
+  condition: selection
+level: low

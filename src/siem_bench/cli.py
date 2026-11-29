@@ -151,11 +151,34 @@ def cmd_run(args: argparse.Namespace) -> int:
             f"{name:18s} field_f1={mt['field_f1']} class_acc={mt['class_accuracy']} "
             f"schema_valid={mt['schema_validity_rate']} queryable_cov={mt['queryable_coverage']} records={m['records']}"
         )
+    det = report.get("detection")
+    if det:
+        a = det["alerts"]
+        print(
+            f"detection: rules={det['rules_evaluated']} alerts native={a['native']} gold*={a['gold_star']} gold={a['gold']} "
+            f"lost schema={det['delta_schema']['lost']} pipeline={det['delta_pipeline']['lost']}"
+        )
+        for name, m in det["mappers"].items():
+            print(f"  {name:16s} alerts={m['alerts']} lost_vs_gold={m['delta_mapper']['lost']} gained_vs_gold={m['delta_mapper']['gained']}")
+    return 0
+
+
+def cmd_fetch_sigma(args: argparse.Namespace) -> int:
+    from siem_bench.detection.fetch import fetch_sigma
+    from siem_bench.detection.rules import load_source
+
+    src = load_source(args.source)
+    r = fetch_sigma(src, Path(args.data_dir))
+    dest = src.local_dir(Path(args.data_dir))
+    if r.get("cached"):
+        print(f"cached\t{r['cached']} file(s) already verified in {dest}")
+    else:
+        print(f"downloaded\t{r['written']} file(s) from {src.repo} {src.release} ({src.commit[:12]}) to {dest}, each SHA-256 verified")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="siem-bench", description="OCSF normalization benchmark (v0.1)")
+    p = argparse.ArgumentParser(prog="siem-bench", description="OCSF normalization benchmark (v0.2)")
     p.add_argument("--version", action="version", version=f"siem-bench {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
@@ -172,6 +195,11 @@ def build_parser() -> argparse.ArgumentParser:
     selection(sp)
     sp.add_argument("--experiment", help="fetch exactly the registry datasets an experiment uses")
     sp.set_defaults(func=cmd_fetch)
+
+    sp = sub.add_parser("fetch-sigma", help="download the pinned SigmaHQ rules (network) and verify each file's SHA-256")
+    sp.add_argument("--source", default="specs/sigma/sigmahq.yaml")
+    sp.add_argument("--data-dir", default="data")
+    sp.set_defaults(func=cmd_fetch_sigma)
 
     sp = sub.add_parser("splits", help="print the dataset-level dev/test split")
     sp.add_argument("--registry", default=DEFAULT_REGISTRY)

@@ -39,7 +39,7 @@ from siem_bench.ocsf import schema as schema_mod
 from siem_bench.scoring import loss, mapping, stats
 from siem_bench import splits as splits_mod
 
-BENCHMARK_ID = "siem-bench-0.1"
+BENCHMARK_ID = "siem-bench-0.2"
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -48,7 +48,7 @@ class Experiment:
     name: str
     ocsf_config: str
     specs_dir: Path
-    mappers: list[str]
+    mappers: list[Any]
     inputs: list[dict[str, Any]]
     max_records_per_type_per_dataset: int | None = None
     resamples: int = stats.DEFAULT_RESAMPLES
@@ -59,6 +59,7 @@ class Experiment:
     ocsf_pin: Path | None = None
     base_dir: Path = Path(".")
     raw: dict[str, Any] = field(default_factory=dict)
+    detection: dict[str, Any] | None = None
 
 
 def _resolve(base: Path, value: str | None) -> Path | None:
@@ -66,6 +67,19 @@ def _resolve(base: Path, value: str | None) -> Path | None:
         return None
     p = Path(value)
     return p if p.is_absolute() else (base / p).resolve()
+
+
+def _mapper_spec(m: Any, base: Path, ocsf_config: str) -> Any:
+    if isinstance(m, str):
+        return m
+    m = dict(m)
+    for key in ("fixtures", "cache"):
+        if m.get(key):
+            m[key] = str(_resolve(base, m[key]))
+    if m.get("samples"):
+        m["samples"] = [str(_resolve(base, p)) for p in m["samples"]]
+    m.setdefault("ocsf_config", ocsf_config)
+    return m
 
 
 def load_experiment(path: str | Path) -> Experiment:
@@ -82,11 +96,20 @@ def load_experiment(path: str | Path) -> Experiment:
             if key in spec:
                 spec[key] = str(_resolve(base, spec[key]))
         inputs.append(spec)
+    detection = None
+    if raw.get("detection"):
+        detection = dict(raw["detection"])
+        rules = dict(detection.get("rules") or {})
+        for key in ("dir", "source"):
+            if key in rules:
+                rules[key] = str(_resolve(base, rules[key]))
+        detection["rules"] = rules
+        detection["scope"] = str(_resolve(base, detection.get("scope", "../specs/sigma/logsources.yaml")))
     return Experiment(
         name=raw["name"],
         ocsf_config=raw.get("ocsf_config", "C1"),
         specs_dir=_resolve(base, raw.get("specs", "../specs/gold/dev")),
-        mappers=list(raw["mappers"]),
+        mappers=[_mapper_spec(m, base, raw.get("ocsf_config", "C1")) for m in raw["mappers"]],
         inputs=inputs,
         max_records_per_type_per_dataset=sampling.get("max_records_per_type_per_dataset"),
         resamples=int(boot.get("resamples", stats.DEFAULT_RESAMPLES)),
@@ -97,6 +120,7 @@ def load_experiment(path: str | Path) -> Experiment:
         ocsf_pin=_resolve(base, raw.get("ocsf_pin")),
         base_dir=base,
         raw=raw,
+        detection=detection,
     )
 
 
@@ -207,6 +231,9 @@ def run(exp: Experiment, out_dir: Path | None = None, *, command: str = "") -> d
     per: dict[str, dict[str, dict[str, Counter]]] = {m.name: {"dataset": defaultdict(Counter), "type": defaultdict(Counter)} for m in mappers}
     per_type_dataset: dict[str, dict[str, dict[str, Counter]]] = {m.name: defaultdict(lambda: defaultdict(Counter)) for m in mappers}
     scored = 0
+    det_events: list[dict[str, Any]] = []
+    det_gold: dict[str, dict[str, Any]] = {}
+    det_outputs: dict[str, dict[str, Any]] = {m.name: {} for m in mappers}
     for ev in events:
         spec = specs.get(ev["type_key"])
         if spec is None:
@@ -218,6 +245,9 @@ def run(exp: Experiment, out_dir: Path | None = None, *, command: str = "") -> d
             gold_invalid[ev["type_key"]] += 1
             continue
         scored += 1
+        if exp.detection is not None:
+            det_events.append(ev)
+            det_gold[ev["uid"]] = gold
         if exp.write_outputs:
             gold_rows.append({"uid": ev["uid"], "ocsf": gold})
         alternatives = spec.alternatives()
@@ -232,6 +262,8 @@ def run(exp: Experiment, out_dir: Path | None = None, *, command: str = "") -> d
             per[m.name]["dataset"][ev["dataset"]].update(c)
             per[m.name]["type"][ev["type_key"]].update(c)
             per_type_dataset[m.name][ev["type_key"]][ev["dataset"]].update(c)
+            if exp.detection is not None:
+                det_outputs[m.name][ev["uid"]] = pred
             if exp.write_outputs:
                 outputs[m.name].append({"uid": ev["uid"], "ocsf": pred})
     report: dict[str, Any] = {
@@ -260,6 +292,8 @@ def run(exp: Experiment, out_dir: Path | None = None, *, command: str = "") -> d
     for m in mappers:
         entry = _summaries(per[m.name]["dataset"], exp)
         entry["description"] = m.description
+        if hasattr(m, "usage"):
+            entry["llm"] = m.usage()
         entry["by_type"] = {}
         for t in sorted(per_type_dataset[m.name]):
             s = _summaries(per_type_dataset[m.name][t], exp)
@@ -268,11 +302,23 @@ def run(exp: Experiment, out_dir: Path | None = None, *, command: str = "") -> d
         entry["metrics"]["field_f1_macro_by_type"] = round(sum(type_f1) / len(type_f1), 6) if type_f1 else None
         entry["by_dataset"] = {d: {"records": int(c["records"]), "metrics": stats.compute(c)} for d, c in sorted(per[m.name]["dataset"].items())}
         report["mappers"][m.name] = entry
+    detail = None
+    if exp.detection is not None:
+        from siem_bench.detection import run as det_run
+
+        report["detection"], detail = det_run.run_detection(
+            exp.detection, exp.data_dir, schema, specs, det_events, det_gold, det_outputs
+        )
     data = jsonutil.dumps(report, indent=1) + "\n"
     (out_dir / "report.json").write_text(data, encoding="utf-8")
     from siem_bench.report import render_markdown
 
     (out_dir / "report.md").write_text(render_markdown(report), encoding="utf-8")
+    if detail is not None:
+        from siem_bench.detection import run as det_run
+
+        (out_dir / "detection.json").write_text(jsonutil.dumps(detail, indent=1) + "\n", encoding="utf-8")
+        det_run.write_review_form(out_dir / "review-gained-alerts.csv", detail, det_events)
     if exp.write_outputs:
         jsonutil.write_jsonl(out_dir / "gold.jsonl", gold_rows)
         for name, rows in outputs.items():

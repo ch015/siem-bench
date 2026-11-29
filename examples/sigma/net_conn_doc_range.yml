@@ -1,0 +1,13 @@
+title: Synthetic - Connection to a documentation range
+id: 01c88cea-bb0c-407c-ad93-a016538badeb
+status: test
+description: Synthetic rule for siem-bench tests (RFC 5737 TEST-NET-2).
+author: siem-bench
+date: 2026-11-30
+tags: [attack.command-and-control]
+logsource: {category: network_connection, product: windows}
+detection:
+  selection:
+    DestinationIp|cidr: '198.51.100.0/24'
+  condition: selection
+level: low

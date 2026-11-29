@@ -1,0 +1,13 @@
+title: Synthetic - Known synthetic MD5
+id: 641f210e-945e-4109-9197-205a3d778245
+status: test
+description: Synthetic rule for siem-bench tests. Hash value taken from the synthetic sample.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.execution]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    Hashes|contains: 'MD5=018A460EAF5D6E7693D8605B771EAA59'
+  condition: selection
+level: high

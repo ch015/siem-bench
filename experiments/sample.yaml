@@ -14,3 +14,8 @@ inputs:
   - {kind: otrf-jsonl, path: ../examples/sample/synthetic-d.jsonl, dataset: synthetic-d}
   - {kind: otrf-jsonl, path: ../examples/sample/synthetic-e.jsonl, dataset: synthetic-e}
   - {kind: otrf-jsonl, path: ../examples/sample/synthetic-f.jsonl, dataset: synthetic-f}
+# Detection impact (v0.2) with the synthetic rules in examples/sigma (offline).
+detection:
+  rules: {dir: ../examples/sigma}
+  scope: ../specs/sigma/logsources.yaml
+  status: [stable, test]

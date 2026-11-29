@@ -78,6 +78,22 @@ def render_markdown(report: dict[str, Any]) -> str:
     if any(report["counts"]["gold_invalid_by_type"].values()):
         lines += ["", "## WARNING: gold records failing schema validation", ""]
         lines += [f"- {t}: {n}" for t, n in report["counts"]["gold_invalid_by_type"].items()]
+    llm = {n: report["mappers"][n]["llm"] for n in names if report["mappers"][n].get("llm")}
+    if llm:
+        lines += ["", "## LLM mappers", ""]
+        for n, u in llm.items():
+            synthetic = u.get("synthetic_records")
+            tag = " **(replay of SYNTHETIC fixtures: not a model result)**" if synthetic else ""
+            lines.append(
+                f"- `{n}`: provider {u.get('provider')}{tag}; calls answered {u.get('hits', u.get('budget', {}).get('calls'))}, "
+                f"missing {u.get('misses', 0)}, failures {u.get('failures') or {}}"
+            )
+            if u.get("budget"):
+                b = u["budget"]
+                lines.append(f"  - spend: {b['calls']} calls, {b['input_tokens']} in / {b['output_tokens']} out tokens, ${b['usd']:.4f} (caps {b['caps']})")
+    det = report.get("detection")
+    if det:
+        lines += _detection_md(det)
     lines += [
         "",
         "## Notes",
@@ -87,3 +103,46 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def _rate(d: dict[str, Any]) -> str:
+    lr = "–" if d.get("lost_rate") is None else f"{d['lost_rate']:.3f}"
+    gr = "–" if d.get("gained_rate") is None else f"{d['gained_rate']:.3f}"
+    return f"{d['lost']} ({lr}) | {d['gained']} ({gr})"
+
+
+def _detection_md(det: dict[str, Any]) -> list[str]:
+    r = det["rules"]
+    src = f"{r.get('repo', r.get('dir'))} {r.get('release', '')} {str(r.get('commit', ''))[:12]}".strip()
+    sel = det["selection"]
+    conv = det["convertibility"]
+    a = det["alerts"]
+    lines = [
+        "",
+        "## Detection impact (Sigma)",
+        "",
+        f"- rules: {src}; {sel['candidates']} files, {sel['selected']} selected, {det['rules_evaluated']} evaluated; excluded {sel['excluded']}",
+        f"- records: {det['records']} ({det['records_by_type']})",
+        f"- OCSF pipeline: {conv['ocsf_pipeline']}; rule convertibility {_fmt(conv['rule_convertibility'])}",
+        f"- alerts: native {a['native']}, gold* {a['gold_star']}, gold {a['gold']}; rules fired: {det['rules_fired']}",
+        "",
+        "| decomposition | Lost (rate) | Gained (rate) |",
+        "|---|---|---|",
+        f"| Δ_schema (native → gold*) | {_rate(det['delta_schema'])} |",
+        f"| Δ_pipeline (gold* → gold) | {_rate(det['delta_pipeline'])} |",
+    ]
+    for n, m in det["mappers"].items():
+        lines.append(f"| Δ_mapper {n} (gold → mapper) | {_rate(m['delta_mapper'])} |")
+    lines += ["", "| set | rule-level preservation vs native |", "|---|---|"]
+    lines.append(f"| gold* | {_fmt(det['rule_preservation']['gold_star'])} |")
+    lines.append(f"| gold | {_fmt(det['rule_preservation']['gold'])} |")
+    for n, m in det["mappers"].items():
+        lines.append(f"| {n} | {_fmt(m['rule_preservation'])} |")
+    for title, d in (("Δ_schema lost: causes", det["attribution"]["delta_schema_lost"]), ("Δ_pipeline lost: causes", det["attribution"]["delta_pipeline_lost"])):
+        if d:
+            lines += ["", f"### {title}", ""] + [f"- {k}: {v}" for k, v in list(d.items())[:12]]
+    for n, m in det["mappers"].items():
+        if m["attribution_lost"]:
+            lines += ["", f"### Δ_mapper lost ({n}): causes", ""] + [f"- {k}: {v}" for k, v in list(m["attribution_lost"].items())[:12]]
+    lines += ["", "Gained alerts are listed in `review-gained-alerts.csv` for human review (status: pending)."]
+    return lines

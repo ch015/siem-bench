@@ -1,0 +1,14 @@
+title: Synthetic - .dat file written to a user Temp folder
+id: 549cfc45-7d42-4dcc-bf66-8189e9a89fdf
+status: test
+description: Synthetic rule for siem-bench tests.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.persistence]
+logsource: {category: file_event, product: windows}
+detection:
+  selection:
+    TargetFilename|contains: '\AppData\Local\Temp\'
+    TargetFilename|endswith: '.dat'
+  condition: selection
+level: low

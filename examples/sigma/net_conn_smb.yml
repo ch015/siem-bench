@@ -1,0 +1,13 @@
+title: Synthetic - Outbound SMB connection
+id: be5c7c48-b80a-4958-b8d0-6081eea5ad48
+status: test
+description: Synthetic rule for siem-bench tests.
+author: siem-bench
+date: 2026-11-30
+tags: [attack.lateral-movement]
+logsource: {category: network_connection, product: windows}
+detection:
+  selection:
+    DestinationPort: 445
+  condition: selection
+level: low
