@@ -1,7 +1,7 @@
 # siem-bench 설계 문서 (DESIGN.md)
 
-- 상태: **초안 r3 (코드 없음)**. 독립 검토를 반영한 개정판(r2)에, 남은 미확인 항목을 1차 출처로 다시 확인한 보강(r3)을 더했다.
-- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3)
+- 상태: **r4, v0.1 구현됨**. 독립 검토를 반영한 개정판(r2), 미확인 항목 보강(r3)에 이어 v0.1을 구현하면서 드러난 사실과 설계 차이를 반영했다(r4). 구현된 것과 안 된 것은 **§16**에 정리했다.
+- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3, r4)
 - 라이선스: MIT (본 저장소의 코드와 문서. 외부 데이터와 규칙은 각자의 라이선스를 따른다. §4 참조)
 
 > **사실 확인 표기 규칙**
@@ -27,6 +27,7 @@
 13. [로드맵](#13-로드맵)
 14. [사실 확인 로그](#14-사실-확인-로그)
 15. [열린 질문](#15-열린-질문)
+16. [v0.1 구현 현황과 설계 차이](#16-v01-구현-현황과-설계-차이)
 
 ---
 
@@ -162,7 +163,7 @@ OCSF 1.10에서 확인한 사실 ✅:
 - zip 구성: JSON 멤버 131개, 패킷 캡처 47개(`.cap` 43, `.pcapng` 4), macOS 리소스 포크(`__MACOSX/._*`) 14개(JSON이 아님). 어댑터는 JSON Lines 멤버만 읽고 `__MACOSX/`는 건너뛴다.
 - 레코드 수: **788,932건**.
 - 메타데이터 대응: 메타데이터가 가리키는 Windows zip 링크는 144개다. 그중 142개가 실제 zip과 맞고, 2개는 없는 파일을 가리킨다. **메타데이터가 없는 zip은 13개**다. 이 13개는 G3 보조 기준에서 뺀다.
-- 수집기 형식이 둘이다. (a) NXLog 계열로 보이는 형식: `@version`, `EventReceivedTime`, `SourceModuleName`, `SourceModuleType`, `host`, `port`, `tags`, `EventTime`, `Severity`, `SeverityValue` 등이 붙는다. (b) 다른 형식: `Level`, `TimeCreated`가 있다. 어느 수집기인지는 데이터에 명시되어 있지 않다. 모든 레코드의 90% 이상에 있는 키는 `@timestamp`, `Channel`, `EventID`, `Hostname`, `Keywords`, `ProviderGuid`, `SourceName`, `Task`다.
+- 수집기 형식은 **넷**이다(r3에서 둘로 적었으나 v0.1 구현 중 전수 처리로 정정, r4). (a) NXLog 계열로 보이는 형식: `@version`, `EventReceivedTime`, `SourceModuleName`, `SourceModuleType`, `host`, `port`, `tags`, `EventTime`, `Severity`, `SeverityValue` 등이 붙는다. (a') (a)와 같은 수집기 필드에 더해 `"type": "nxlog-mordor"`가 있고 System 필드를 원래 이름(`ProviderName`, `Computer`, `EventRecordID`, `ProcessID`)으로 쓴다. 이 형식의 Sysmon 레코드에는 EventData `ProcessId`가 없다(수집기의 대소문자 무시 키 충돌로 추정, 미확인 ⚠️). (b) `Level`, `TimeCreated`가 있는 형식. (c) 제공자 이름이 없고 `Channel`만 있는 형식(1,363건). 어댑터는 (c)에서 type_key를 채널로 추론하되 G0에 필드를 만들어 넣지는 않는다. 어느 수집기인지는 데이터에 명시되어 있지 않다. 모든 레코드의 90% 이상에 있는 키는 `@timestamp`, `Channel`, `EventID`, `Hostname`, `Keywords`, `ProviderGuid`, `SourceName`, `Task`다.
 - 주요 이벤트 유형(레코드 수 / 포함 데이터셋 수):
 
   | 유형 | 레코드 | 데이터셋 | | 유형 | 레코드 | 데이터셋 |
@@ -216,6 +217,8 @@ OCSF 1.10에서 확인한 사실 ✅:
    | G2 레코드 단위 정답 (원본 값 포함) | MIT/Apache 출처: 로컬 생성이 기본. 공개 여부는 v0.2에 결정 ⚖️ | 비공개 보관 |
    | `rule-ref` 매핑 YAML | 공개 | **비공개 보관**. 참조 매퍼의 매핑은 사실상 정답과 같은 정보이기 때문 |
    | GPL 출처(EVTX-ATTACK-SAMPLES)와 GPL 가능성이 있는 출처(OTRF, §4.1)에서 만든 G2 | 배포하지 않음 ⚖️. 명세와 생성 스크립트만 공개 | 비공개 |
+
+   **정정(r4)**: G1은 이벤트 유형 단위라서, 보류 유형이 아닌 유형의 G1은 dev와 test가 같은 문서를 쓴다. 따라서 test 분할을 위해 따로 숨길 G1은 없다. 비공개 대상은 (a) **보류 유형의 G1과 rule-ref 매핑**, (b) test·held-out 분할의 **검토된 G2**다. 또 데이터셋 목록이 공개되어 있으므로 test 분할의 **구성(어떤 데이터셋이 test인지)은 비밀이 아니다**. 위 표의 "test / held-out 분할" 열은 이 정정에 따라 읽는다.
 
    비공개 분할은 메인테이너가 보관하고, 제출된 매퍼를 메인테이너 환경에서 채점한다(§9.5). 메이저 버전이 바뀌어 test 분할을 퇴역시킬 때 공개하고, 커밋해 둔 SHA-256으로 그동안 내용이 바뀌지 않았음을 보인다.
 3. **Sigma 규칙(DRL 1.1)**: 규칙 파일을 저장소에 복사하지 않는다. 릴리스 태그와 규칙 ID 목록으로 고정한다. 결과 보고서와 경보 출력에는 규칙의 `author`를 보존하고, 규칙 링크와 DRL 링크를 둔다 ✅(DRL 원문 확인).
@@ -307,7 +310,7 @@ G3 탐지 정답   (A_native 경보 집합 + 보조 레이블)
 | tier-2 | 조사(triage)에 흔히 쓰는 식별자, 시간, 주체/객체 필드(사람이 지정) | 2 |
 | tier-3 | 나머지 | 1 |
 
-tier-1은 규칙 집합에서 자동으로 계산한다. 가중치는 민감도 분석으로 보고한다(동일 가중 결과 병기). tier는 손실 가중치에만 쓰고, H3 판정에는 쓰지 않는다(§2.2).
+tier-1은 규칙 집합에서 자동으로 계산한다. **v0.1 구현에서는 Sigma 규칙을 아직 쓰지 않으므로 G1 작성자가 tier를 손으로 매긴 잠정값**을 쓴다(§16). 따라서 v0.1의 Weighted Retention과 Critical Field Loss는 잠정 지표다. 가중치는 민감도 분석으로 보고한다(동일 가중 결과 병기). tier는 손실 가중치에만 쓰고, H3 판정에는 쓰지 않는다(§2.2).
 
 ### 5.5 G3: 탐지 정답
 
@@ -343,7 +346,7 @@ tier-1은 규칙 집합에서 자동으로 계산한다. 가중치는 민감도 
 | **Schema Validity Rate** | 선택된 구성의 스키마 검증(필수 속성, 타입, enum 범위, 객체 구조)을 통과한 레코드 비율. 위반 유형별 집계 |
 | **Parse Failure Rate** | 유효한 JSON 객체를 내지 못한 비율 |
 | **Hallucinated Attribute Rate** | 출력 경로 중 선택된 구성의 스키마에 없는 경로의 비율 |
-| **Unsupported Value Rate** | 출력 값 중 원본에서 유도할 수 없는 값의 비율. supported 판정: (1) G0의 값과 정규화 후 정확히 일치, (2) 명세에 정의된 변환으로 만들 수 있는 값, (3) 스키마 상수(enum, 메타데이터), (4) **길이 4자 이상**이면서 원본 값 안에서 **토큰 경계**(경로 구분자, 공백, 구두점)에 맞춰 나타나는 부분 문자열. 숫자는 정확히 일치해야 한다. 4자 미만 문자열은 (1)~(3)으로만 판정한다 |
+| **Unsupported Value Rate** | 출력 값 중 원본에서 유도할 수 없는 값의 비율. supported 판정: (1) G0의 값과 정규화 후 정확히 일치, (2) 명세에 정의된 변환으로 만들 수 있는 값, (3) 스키마 상수(enum, 메타데이터), (4) **길이 4자 이상**이면서 원본 값 안에서 **토큰 경계**(경로 구분자, 공백, 구두점)에 맞춰 나타나는 부분 문자열. 숫자는 정확히 일치해야 한다. 4자 미만 문자열은 (1)~(3)으로만 판정한다. 수집기 필드(`collector.*`)는 G0 판정 대상이 아니므로, 수집기 값에서 만든 출력 값(예: `@timestamp`로 채운 `time`)은 정답에 같은 값이 없으면 unsupported로 센다(v0.1 실측에서 unmapped-baseline의 unsupported 0.292가 이 경우다) |
 
 ### 6.3 정보 손실 (RQ2)
 
@@ -363,7 +366,7 @@ G0 레코드 s의 판정 대상 leaf 필드 집합을 F(s)라 한다(`collector.
 | **Critical Field Loss Rate** | tier-1 필드 중 queryable이 아닌 비율 |
 | **Loss Taxonomy** | lost / raw_only / misplaced / truncated / coerced(type, precision) / merged 건수 |
 
-`raw_data`에 원본 전체를 넣어 coverage를 부풀리는 것을 막기 위해 `raw_only`는 coverage에 넣지 않고 따로 보고한다.
+`raw_data`에 원본 전체를 넣어 coverage를 부풀리는 것을 막기 위해 `raw_only`는 coverage에 넣지 않고 따로 보고한다. v0.1 구현은 `truncated`, `coerced`, `merged`를 판정하지 않는다(§16).
 
 ### 6.4 탐지 영향 (RQ3)
 
@@ -420,7 +423,7 @@ A_mapper : 매퍼 출력 OCSF + Sigma(주 참조 파이프라인)
 ### 6.6 통계
 
 - **신뢰구간**: 데이터셋 단위 클러스터 부트스트랩 95% CI(B ≥ 2,000). 같은 데이터셋의 레코드는 독립이 아니다.
-- **클러스터가 적은 경우**: 어떤 비교 단위(유형 등)의 데이터셋 클러스터가 10개 미만이면 와일드 클러스터 부트스트랩(Webb 가중치)을 쓰고 "클러스터 부족" 표시를 붙인다. 5개 미만이면 CI를 내지 않고 데이터셋별 값만 보고한다.
+- **클러스터가 적은 경우**: 어떤 비교 단위(유형 등)의 데이터셋 클러스터가 10개 미만이면 와일드 클러스터 부트스트랩(Webb 가중치)을 쓰고 "클러스터 부족" 표시를 붙인다. 5개 미만이면 CI를 내지 않고 데이터셋별 값만 보고한다. **v0.1 구현은 5~9개에서도 일반 퍼센타일 클러스터 부트스트랩을 쓰고 `few_clusters` 표시만 붙인다**(와일드 부트스트랩 미구현, §16).
 - **매퍼 간 비교**: 레코드 단위 지표는 데이터셋 클러스터 단위 쌍체 부트스트랩. 경보 단위 보존 여부는 같은 레코드에 여러 규칙이 발화해 독립 가정이 깨지므로 McNemar를 쓰지 않는다. 대신 **데이터셋 클러스터 단위 쌍체 순열 검정**(매퍼 라벨을 클러스터 안에서 교환)을 쓴다.
 - **다중 비교**: 사전 등록한 가설 가족(§2.2)에만 Holm 보정을 적용한다.
 - 모든 지표를 이벤트 유형별, 데이터셋별, 소스별로 분해해 보고한다.
@@ -520,6 +523,8 @@ RunContext = { ocsf_config: "C1", class_hint: list[int] | None, ... }
 
 ### 8.3 디렉터리 구조 (계획)
 
+> v0.1 구현은 이 계획의 일부만 만들었다. 실제로 있는 디렉터리: `src/siem_bench/{adapters,datasets,gold,mapping,mappers,ocsf,scoring}`, `specs/{datasets,gold/dev,ocsf}`, `examples/sample`, `experiments`, `scripts`, `tests`, `third_party/LICENSES`. `sigma/`, `llm/`, `docs/`, `CONTRIBUTING.md`, `CITATION.cff`, 비공개 저장소는 아직 없다(§16).
+
 ```
 siem-bench/
 ├── DESIGN.md  README.md  LICENSE
@@ -567,7 +572,7 @@ siem-bench/
 2. 고정 스키마를 `ocsf-lib-py`로 컴파일하고, 선택된 구성의 JSON Schema를 만들어 `jsonschema`로 검증.
 3. 자체 검증기(필수 속성, 타입, enum, 경로 존재 여부). Hallucinated Attribute Rate 계산에 쓴다.
 
-v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치는 원인을 기록한 뒤 기준 검증기를 정한다.
+v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치는 원인을 기록한 뒤 기준 검증기를 정한다. **v0.1 구현은 방법 3(자체 검증기, `src/siem_bench/ocsf/validate.py`)만 있다.** 방법 1, 2와의 교차 검증은 v0.2로 미뤘다(§16).
 
 ## 9. 재현성
 
@@ -628,7 +633,7 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 
 | 위협 | 설명 | 대응 |
 |---|---|---|
-| **정답과 규칙 매퍼의 순환성** | 같은 사람이 G1과 rule-ref를 만들면 rule-ref가 유리하다. 1인 프로젝트에서는 독립 작성을 검증할 수 없다 | (1) rule-ref를 G1보다 먼저 OCSF 문서만 보고 작성하고, 작성 순서를 해시와 날짜로 기록한다. (2) v0.4에서 독립 주석자가 test 유형 G1을 새로 작성해 rule-ref와 무관한 정답과의 일치도를 측정한다. (3) Sigma 파이프라인은 외부 공식 파이프라인을 쓴다(§8.2). (4) 외부 매퍼를 v0.3 기준선에 넣는다. (5) **완전히 해소할 수 없으므로 결과에 한계로 명시**한다 |
+| **정답과 규칙 매퍼의 순환성** | 같은 사람이 G1과 rule-ref를 만들면 rule-ref가 유리하다. 1인 프로젝트에서는 독립 작성을 검증할 수 없다. **v0.1 실제 상황(r4)**: G1과 rule-ref를 같은 작성자가 같은 세션에서 썼고, 매핑 엔진과 변환 함수도 공유한다. 계획한 대응 (1)(작성 순서 기록)은 지켜지지 않았다 | (1) rule-ref를 G1보다 먼저 OCSF 문서만 보고 작성하고, 작성 순서를 해시와 날짜로 기록한다. (2) v0.4에서 독립 주석자가 test 유형 G1을 새로 작성해 rule-ref와 무관한 정답과의 일치도를 측정한다. (3) Sigma 파이프라인은 외부 공식 파이프라인을 쓴다(§8.2). (4) 외부 매퍼를 v0.3 기준선에 넣는다. (5) **완전히 해소할 수 없으므로 결과에 한계로 명시**한다 |
 | 스키마 구성 선택 | 프로파일과 확장 선택이 결과를 좌우한다 | 구성을 고정하고(C1), C0와의 차이를 보고한다(§3.3) |
 | 정답의 주관성 | OCSF 해석이 갈린다 | 경로별 대안과 구조 변형, IAA(필드 판정 단위 α), 모호성 목록 공개 |
 | silver 정답의 오류 | 탐지 평가는 검토하지 않은 정답을 쓴다 | 경보 관련 레코드는 전부 검토, 나머지 오류율은 P_acc로 추정해 보고(§5.1) |
@@ -703,6 +708,7 @@ r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r
 - **DoD**: §1.2와 §8.2가 조사 결과로 갱신되고, 차별점이 선행 연구와 대비해 서술된다.
 
 ### v0.1: 기반과 매핑 정확도 (Windows, 규칙 기반만)
+> **상태(2026-11-29)**: 코드 범위는 구현됨. 사람 검토 정답, 파일럿 표본 크기 재계산, rule-ref 선작성 기록은 안 됨. 자세한 내용은 §16.
 - 데이터 조사: OTRF atomic/windows 유형 분포, 수집기 필드 목록, zip과 메타데이터 대응.
 - 데이터셋 레지스트리, fetch, 어댑터(G0), 분할 생성(데이터셋 단위, canary 생성).
 - OCSF 1.10.0 + C1 구성 고정, 인스턴스 검증기.
@@ -818,3 +824,56 @@ r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r
 5. 비공개 test 분할 운영(채점 서버 방식)과 공개 재현성 사이의 균형을 어디에 둘 것인가? 현재는 해시 약속 + 퇴역 시 공개로 정했다.
 6. `pySigma-pipeline-ocsf`의 항등 매핑(63개)과 의미 결함(dns_query)을 어떻게 다룰 것인가? 그대로 두고 Δ_pipeline으로 보고할 것인가, upstream에 기여한 뒤 새 버전으로 고정할 것인가? 경로 존재 점검에서는 무효 경로가 0개였다(r3).
 7. **소유자 결정 사항(외부 행동)**: (a) `pySigma-pipeline-ocsf` dns_query 매핑을 upstream에 보고할지, (b) OTRF 메인테이너에게 README의 GPL-3.0 절과 LICENSE(MIT)의 불일치를 문의할지.
+
+## 16. v0.1 구현 현황과 설계 차이
+
+v0.1 구현(2026-11-29)의 실제 범위다. 설계 본문과 다른 점은 여기와 해당 절에 함께 적었다.
+
+### 16.1 구현된 것
+
+| 항목 | 위치 | 비고 |
+|---|---|---|
+| OCSF 1.10.0 스키마 부분집합(C1/C0) 벤더링과 고정 | `src/siem_bench/ocsf/data/`, `specs/ocsf/CONFIG`, `scripts/vendor_ocsf_schema.py` | schema.ocsf.io export에서 필요한 클래스 8개와 객체 86개만 남김. Apache-2.0, NOTICE에 출처 |
+| 자체 인스턴스 검증기(§8.4 방법 3) | `src/siem_bench/ocsf/validate.py` | 필수 속성, 미정의 경로, 타입, 정수 enum, 미선언 프로파일 |
+| OTRF 어댑터(G0) | `src/siem_bench/adapters/otrf.py` | 네 가지 레코드 형식(§4.1.1), `collector.*` 분리 |
+| 데이터셋 레지스트리와 체크섬 검증 다운로드 | `specs/datasets/otrf-atomic-windows.yaml`, `siem-bench fetch` | zip 155개 전부의 SHA-256. 데이터는 커밋하지 않음 |
+| 데이터 조사 명령 | `siem-bench profile` | §4.1.1 표를 재현 |
+| 데이터셋 단위 분할 | `siem-bench splits`, `src/siem_bench/splits.py` | dev/test 결정론적 배정. held-out 유형은 아직 정의만 있고 쓰이지 않음 |
+| G1 명세 6종(dev, canary 포함) | `specs/gold/dev/` | Sysmon 1/3/11/13, Security 4624/4688. OTRF 해당 유형 레코드 전부에서 미판정 필드 0, 생성 정답의 스키마 위반 0을 확인(검사 시점 2026-11-29) |
+| 정답 생성기와 명세 lint | `src/siem_bench/gold/spec.py`, `siem-bench lint-specs` | |
+| 매퍼 2종 | `rule-ref`, `unmapped-baseline` | baseline은 지표 하한 확인용 |
+| 매핑 정확도와 손실 채점, 클러스터 부트스트랩 | `src/siem_bench/scoring/` | §6.2, §6.3 지표 대부분 |
+| 실행기, 보고서, 매니페스트 | `siem-bench run`, `report.json`/`report.md`/`manifest.json` | `report.json`은 같은 입력에서 바이트 단위로 같다(테스트로 확인) |
+| 합성 샘플과 오프라인 테스트 | `examples/sample/`, `tests/` | 테스트 45개, 네트워크 미사용 |
+| CI | `.github/workflows/ci.yml` | 비밀값 없음. Python 3.12/3.13/3.14 |
+
+### 16.2 구현되지 않은 것 (v0.1 로드맵 대비)
+
+| 항목 | 상태 | 이유 / 다음 단계 |
+|---|---|---|
+| **사람이 검토한 gold(G2)와 P_acc 파일럿(유형당 50건)** | 안 됨 | 모든 정답은 생성기 출력(silver)이다. 보고서에 `gold_status: silver`로 표시한다. 사람 검토는 작성자가 직접 해야 하는 작업이라 v0.1 코드 범위 밖이다 |
+| 표본 크기 재계산(DEFF) | 안 됨 | 파일럿 후 |
+| rule-ref를 G1보다 먼저 쓰고 해시로 기록 | 안 됨 | §11. 같은 세션에서 함께 작성 |
+| test/held-out 비공개 저장소와 해시 약속 | 안 됨 | 공개 저장소에는 dev 범위만 있다. 보류 유형도 아직 정하지 않았다 |
+| 검증 방법 1, 2(ocsf-server, JSON Schema)와 교차 검증 | 안 됨 | v0.2 |
+| 커밋에서 스키마 직접 컴파일 | 안 됨 | 현재는 schema.ocsf.io export. v0.2에서 `ocsf-lib-py` 컴파일 결과와 비교 |
+| Loss Taxonomy의 truncated / coerced / merged | 안 됨 | lost, raw_only, misplaced, unmapped, queryable만 |
+| tier-1의 Sigma 기반 자동 계산 | 안 됨 | v0.2. v0.1은 손으로 매긴 잠정 tier |
+| 와일드 클러스터 부트스트랩 | 안 됨 | 5~9 클러스터에서도 일반 부트스트랩 + `few_clusters` 표시 |
+| 구조 변형(structural variant) 선택 | 안 됨 | 경로별 대안(`alt`)만 구현 |
+| C0 구성 실행 비교 | 부분 | 스키마는 C0를 지원하지만 G1 명세가 C1 전용이라 C0 실행은 의미가 없다 |
+| Sigma 평가, LLM 매퍼 | 범위 밖 | v0.2, v0.3 |
+
+### 16.3 v0.1 실측 결과 (참고용, silver 정답 기준)
+
+`experiments/v0.1-rule.yaml`: OTRF dev 분할 앞 12개 데이터셋, (데이터셋, 유형)별 최대 200건, 채점 대상 2,199건.
+
+| 지표 | rule-ref | unmapped-baseline |
+|---|---|---|
+| Field F1 (95% CI, 데이터셋 클러스터 12) | 0.854 [0.837, 0.874] | 0.143 [0.133, 0.156] |
+| Class accuracy | 1.000 | 0.000 |
+| Schema validity | 1.000 | 1.000 |
+| Queryable coverage | 0.477 [0.423, 0.538] | 0.014 |
+| Weighted retention (잠정) | 0.629 | 0.504 |
+
+이 수치는 **같은 작성자가 쓴 silver 정답 대비** 값이라 매퍼 품질의 증거로 쓰면 안 된다. rule-ref의 손실은 대부분 설계상 선택(`unmapped`를 보존하지 않음, 사용자 문자열을 나누지 않음, 해시를 파싱하지 않음)에서 온다. 채점기가 이런 차이를 잡아내는지 확인하는 용도다.
