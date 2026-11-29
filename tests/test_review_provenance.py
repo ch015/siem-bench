@@ -31,7 +31,7 @@ def test_m4_include_file_change_changes_spec_fingerprint(root, tmp_path):
 def test_m4_report_and_manifest_identify_inputs(root, tmp_path):
     r, m = _run(root, tmp_path, "a")
     fp = r["fingerprints"]
-    assert set(fp["mappers"]) == {"rule-ref", "unmapped-baseline"}
+    assert set(fp["mappers"]) == {"rule-ref", "unmapped-baseline", "llm-direct-mock", "llm-spec-author-mock"}
     assert all(len(v) == 64 for v in fp["mappers"].values())
     assert len(fp["ocsf_schema"]) == 64
     assert fp["uv_lock"] is None or len(fp["uv_lock"]) == 64

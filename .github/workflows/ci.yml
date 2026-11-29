@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+# No secrets are used. Live LLM calls stay disabled; no job calls a paid API.
+env:
+  SIEM_BENCH_LLM_LIVE: "0"
+
 jobs:
   test:
     runs-on: ubuntu-latest

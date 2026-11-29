@@ -3,7 +3,7 @@ from siem_bench.ocsf import validate_event
 
 
 def test_registry():
-    assert mapper_names() == ["rule-ref", "unmapped-baseline"]
+    assert mapper_names() == ["llm-direct", "llm-spec-author", "rule-ref", "unmapped-baseline"]
 
 
 def test_rule_ref_valid_and_type_coverage(schema, sample_events):

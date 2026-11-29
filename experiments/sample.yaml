@@ -4,7 +4,12 @@ name: sample
 ocsf_config: C1
 ocsf_pin: ../specs/ocsf/CONFIG
 specs: ../specs/gold/dev
-mappers: [rule-ref, unmapped-baseline]
+mappers:
+  - rule-ref
+  - unmapped-baseline
+  # LLM mappers replaying SYNTHETIC recorded responses (examples/llm, not model outputs).
+  - {name: llm-direct, id: llm-direct-mock, provider: replay, fixtures: ../examples/llm/llm-direct-mock.jsonl, model: mock-model, hint: true}
+  - {name: llm-spec-author, id: llm-spec-author-mock, provider: replay, fixtures: ../examples/llm/llm-spec-author-mock.jsonl, model: mock-model, hint: true, samples: [../examples/sample/synthetic-a.jsonl]}
 gold_status: silver
 bootstrap: {resamples: 1000, seed: 20261129}
 inputs:
