@@ -1,0 +1,23 @@
+type_key: security:4688
+class_uid: 1007
+activity_id: 1
+include: [_common.yaml]
+const:
+  category_uid: 1
+  metadata.product.name: Windows Security Auditing
+const_if_parent:
+  process.file.type_id: 1
+  process.parent_process.file.type_id: 1
+map:
+  - {src: [System.TimeCreated, collector.@timestamp], to: time, transform: epoch_ms}
+  - {src: EventData.NewProcessId, to: process.pid, transform: int}
+  - {src: EventData.NewProcessName, to: process.file.path}
+  - {src: EventData.NewProcessName, to: process.file.name, transform: win_basename}
+  - {src: EventData.CommandLine, to: process.cmd_line}
+  - {src: EventData.ParentProcessName, to: process.parent_process.file.path}
+  - {src: EventData.ParentProcessName, to: process.parent_process.file.name, transform: win_basename}
+  - {src: EventData.ProcessId, to: actor.process.pid, transform: int}
+  - {src: EventData.SubjectUserSid, to: actor.user.uid}
+  - {src: EventData.SubjectUserName, to: actor.user.name}
+  - {src: EventData.SubjectDomainName, to: actor.user.domain}
+  - {src: EventData.TargetUserName, to: process.user.name}

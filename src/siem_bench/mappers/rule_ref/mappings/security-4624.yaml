@@ -1,0 +1,20 @@
+type_key: security:4624
+class_uid: 3002
+activity_id: 1
+include: [_common.yaml]
+const:
+  category_uid: 3
+  status_id: 1
+  metadata.product.name: Windows Security Auditing
+map:
+  - {src: [System.TimeCreated, collector.@timestamp], to: time, transform: epoch_ms}
+  - {src: EventData.TargetUserSid, to: user.uid}
+  - {src: EventData.TargetUserName, to: user.name}
+  - {src: EventData.TargetDomainName, to: user.domain}
+  - {src: EventData.TargetLogonId, to: session.uid}
+  - {src: EventData.LogonType, to: logon_type_id, transform: logon_type_id}
+  - {src: EventData.LogonProcessName, to: logon_process.name}
+  - {src: EventData.AuthenticationPackageName, to: auth_protocol}
+  - {src: EventData.IpAddress, to: src_endpoint.ip}
+  - {src: EventData.IpPort, to: src_endpoint.port, transform: int}
+  - {src: EventData.WorkstationName, to: src_endpoint.hostname}

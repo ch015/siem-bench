@@ -1,0 +1,27 @@
+type_key: sysmon:1
+class_uid: 1007
+activity_id: 1
+include: [_common.yaml]
+const:
+  category_uid: 1
+  metadata.product.name: Sysmon
+const_if_parent:
+  process.file.type_id: 1
+  process.parent_process.file.type_id: 1
+map:
+  - {src: [EventData.UtcTime, System.TimeCreated, collector.@timestamp], to: time, transform: epoch_ms}
+  - {src: EventData.ProcessGuid, to: process.uid}
+  - {src: EventData.ProcessId, to: process.pid, transform: int}
+  - {src: EventData.Image, to: process.file.path}
+  - {src: EventData.Image, to: process.file.name, transform: win_basename}
+  - {src: EventData.CommandLine, to: process.cmd_line}
+  - {src: EventData.CurrentDirectory, to: process.working_directory}
+  - {src: EventData.IntegrityLevel, to: process.integrity}
+  - {src: EventData.User, to: process.user.name}
+  - {src: EventData.ParentProcessGuid, to: process.parent_process.uid}
+  - {src: EventData.ParentProcessId, to: process.parent_process.pid, transform: int}
+  - {src: EventData.ParentImage, to: process.parent_process.file.path}
+  - {src: EventData.ParentImage, to: process.parent_process.file.name, transform: win_basename}
+  - {src: EventData.ParentCommandLine, to: process.parent_process.cmd_line}
+  # actor is required by Process Activity; rule-ref fills it with the parent PID only.
+  - {src: EventData.ParentProcessId, to: actor.process.pid, transform: int}

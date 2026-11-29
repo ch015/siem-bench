@@ -1,0 +1,9 @@
+# rule-ref common part for Windows events
+const:
+  severity_id: 1
+  metadata.version: "1.10.0"
+  metadata.profiles: [host]
+  device.type_id: 0
+map:
+  - {src: System.Computer, to: device.hostname}
+  - {src: System.EventID, to: metadata.event_code}

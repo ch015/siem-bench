@@ -1,0 +1,24 @@
+type_key: sysmon:3
+class_uid: 4001
+activity_id: 1
+include: [_common.yaml]
+const:
+  category_uid: 4
+  metadata.product.name: Sysmon
+const_if_parent:
+  actor.process.file.type_id: 1
+map:
+  - {src: [EventData.UtcTime, System.TimeCreated, collector.@timestamp], to: time, transform: epoch_ms}
+  - {src: EventData.ProcessGuid, to: actor.process.uid}
+  - {src: EventData.ProcessId, to: actor.process.pid, transform: int}
+  - {src: EventData.Image, to: actor.process.file.path}
+  - {src: EventData.Image, to: actor.process.file.name, transform: win_basename}
+  - {src: EventData.User, to: actor.user.name}
+  - {src: EventData.Protocol, to: connection_info.protocol_name}
+  - {src: EventData.Initiated, to: connection_info.direction_id, transform: direction_from_initiated}
+  - {src: EventData.SourceIp, to: src_endpoint.ip}
+  - {src: EventData.SourcePort, to: src_endpoint.port, transform: int}
+  - {src: EventData.SourceHostname, to: src_endpoint.hostname}
+  - {src: EventData.DestinationIp, to: dst_endpoint.ip}
+  - {src: EventData.DestinationPort, to: dst_endpoint.port, transform: int}
+  - {src: EventData.DestinationHostname, to: dst_endpoint.hostname}
