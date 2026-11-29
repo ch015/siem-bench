@@ -12,6 +12,7 @@ build/
 /cache/
 /results/
 /private/
+/review/
 
 # Secrets
 .env

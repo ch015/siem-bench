@@ -202,6 +202,27 @@ def cmd_crosscheck(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_review_form(args: argparse.Namespace) -> int:
+    from siem_bench.experiment import _load_events, load_experiment
+    from siem_bench.gold import review
+    from siem_bench.gold.spec import load_specs
+
+    exp = load_experiment(args.experiment)
+    specs = load_specs(exp.specs_dir)
+    events, _ = _load_events(exp)
+    chosen = review.pick([e for e in events if e["type_key"] in specs], args.per_type, args.seed)
+    n = review.write_form(Path(args.out), specs, chosen)
+    print(f"wrote {n} field rows for {len(chosen)} records to {args.out} (status: PENDING; see docs/review-procedure.md)")
+    return 0
+
+
+def cmd_review_summary(args: argparse.Namespace) -> int:
+    from siem_bench.gold import review
+
+    print(jsonutil.dumps(review.summarize([Path(p) for p in args.forms]), indent=1))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="siem-bench", description="OCSF normalization benchmark (v0.2)")
     p.add_argument("--version", action="version", version=f"siem-bench {__version__}")
@@ -231,6 +252,17 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--max-per-type", type=int, help="sample at most N records per (dataset, type)")
     sp.add_argument("--out")
     sp.set_defaults(func=cmd_crosscheck)
+
+    sp = sub.add_parser("review-form", help="export a blank gold review form (human review; see docs/review-procedure.md)")
+    sp.add_argument("--experiment", required=True)
+    sp.add_argument("--per-type", type=int, default=20)
+    sp.add_argument("--seed", default="review-v1")
+    sp.add_argument("--out", required=True)
+    sp.set_defaults(func=cmd_review_form)
+
+    sp = sub.add_parser("review-summary", help="count verdicts in filled gold review forms")
+    sp.add_argument("forms", nargs="+")
+    sp.set_defaults(func=cmd_review_summary)
 
     sp = sub.add_parser("splits", help="print the dataset-level dev/test split")
     sp.add_argument("--registry", default=DEFAULT_REGISTRY)
