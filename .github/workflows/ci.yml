@@ -26,5 +26,6 @@ jobs:
       - name: Sample run (offline)
         run: |
           uv run --python ${{ matrix.python }} siem-bench lint-specs
+          uv run --python ${{ matrix.python }} siem-bench crosscheck-sqlite --experiment experiments/sample.yaml --out results/crosscheck.json
           uv run --python ${{ matrix.python }} siem-bench run experiments/sample.yaml --out results/sample
           cat results/sample/report.md

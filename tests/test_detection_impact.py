@@ -179,3 +179,16 @@ def test_load_source_rules_fails_when_not_fetched(tmp_path):
     with pytest.raises(FileNotFoundError, match="fetch-sigma"):
         rules_mod.load_source_rules(src, tmp_path / "nodata")
 
+
+def test_native_evaluator_agrees_with_sqlite_backend():
+    from siem_bench.detection import crosscheck
+    from siem_bench.adapters import otrf
+    from siem_bench.ocsf import load_schema
+
+    specs = load_specs(ROOT / "specs" / "gold" / "dev")
+    events = [e for p in sorted((ROOT / "examples" / "sample").glob("*.jsonl")) for e in otrf.iter_jsonl(p, p.stem) if e["type_key"] in specs]
+    sel = rules_mod.select_rules(rules_mod.load_rule_dir(RULES), rules_mod.Scope.load(SCOPE), ["stable", "test"])
+    prep = impact.prepare(sel, load_schema("C1"), [1001, 1007, 3002, 4001, 201002])
+    res = crosscheck.crosscheck(prep, events)
+    assert res["rules_backend_failed"] == 0
+    assert res["alerts_evaluator"] == res["alerts_sqlite"] == res["agree"] == 61

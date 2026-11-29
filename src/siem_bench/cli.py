@@ -177,6 +177,31 @@ def cmd_fetch_sigma(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_crosscheck(args: argparse.Namespace) -> int:
+    from siem_bench.detection import crosscheck, impact
+    from siem_bench.detection import rules as rules_mod
+    from siem_bench.detection.run import load_rules
+    from siem_bench.experiment import _load_events, _sample, load_experiment
+    from siem_bench.gold.spec import load_specs
+    from siem_bench.ocsf import load_schema
+
+    exp = load_experiment(args.experiment)
+    if not exp.detection:
+        raise SystemExit("experiment has no `detection` section")
+    specs = load_specs(exp.specs_dir)
+    events, _ = _load_events(exp)
+    events = [e for e in _sample(events, args.max_per_type or exp.max_records_per_type_per_dataset) if e["type_key"] in specs]
+    files, _ = load_rules(exp.detection, exp.data_dir)
+    sel = rules_mod.select_rules(files, rules_mod.Scope.load(exp.detection["scope"]), [s.lower() for s in exp.detection.get("status", ["stable", "test"])])
+    prep = impact.prepare(sel, load_schema(exp.ocsf_config), sorted({s.doc.class_uid for s in specs.values()}))
+    res = crosscheck.crosscheck(prep, events)
+    text = jsonutil.dumps(res, indent=1)
+    if args.out:
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="siem-bench", description="OCSF normalization benchmark (v0.2)")
     p.add_argument("--version", action="version", version=f"siem-bench {__version__}")
@@ -200,6 +225,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--source", default="specs/sigma/sigmahq.yaml")
     sp.add_argument("--data-dir", default="data")
     sp.set_defaults(func=cmd_fetch_sigma)
+
+    sp = sub.add_parser("crosscheck-sqlite", help="compare the native Sigma evaluator with pySigma-backend-sqlite (dev dependency)")
+    sp.add_argument("--experiment", required=True)
+    sp.add_argument("--max-per-type", type=int, help="sample at most N records per (dataset, type)")
+    sp.add_argument("--out")
+    sp.set_defaults(func=cmd_crosscheck)
 
     sp = sub.add_parser("splits", help="print the dataset-level dev/test split")
     sp.add_argument("--registry", default=DEFAULT_REGISTRY)
