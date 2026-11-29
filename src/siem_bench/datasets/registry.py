@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import yaml
 
@@ -34,7 +34,11 @@ class Registry:
         raise KeyError(f"{file_id!r} not in registry {self.id}")
 
     def local_path(self, data_dir: Path, f: DatasetFile) -> Path:
-        return data_dir / "raw" / self.id / Path(f.path).name.replace(".zip", "") / Path(f.path).name
+        """Mirror the repository-relative path, so different files never share a path (review M2)."""
+        rel = PurePosixPath(f.path)
+        if rel.is_absolute() or ".." in rel.parts:
+            raise ValueError(f"unsafe dataset path {f.path!r}")
+        return Path(data_dir) / "raw" / self.id / Path(*rel.parts)
 
 
 def load_registry(path: str | Path) -> Registry:
@@ -44,9 +48,10 @@ def load_registry(path: str | Path) -> Registry:
         DatasetFile(id=f["id"], path=f["path"], sha256=f["sha256"], size=int(f["size"]), metadata=f.get("metadata"))
         for f in raw["files"]
     )
-    ids = [f.id for f in files]
-    if len(ids) != len(set(ids)):
-        raise ValueError(f"duplicate dataset ids in {path}")
+    for label, values in (("ids", [f.id for f in files]), ("paths", [f.path for f in files])):
+        dupes = sorted({v for v in values if values.count(v) > 1})
+        if dupes:
+            raise ValueError(f"duplicate dataset {label} in {path}: {dupes[:5]}")
     return Registry(
         id=raw["id"],
         repo=raw["repo"],

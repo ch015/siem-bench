@@ -8,10 +8,10 @@ from siem_bench.datasets.registry import DatasetFile, Registry, load_registry
 
 
 def test_split_is_dataset_level_and_deterministic():
-    ids = [f"ds{i}" for i in range(20)]
+    ids = [f"ds{i}" for i in range(200)]
     a = splits.assign(ids, seed="s", test_fraction=0.3)
     assert a == splits.assign(list(reversed(ids)), seed="s", test_fraction=0.3)
-    assert len(splits.split_ids(a, "test")) == 6
+    assert 40 <= len(splits.split_ids(a, "test")) <= 80  # per-key threshold, not an exact count
     assert set(splits.split_ids(a, "dev")).isdisjoint(splits.split_ids(a, "test"))
     assert a != splits.assign(ids, seed="other", test_fraction=0.3)
 
