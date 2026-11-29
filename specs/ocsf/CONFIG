@@ -11,7 +11,8 @@ export_url: https://schema.ocsf.io/1.10.0/export/schema?extensions=win&profiles=
 export_retrieved: 2026-11-29
 export_sha256: f991e01fcfd7d6ca73b4b8e31ba23abc7813bf749b277592c80aeeef83225f4d
 vendored_file: src/siem_bench/ocsf/data/ocsf-1.10.0-win-host.json
-vendored_sha256: cef33c82610ac8771d00d24abab7b1e12368299b0925a560d037be7e75d1871a
+vendored_sha256: bee7ab75b00c64e9e42abc0dc0ba1b29cb40b523facf345eb792ec2cef390e58
+# Contents: all 88 classes of the export and the 184 objects they use (descriptions removed).
 # Limitation: the export is served by schema.ocsf.io for version 1.10.0; it is
 # not compiled locally from the pinned commit. Compiling from the commit with
 # ocsf-lib-py and comparing is a v0.2 task.

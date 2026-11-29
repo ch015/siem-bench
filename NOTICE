@@ -5,15 +5,15 @@ Licensed under the MIT License (see LICENSE).
 This repository includes or references third-party material listed below.
 
 ------------------------------------------------------------------------
-1. OCSF schema subset (included)
+1. OCSF schema, compiled and reduced (included)
 ------------------------------------------------------------------------
 File: src/siem_bench/ocsf/data/ocsf-1.10.0-win-host.json
 
 A subset of the compiled Open Cybersecurity Schema Framework (OCSF) schema,
 version 1.10.0, exported from
   https://schema.ocsf.io/1.10.0/export/schema?extensions=win&profiles=host
-on 2026-11-29 and reduced by scripts/vendor_ocsf_schema.py: only the classes
-and objects siem-bench uses are kept, descriptions are removed, and enum
+on 2026-11-29 and reduced by scripts/vendor_ocsf_schema.py: all classes and
+the objects they reference are kept, descriptions are removed, and enum
 definitions are reduced to their keys.
 
 The upstream NOTICE reads:

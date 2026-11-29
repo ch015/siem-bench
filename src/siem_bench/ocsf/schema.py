@@ -1,4 +1,4 @@
-"""Access to the vendored OCSF 1.10.0 schema subset.
+"""Access to the vendored OCSF 1.10.0 schema (all classes, descriptions removed).
 
 Configurations (DESIGN.md §3.3):
 
@@ -11,11 +11,15 @@ The vendored file is produced by ``scripts/vendor_ocsf_schema.py``.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from functools import lru_cache
 from importlib import resources
+from pathlib import Path
 from typing import Any
+
+import yaml
 
 OCSF_VERSION = "1.10.0"
 SCHEMA_FILE = f"ocsf-{OCSF_VERSION}-win-host.json"
@@ -34,9 +38,25 @@ class ClassDef:
     attributes: dict[str, dict[str, Any]]
 
 
+def _vendored_bytes() -> bytes:
+    return resources.files("siem_bench.ocsf").joinpath("data", SCHEMA_FILE).read_bytes()
+
+
 def _read_vendored() -> dict[str, Any]:
-    text = resources.files("siem_bench.ocsf").joinpath("data", SCHEMA_FILE).read_text(encoding="utf-8")
-    return json.loads(text)
+    return json.loads(_vendored_bytes().decode("utf-8"))
+
+
+def vendored_sha256() -> str:
+    return hashlib.sha256(_vendored_bytes()).hexdigest()
+
+
+def verify_vendored(config_path: str | Path) -> None:
+    """Check the vendored schema against ``vendored_sha256`` in specs/ocsf/CONFIG (review m13)."""
+    with open(config_path, encoding="utf-8") as fh:
+        pin = yaml.safe_load(fh)
+    expected, actual = pin.get("vendored_sha256"), vendored_sha256()
+    if pin.get("version") != OCSF_VERSION or expected != actual:
+        raise ValueError(f"vendored OCSF schema does not match {config_path}: version {pin.get('version')}, sha256 {actual} != {expected}")
 
 
 class OcsfSchema:
@@ -115,6 +135,23 @@ class OcsfSchema:
             ot = attr.get("object_type")
             attrs = self.object_attributes(ot) if ot else None
         return attr
+
+    def under_free_form(self, class_uid: int, path: str) -> bool:
+        """True if the path lies strictly below a free-form attribute (e.g. ``unmapped.x``)."""
+        cdef = self.class_by_uid(class_uid)
+        if cdef is None:
+            return False
+        attrs: dict[str, dict[str, Any]] | None = cdef.attributes
+        parts = path.replace("[]", "").split(".")
+        for i, part in enumerate(parts):
+            if attrs is None or part not in attrs:
+                return False
+            attr = attrs[part]
+            if self.is_free_form(attr):
+                return i < len(parts) - 1
+            ot = attr.get("object_type")
+            attrs = self.object_attributes(ot) if ot else None
+        return False
 
     def is_free_form(self, attr: dict[str, Any]) -> bool:
         return attr.get("object_type") == "object" or self.base_type(attr.get("type")) == "json_t"

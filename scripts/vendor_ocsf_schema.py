@@ -20,15 +20,10 @@ OCSF_VERSION = "1.10.0"
 EXPORT_URL = (
     f"https://schema.ocsf.io/{OCSF_VERSION}/export/schema?extensions=win&profiles=host"
 )
-CLASSES = [
-    "process_activity",
-    "file_activity",
-    "network_activity",
-    "dns_activity",
-    "authentication",
-    "win/registry_key_activity",
-    "win/registry_value_activity",
-]
+# All classes of the configuration are vendored (IMPL-REVIEW m4): a mapper that
+# picks a legitimate class outside the scored types must not be reported as
+# "class_unknown" or as hallucinating every attribute.
+CLASSES = None  # None = every class in the export
 KEEP_ATTR_KEYS = ("type", "object_type", "is_array", "requirement", "profile", "caption")
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src/siem_bench/ocsf/data" / f"ocsf-{OCSF_VERSION}-win-host.json"
@@ -58,7 +53,7 @@ def main() -> int:
         print(f"unexpected version {export.get('version')}", file=sys.stderr)
         return 1
     classes = {"base_event": export["base_event"]}
-    for name in CLASSES:
+    for name in CLASSES or sorted(export["classes"]):
         classes[name] = export["classes"][name]
     objects_all = export["objects"]
     needed: set[str] = set()
@@ -72,8 +67,8 @@ def main() -> int:
     subset = {
         "version": OCSF_VERSION,
         "source": EXPORT_URL,
-        "note": "Subset of the compiled OCSF schema (Apache-2.0). Descriptions removed; "
-        "enum values reduced to their keys. See NOTICE.",
+        "note": "Compiled OCSF schema (Apache-2.0), all classes and the objects they use. "
+        "Descriptions removed; enum values reduced to their keys. See NOTICE.",
         "classes": {
             name: {
                 "uid": c.get("uid", 0),
