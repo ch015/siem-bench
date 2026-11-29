@@ -197,6 +197,7 @@ def cmd_crosscheck(args: argparse.Namespace) -> int:
     res = crosscheck.crosscheck(prep, events)
     text = jsonutil.dumps(res, indent=1)
     if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)  # e.g. results/ in a fresh checkout (review J1)
         Path(args.out).write_text(text + "\n", encoding="utf-8")
     print(text)
     return 0
@@ -211,6 +212,7 @@ def cmd_review_form(args: argparse.Namespace) -> int:
     specs = load_specs(exp.specs_dir)
     events, _ = _load_events(exp)
     chosen = review.pick([e for e in events if e["type_key"] in specs], args.per_type, args.seed)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     n = review.write_form(Path(args.out), specs, chosen)
     print(f"wrote {n} field rows for {len(chosen)} records to {args.out} (status: PENDING; see docs/review-procedure.md)")
     return 0
