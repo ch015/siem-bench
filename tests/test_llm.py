@@ -180,3 +180,13 @@ def test_budget_stops_before_the_http_call(stub, tmp_path):
     with pytest.raises(BudgetExceeded):
         prov.complete(LLMRequest(model="claude-opus-5-5", system="s", prompt="p", max_tokens=10))
     assert _Stub.seen == []
+
+
+def test_live_example_refuses_without_opt_in(monkeypatch, tmp_path):
+    from siem_bench.experiment import load_experiment, run
+
+    monkeypatch.delenv("SIEM_BENCH_LLM_LIVE", raising=False)
+    exp = load_experiment(ROOT / "experiments" / "llm-live.example.yaml")
+    with pytest.raises(ProviderError, match="opt-in"):
+        run(exp, tmp_path / "out")
+    assert not (tmp_path / "out" / "report.json").exists()

@@ -1,0 +1,43 @@
+# EXAMPLE ONLY: never run by tests, CI or the README. It calls a paid API.
+# Running it requires all of:
+#   export SIEM_BENCH_LLM_LIVE=1
+#   uv sync --locked --extra llm        (the dev group also has the SDK)
+#   Anthropic credentials resolved by the SDK (ANTHROPIC_API_KEY or `ant auth login`)
+# and the caps below. A call that could cross any cap is refused before it is
+# sent and the run stops. Every response is appended to `cache`, so the run can
+# be re-scored offline with `provider: replay, fixtures: <cache>`.
+# Pilot size first (DESIGN.md §12.1): these caps allow about one sample run.
+# Prices: check https://platform.claude.com/docs/en/about-claude/pricing before use.
+# `fallbacks` is left unset on purpose: a response served by another model is
+# rejected, because it would not measure the configured model.
+name: llm-live-example
+ocsf_config: C1
+ocsf_pin: ../specs/ocsf/CONFIG
+specs: ../specs/gold/dev
+gold_status: silver
+bootstrap: {resamples: 1000, seed: 20261129}
+mappers:
+  - rule-ref
+  - name: llm-direct
+    id: llm-direct-opus-5-5-hint
+    provider: anthropic
+    model: claude-opus-5-5
+    hint: true
+    params: {effort: low}
+    max_tokens: 4096
+    cache: ../results/llm-cache/llm-direct-opus-5-5-hint.jsonl
+    budget: {max_calls: 120, max_input_tokens: 600000, max_output_tokens: 500000, max_usd: 15.0}
+    prices: {input_usd_per_mtok: 4.0, output_usd_per_mtok: 20.0}
+  - name: llm-spec-author
+    id: llm-spec-author-opus-5-5-hint
+    provider: anthropic
+    model: claude-opus-5-5
+    hint: true
+    params: {effort: medium}
+    max_tokens: 8192
+    samples: [../examples/sample/synthetic-a.jsonl]
+    cache: ../results/llm-cache/llm-spec-author-opus-5-5-hint.jsonl
+    budget: {max_calls: 6, max_input_tokens: 120000, max_output_tokens: 60000, max_usd: 2.0}
+    prices: {input_usd_per_mtok: 4.0, output_usd_per_mtok: 20.0}
+inputs:
+  - {kind: otrf-jsonl, path: ../examples/sample/synthetic-b.jsonl, dataset: synthetic-b}
