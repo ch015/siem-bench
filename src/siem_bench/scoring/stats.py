@@ -42,6 +42,19 @@ def weighted_retention(c: Counter) -> float | None:
     return None if not t else c.get("weight_retained", 0) / t
 
 
+def retention_with_credit(credit: float) -> Callable[[Counter], float | None]:
+    def f(c: Counter) -> float | None:
+        t = c.get("weight_total", 0)
+        return None if not t else (c.get("weight_queryable", 0) + credit * c.get("weight_unmapped", 0)) / t
+
+    return f
+
+
+def equal_weight_retention(c: Counter) -> float | None:
+    t = c.get("fields", 0)
+    return None if not t else (c.get("fields_queryable", 0) + 0.5 * c.get("fields_unmapped", 0)) / t
+
+
 def queryable_or_unmapped(c: Counter) -> float | None:
     t = c.get("fields", 0)
     return None if not t else (c.get("fields_queryable", 0) + c.get("fields_unmapped", 0)) / t
@@ -63,7 +76,12 @@ METRICS: dict[str, Callable[[Counter], float | None]] = {
     "source_field_coverage": queryable_or_unmapped,
     "queryable_coverage": ratio("fields_queryable", "fields"),
     "weighted_retention": weighted_retention,
-    "critical_field_loss_rate": ratio("tier1_not_queryable", "tier1_fields"),
+    "weighted_retention_unmapped_0": retention_with_credit(0.0),
+    "weighted_retention_unmapped_1": retention_with_credit(1.0),
+    "equal_weight_retention": equal_weight_retention,
+    # Critical Field Loss counts only tier-1 fields the configuration can represent (review m8)
+    "critical_field_loss_rate": ratio("tier1_not_queryable", "tier1_representable"),
+    "tier1_unrepresentable_rate": ratio("tier1_unrepresentable", "tier1_fields"),
 }
 CI_METRICS = ("field_f1", "class_accuracy", "schema_validity_rate", "queryable_coverage", "weighted_retention", "critical_field_loss_rate")
 

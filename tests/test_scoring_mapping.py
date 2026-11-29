@@ -23,7 +23,7 @@ def test_gold_against_itself_is_perfect(specs, schema, layout_events):
 def test_excluded_paths_are_not_scored(specs):
     pairs = scored_pairs({"metadata": {"version": "x"}, "unmapped": {"a": "b"}, "class_uid": 1, "process": {"pid": 1}, "device": {"type_id": 0}},
                          frozenset({"device.type_id"}))
-    assert set(pairs) == {("process.pid", 1)}
+    assert set(pairs) == {("process.pid", ("i", 1))}
 
 
 def test_alternative_path_counts_and_duplicate_is_redundant(specs, schema, layout_events):
@@ -50,7 +50,8 @@ def test_wrong_value_and_hallucination(specs, schema, layout_events):
     _, c = _score(specs, schema, ev, pred)
     assert c["tp"] == c["gold_pairs"] - 1
     assert c["hallucinated_paths"] == 1 and c["schema_valid"] == 0
-    assert c["unsupported_values"] >= 1
+    # exactly the invented command line and the value at the invented path (IMPL-REVIEW M6)
+    assert c["unsupported_values"] == 2
 
 
 def test_no_output_hurts_recall_not_precision(specs, schema, layout_events):

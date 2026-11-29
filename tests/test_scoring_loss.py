@@ -7,20 +7,7 @@ from siem_bench.scoring import loss
 def _status(specs, ev, pred, field):
     spec = specs[ev["type_key"]]
     _, assignments = generate(spec, ev)
-    j = spec.judgment_for(field)
-    from siem_bench.adapters.otrf import g0_leaves
-    from siem_bench.scoring.pairs import flatten, norm_value
-
-    pairs, unm, strings = set(), {}, []
-    for p, v in flatten(pred):
-        root = p.split(".", 1)[0]
-        if root == "unmapped":
-            unm.setdefault(p.rsplit(".", 1)[-1], set()).add(str(v))
-        elif root in ("raw_data", "message"):
-            strings.append(str(v).lower())
-        else:
-            pairs.add((p, norm_value(p, v)))
-    return loss.field_status(field, g0_leaves(ev)[field], j.kind, assignments, spec.alternatives(), pairs, unm, strings)
+    return loss.field_statuses(ev, spec, assignments, pred)[field]
 
 
 def test_statuses(specs, layout_events):
@@ -43,6 +30,8 @@ def test_record_counters_and_weights(specs, layout_events):
     gold, assignments = generate(spec, ev)
     c = loss.score_record(ev, spec, assignments, gold)
     assert c["fields"] == c["fields_queryable"] + c["fields_unmapped"]
-    assert c["fields_lost"] == 0 and c["tier1_not_queryable"] == 1  # OriginalFileName has no OCSF home
+    assert c["fields_lost"] == 0
+    # OriginalFileName has no OCSF home: unrepresentable, not a mapper loss (IMPL-REVIEW m8)
+    assert c["tier1_not_queryable"] == 0 and c["tier1_unrepresentable"] == 1
     empty = loss.score_record(ev, spec, assignments, None)
     assert empty["fields_lost"] == empty["fields"] and empty["weight_retained"] == 0
