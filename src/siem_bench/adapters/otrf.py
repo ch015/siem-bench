@@ -54,6 +54,9 @@ SYSTEM_KEYS = {
     "ProcessID": "ProcessID",
 }
 
+# When two source keys map to the same System field, these win.
+_PRIMARY_SYSTEM_KEYS = {"SourceName", "Hostname", "RecordNumber", "ExecutionProcessID"}
+
 # Keys added or rendered by the collector (not part of the Windows event).
 COLLECTOR_KEYS = {
     "@timestamp",
@@ -120,7 +123,7 @@ def to_g0(raw: dict[str, Any], *, dataset: str, uid: str) -> dict[str, Any]:
             provider = "Microsoft-Windows-Security-Auditing"
         provider_from = "channel" if provider else "none"
     sysmon_registry = provider == "Microsoft-Windows-Sysmon" and eid in SYSMON_REGISTRY_IDS
-    for key, value in raw.items():
+    for key, value in sorted(raw.items(), key=lambda kv: (kv[0] not in _PRIMARY_SYSTEM_KEYS, kv[0])):
         if key == "EventType":
             # NXLog layout: EventType is the collector's severity/audit label,
             # except when the collector moved it to EventTypeOrignal or the
@@ -130,7 +133,14 @@ def to_g0(raw: dict[str, Any], *, dataset: str, uid: str) -> dict[str, Any]:
             else:
                 collector[key] = value
         elif key in SYSTEM_KEYS:
-            system[SYSTEM_KEYS[key]] = value
+            target = SYSTEM_KEYS[key]
+            if target in system:
+                # Two layouts' names for the same System field in one record
+                # (e.g. SourceName and ProviderName): keep the first, keep the
+                # other in collector.dup.<key> instead of overwriting (review m12).
+                collector[f"dup.{key}"] = value
+            else:
+                system[target] = value
         elif key in COLLECTOR_KEYS:
             collector[key] = value
         else:

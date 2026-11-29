@@ -11,6 +11,7 @@ A mapping document (YAML) looks like::
     map:
       - {src: EventData.Image, to: process.file.path}
       - {src: [EventData.UtcTime, System.TimeCreated], to: time, transform: epoch_ms}
+      - {src: System.Level, to: severity_id, transform: win_level_severity_id, default: 1}
 
 ``src`` may be a list: the first non-empty source wins (fallback). The gold
 spec format (siem_bench.gold.spec) extends this with judgments, tiers and
@@ -36,6 +37,7 @@ class MapRule:
     transform: str | None = None
     alt: tuple[str, ...] = ()
     tier: int = 3
+    default: Any = None
 
 
 @dataclass
@@ -93,6 +95,7 @@ def parse_rules(entries: list[dict[str, Any]] | None) -> list[MapRule]:
                 transform=e.get("transform"),
                 alt=_as_tuple(e.get("alt")),
                 tier=int(e.get("tier", 3)),
+                default=e.get("default"),
             )
         )
     return rules
@@ -139,7 +142,7 @@ def apply_doc(doc: MappingDoc, event: dict[str, Any]) -> tuple[dict[str, Any], l
     for rule in doc.rules:
         for src in rule.src:
             raw = get_field(event, src)
-            if transforms.is_empty(raw) and rule.transform != "win_level_severity_id":
+            if transforms.is_empty(raw):
                 continue
             value = transforms.apply(rule.transform, raw)
             if value is None:
@@ -147,6 +150,11 @@ def apply_doc(doc: MappingDoc, event: dict[str, Any]) -> tuple[dict[str, Any], l
             set_path(out, rule.to, value)
             assignments.append(Assignment(src=src, to=rule.to, value=value))
             break
+        else:
+            # No source gave a value: apply the rule's default. It is not an
+            # assignment from a source field, so loss accounting ignores it.
+            if rule.default is not None:
+                set_path(out, rule.to, copy.deepcopy(rule.default))
     for path, value in sorted(doc.const_if_parent.items()):
         if has_object(out, path.rsplit(".", 1)[0]):
             set_path(out, path, copy.deepcopy(value))

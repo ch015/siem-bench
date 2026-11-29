@@ -76,7 +76,16 @@ def t_file_ext(v: Any) -> Any:
     return name.rsplit(".", 1)[1]
 
 
-_TS_FORMATS = ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S.%f%z", "%Y-%m-%dT%H:%M:%S%z")
+_TS_FORMATS = (
+    "%Y-%m-%d %H:%M:%S.%f",
+    "%Y-%m-%d %H:%M:%S",
+    "%Y-%m-%dT%H:%M:%S.%f%z",
+    "%Y-%m-%dT%H:%M:%S%z",
+    "%Y-%m-%d %H:%M:%S.%f%z",  # e.g. "2020-11-02 04:12:58.165Z" (review m11)
+    "%Y-%m-%d %H:%M:%S%z",
+    "%Y-%m-%dT%H:%M:%S.%f",
+    "%Y-%m-%dT%H:%M:%S",
+)
 
 
 def t_epoch_ms(v: Any) -> Any:
@@ -167,10 +176,13 @@ def t_token_elevation_type_id(v: Any) -> Any:
 
 
 def t_win_level_severity_id(v: Any) -> Any:
-    """Windows Level -> OCSF severity_id. Missing level: Informational (1)."""
+    """Windows Level -> OCSF severity_id (Critical 5, Error 4, Warning 3, else Informational 1).
+
+    A missing level yields None; specs set ``default: 1`` on the rule instead.
+    """
     level = t_int(v)
     if level is None:
-        return 1
+        return None
     return {1: 5, 2: 4, 3: 3}.get(level, 1)
 
 

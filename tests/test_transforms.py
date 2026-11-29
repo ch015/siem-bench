@@ -43,6 +43,7 @@ def test_windows_enums():
     assert t.t_integrity_id("High") == 4 and t.t_integrity_id("weird") == 99
     assert t.t_mandatory_label_integrity_id("S-1-16-12288") == 4
     assert t.t_token_elevation_type_id("%%1937") == 2
-    assert t.t_win_level_severity_id(None) == 1 and t.t_win_level_severity_id("2") == 4
+    # missing level -> None; the spec rule supplies `default: 1` (IMPL-REVIEW m10)
+    assert t.t_win_level_severity_id(None) is None and t.t_win_level_severity_id("2") == 4
     assert t.t_direction_from_initiated("true") == 2 and t.t_ip_version_id("false") == 4
     assert t.t_protocol_num("TCP") == 6 and t.t_elevated_token("%%1843") is False
