@@ -155,8 +155,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     if det:
         a = det["alerts"]
         print(
-            f"detection: rules={det['rules_evaluated']} alerts native={a['native']} gold*={a['gold_star']} gold={a['gold']} "
-            f"lost schema={det['delta_schema']['lost']} pipeline={det['delta_pipeline']['lost']}"
+            f"detection: rules={det['rules_evaluated']} alerts native={a['native']} gold*repr={a['gold_star_repr']} gold*={a['gold_star']} gold={a['gold']} "
+            f"lost schema={det['delta_schema']['lost']} g1_value={det['delta_g1_value']['lost']} pipeline={det['delta_pipeline']['lost']}"
         )
         for name, m in det["mappers"].items():
             print(f"  {name:16s} alerts={m['alerts']} lost_vs_gold={m['delta_mapper']['lost']} gained_vs_gold={m['delta_mapper']['gained']}")

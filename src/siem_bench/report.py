@@ -124,21 +124,29 @@ def _detection_md(det: dict[str, Any]) -> list[str]:
         f"- rules: {src}; {sel['candidates']} files, {sel['selected']} selected, {det['rules_evaluated']} evaluated; excluded {sel['excluded']}",
         f"- records: {det['records']} ({det['records_by_type']})",
         f"- OCSF pipeline: {conv['ocsf_pipeline']}; rule convertibility {_fmt(conv['rule_convertibility'])}",
-        f"- alerts: native {a['native']}, gold* {a['gold_star']}, gold {a['gold']}; rules fired: {det['rules_fired']}",
+        f"- alerts: native {a['native']}, gold*repr {a['gold_star_repr']}, gold* {a['gold_star']}, gold {a['gold']}; rules fired: {det['rules_fired']}",
+    ]
+    if det.get("predicate_errors"):
+        lines.append(f"- **WARNING: rule predicates raised exceptions (counted as non-matches): {det['predicate_errors']}**")
+    lines += [
         "",
         "| decomposition | Lost (rate) | Gained (rate) |",
         "|---|---|---|",
-        f"| Δ_schema (native → gold*) | {_rate(det['delta_schema'])} |",
+        f"| Δ_schema (native → gold*repr: field has no OCSF place in G1) | {_rate(det['delta_schema'])} |",
+        f"| Δ_g1_value (gold*repr → gold*: G1 changed the value) | {_rate(det['delta_g1_value'])} |",
         f"| Δ_pipeline (gold* → gold) | {_rate(det['delta_pipeline'])} |",
     ]
     for n, m in det["mappers"].items():
         lines.append(f"| Δ_mapper {n} (gold → mapper) | {_rate(m['delta_mapper'])} |")
     lines += ["", "| set | rule-level preservation vs native |", "|---|---|"]
+    lines.append(f"| gold*repr | {_fmt(det['rule_preservation']['gold_star_repr'])} |")
     lines.append(f"| gold* | {_fmt(det['rule_preservation']['gold_star'])} |")
     lines.append(f"| gold | {_fmt(det['rule_preservation']['gold'])} |")
     for n, m in det["mappers"].items():
         lines.append(f"| {n} | {_fmt(m['rule_preservation'])} |")
-    for title, d in (("Δ_schema lost: causes", det["attribution"]["delta_schema_lost"]), ("Δ_pipeline lost: causes", det["attribution"]["delta_pipeline_lost"])):
+    at = det["attribution"]
+    for title, d in (("Δ_schema lost: causes", at["delta_schema_lost"]), ("Δ_g1_value lost: causes", at["delta_g1_value_lost"]),
+                     ("Δ_g1_value gained: causes", at["delta_g1_value_gained"]), ("Δ_pipeline lost: causes (candidates)", at["delta_pipeline_lost"])):
         if d:
             lines += ["", f"### {title}", ""] + [f"- {k}: {v}" for k, v in list(d.items())[:12]]
     for n, m in det["mappers"].items():

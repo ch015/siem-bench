@@ -1,34 +1,47 @@
 """Detection impact: alert sets, Lost/Gained decomposition and error attribution (DESIGN.md §6.4).
 
-An alert is a (rule id, record uid) pair. Four sets over the same records
+An alert is a (rule id, record uid) pair. Five sets over the same records
 (the records of types that have a G1 spec, i.e. P_det):
 
-    A_native  rule + native pipelines on G0
-    A_gold*   the same native conversion on the gold OCSF record via G1
-    A_gold    rule + pySigma-pipeline-ocsf on the gold OCSF record
-    A_mapper  rule + pySigma-pipeline-ocsf on the mapper's OCSF record
+    A_native     rule + native pipelines on G0
+    A_gold*repr  the same native conversion on G0 values, restricted to the
+                 fields G1 gives an OCSF path (representability bound)
+    A_gold*      the same native conversion on the gold OCSF record via G1
+                 (values as G1 wrote them: transforms, normalization)
+    A_gold       rule + pySigma-pipeline-ocsf on the gold OCSF record
+    A_mapper     rule + pySigma-pipeline-ocsf on the mapper's OCSF record
 
-    Δ_schema   = native -> gold*     (OCSF configuration cannot hold it)
-    Δ_pipeline = gold*  -> gold      (official pipeline differs from G1)
-    Δ_mapper   = gold   -> mapper    (mapper errors)
+    Δ_schema   = native     -> gold*repr  (the configuration cannot hold the field)
+    Δ_g1_value = gold*repr  -> gold*      (G1 changed the value: transform, '-' -> empty)
+    Δ_pipeline = gold*      -> gold       (official pipeline differs from G1)
+    Δ_mapper   = gold       -> mapper     (mapper errors)
+
+Review J2 split the old Δ_schema (native -> gold*) into Δ_schema and
+Δ_g1_value: most of the old number was G1 value changes, not schema limits.
 
 Lost(X->Y) = A_X \\ A_Y and Gained(X->Y) = A_Y \\ A_X are always reported
 separately (no net difference).
 
 Attribution:
 
-* Δ_schema Lost: single-field substitution. For each native field the
-  rule reads, evaluate the native predicate on the gold* view with that
-  one field read from G0 instead; a field that brings the alert back is a
-  cause, labelled by its G1 judgment (unmapped, drop, absent, transformed).
-* Δ_pipeline Lost: the OCSF conversion failed (reason), or its log source
-  condition (e.g. ``type_uid``) is false on the gold record, or a rule
-  field is mapped by the pipeline to a path other than G1's.
+* Δ_schema Lost: single-field substitution: read one field from G0 in the
+  representable view; a field that brings the alert back is a cause,
+  labelled by its G1 judgment (unmapped, drop, absent).
+* Δ_g1_value Lost and Gained: single-field substitution between the gold*
+  value and the G0 value; labelled by transform name or
+  ``normalized_empty`` (G0 had a value, G1 wrote none).
+* Δ_pipeline Lost: candidate causes, not a substitution test: the OCSF
+  conversion failed, its log source condition (e.g. ``type_uid``) is false
+  on gold, or a field is read from another path than G1's
+  (``g1_alt_not_populated``, ``g1_has_no_path``, ``path_differs``).
 * Δ_mapper Lost: the §6.4 algorithm. Classification error first; then the
   OCSF paths the rule reads where mapper and gold differ (D) are replaced
   by gold values, singly, then in pairs (|D| <= 10), then by ddmin, with
   at most 200 rule evaluations per alert. The cause paths are traced back
   to G1 source fields.
+
+Predicate exceptions count as non-matches and are counted by type
+(``predicate_errors``).
 """
 
 from __future__ import annotations
@@ -47,7 +60,7 @@ from siem_bench.gold.spec import GoldSpec
 from siem_bench.ocsf.schema import OcsfSchema
 
 EVAL_BUDGET = 200
-SETS = ("native", "gold_star", "gold")
+SETS = ("native", "gold_star_repr", "gold_star", "gold")
 
 
 @dataclass
@@ -84,7 +97,13 @@ def prepare(selection: Selection, schema: OcsfSchema, fallback_classes: list[int
         if not included:
             excluded[reason] += 1
         else:
-            if oc.conv.ok:
+            if oc.conv.ok and oc.invalid_type_uids:
+                # The pipeline's class condition names a class that does not exist: the rule can
+                # never fire on OCSF, so it is not "converted" (review m1). It is still evaluated.
+                ocsf_reasons["invalid_logsource_condition"] += 1
+                for t in sorted(set(oc.invalid_type_uids)):
+                    invalid_tuid_rules[str(t)] += 1  # rules, not conditions
+            elif oc.conv.ok:
                 kinds = set(oc.field_kinds.values())
                 if "not_ocsf" in kinds:
                     ocsf_reasons["converted_with_non_ocsf_field"] += 1
@@ -95,8 +114,6 @@ def prepare(selection: Selection, schema: OcsfSchema, fallback_classes: list[int
                 for f, k in oc.field_kinds.items():
                     if k != "ocsf":
                         field_kind_rules[f"{k}:{f}"] += 1
-                for t in oc.invalid_type_uids:
-                    invalid_tuid_rules[str(t)] += 1
             else:
                 ocsf_reasons[oc.conv.reason or "error"] += 1
         out.append(PreparedRule(rule=r, native=ok_native, ocsf=oc, included=included, reason=reason))
@@ -107,7 +124,8 @@ def prepare(selection: Selection, schema: OcsfSchema, fallback_classes: list[int
         "excluded_at_conversion": dict(sorted(excluded.items())),
         "ocsf_pipeline": dict(sorted(ocsf_reasons.items())),
         "rule_convertibility": round(fully / n, 6) if n else None,
-        "rule_convertibility_definition": "share of evaluated rules the OCSF pipeline converts with every field on an OCSF class path",
+        "rule_convertibility_definition": "share of evaluated rules the OCSF pipeline converts with a valid class condition and every field on an OCSF class path",
+        "invalid_type_uid_conditions_unit": "rules",
         "non_ocsf_fields_by_rule_count": dict(sorted(field_kind_rules.items(), key=lambda kv: (-kv[1], kv[0]))[:40]),
         "invalid_type_uid_conditions": dict(sorted(invalid_tuid_rules.items())),
     }
@@ -130,20 +148,55 @@ class HybridAccessor:
         return self.base.all_values()
 
 
-def _safe(pred: ev.Predicate | None, acc: ev.Accessor) -> bool:
+def _safe(pred: ev.Predicate | None, acc: ev.Accessor, errors: dict[str, int] | None = None) -> bool:
+    """A crashing predicate counts as a non-match; the exception type is counted (review m6)."""
     if pred is None:
         return False
     try:
         return bool(pred(acc))
-    except Exception:  # noqa: BLE001 - a crashing predicate is a non-match
+    except Exception as exc:  # noqa: BLE001
+        if errors is not None:
+            errors[type(exc).__name__] = errors.get(type(exc).__name__, 0) + 1
         return False
 
 
-def _fires_native(pr: PreparedRule, acc: ev.Accessor) -> str | None:
+def _fires_native(pr: PreparedRule, acc: ev.Accessor, errors: dict[str, int] | None = None) -> str | None:
     for name, c in pr.native.items():
-        if _safe(c.predicate, acc):
+        if _safe(c.predicate, acc, errors):
             return name
     return None
+
+
+class ReprAccessor:
+    """Native values, but only for fields that G1 gives an OCSF path (map or map_transformed).
+
+    This is the representability bound of DESIGN.md §6.4: what survives if the OCSF
+    configuration (as G1 uses it) keeps every representable field with its original value.
+    """
+
+    def __init__(self, native: ev.Accessor, table: pl.G1Table) -> None:
+        self.native, self.table = native, table
+
+    def get(self, f: str) -> list[Any]:
+        return self.native.get(f) if self.table.info(f).kind in ("map", "map_transformed") else []
+
+    def all_values(self):  # type: ignore[no-untyped-def]
+        return self.native.all_values()
+
+
+def path_cause(f: str, field_map: dict[str, list[str]], table: pl.G1Table) -> str | None:
+    """Why the OCSF pipeline reads field ``f`` somewhere else than G1 put it (review m5); None if the same."""
+    mapped = field_map.get(f)
+    if mapped is None:
+        return f"field_not_mapped_by_pipeline:{f}"
+    fi = table.info(f)
+    if fi.path is None:
+        return f"g1_has_no_path:{f} ({fi.kind}) pipeline={'|'.join(mapped)}"
+    if fi.path in mapped:
+        return None
+    if any(m in table.accepted_paths(fi.src) for m in mapped):
+        return f"g1_alt_not_populated:{f} pipeline={'|'.join(mapped)}"
+    return f"path_differs:{f} pipeline={'|'.join(mapped)} g1={fi.path}"
 
 
 # --- Δ_mapper substitution ---------------------------------------------------------
@@ -279,6 +332,10 @@ def _rule_preservation(native: set, other: set) -> float | None:
     return round(len(kept) / len(fired), 6)
 
 
+def pr_native(pr: PreparedRule, variant: str | None) -> pl.Converted:
+    return pr.native[variant] if variant in pr.native else next(iter(pr.native.values()))
+
+
 def compute(prep: Prepared, data: DetectionInput) -> tuple[dict[str, Any], dict[str, Any]]:
     """Return (summary for report.json, detail rows for detection.json)."""
     tables = {t: pl.G1Table(s) for t, s in data.specs.items()}
@@ -287,52 +344,96 @@ def compute(prep: Prepared, data: DetectionInput) -> tuple[dict[str, Any], dict[
     mapper_sets: dict[str, set[tuple[str, str]]] = {m: set() for m in data.outputs}
     native_variant: dict[tuple[str, str], str] = {}
     by_uid = {e["uid"]: e for e in data.events}
+    errors: dict[str, int] = {}
     for e in data.events:
         uid = e["uid"]
         gold = data.gold[uid]
         nat = ev.NativeAccessor(e)
-        gstar = ev.MappedAccessor(gold, tables[e["type_key"]])
+        table = tables[e["type_key"]]
+        repr_acc = ReprAccessor(nat, table)
+        gstar = ev.MappedAccessor(gold, table)
         gacc = ev.OcsfAccessor(gold)
         macc = {m: ev.OcsfAccessor(rows.get(uid)) for m, rows in data.outputs.items()}
         for pr in rules:
             rid = pr.rule.rule_id
-            v = _fires_native(pr, nat)
+            v = _fires_native(pr, nat, errors)
             if v:
                 sets["native"].add((rid, uid))
                 native_variant[(rid, uid)] = v
-            if _fires_native(pr, gstar):
+            if _fires_native(pr, repr_acc, errors):
+                sets["gold_star_repr"].add((rid, uid))
+            if _fires_native(pr, gstar, errors):
                 sets["gold_star"].add((rid, uid))
             if pr.ocsf.conv.ok:
-                if _safe(pr.ocsf.conv.predicate, gacc):
+                if _safe(pr.ocsf.conv.predicate, gacc, errors):
                     sets["gold"].add((rid, uid))
                 for m, acc in macc.items():
-                    if data.outputs[m].get(uid) is not None and _safe(pr.ocsf.conv.predicate, acc):
+                    if data.outputs[m].get(uid) is not None and _safe(pr.ocsf.conv.predicate, acc, errors):
                         mapper_sets[m].add((rid, uid))
 
     by_id = {p.rule.rule_id: p for p in rules}
     detail: dict[str, Any] = {"alerts": {k: sorted(v) for k, v in sets.items()}, "mapper_alerts": {m: sorted(v) for m, v in mapper_sets.items()}}
 
-    # Δ_schema attribution
+    def variant_of(rid: str, uid: str) -> pl.Converted:
+        return pr_native(by_id[rid], native_variant.get((rid, uid)))
+
+    # Δ_schema: native -> gold*_repr. Only fields G1 cannot place in OCSF (unmapped, drop, absent).
     schema_causes: Counter = Counter()
     schema_rows = []
-    for rid, uid in sorted(sets["native"] - sets["gold_star"]):
-        pr, e = by_id[rid], by_uid[uid]
+    for rid, uid in sorted(sets["native"] - sets["gold_star_repr"]):
+        e = by_uid[uid]
         table = tables[e["type_key"]]
-        conv = pr.native[native_variant[(rid, uid)]]
-        base = ev.MappedAccessor(data.gold[uid], table)
+        conv = variant_of(rid, uid)
         nat = ev.NativeAccessor(e)
+        base = ReprAccessor(nat, table)
         causes = []
         for f in conv.fields:
             if _safe(conv.predicate, HybridAccessor(base, nat, {f})):
                 fi = table.info(f)
-                causes.append({"field": f, "src": fi.src, "judgment": fi.kind, "path": fi.path, "transform": fi.transform})
+                causes.append({"field": f, "src": fi.src, "judgment": fi.kind})
         if not causes:
             schema_causes["multiple_or_unknown"] += 1
         for c in causes:
-            schema_causes[f"{e['type_key']} {c['src'] or c['field']} ({c['judgment']}{', ' + c['transform'] if c['transform'] else ''})"] += 1
+            schema_causes[f"{e['type_key']} {c['src'] or c['field']} ({c['judgment']})"] += 1
         schema_rows.append({"rule": rid, "uid": uid, "type": e["type_key"], "causes": causes})
 
-    # Δ_pipeline attribution
+    # Δ_g1_value: gold*_repr -> gold*. Same fields, but the value G1 wrote (transform or normalization).
+    def value_label(e: dict[str, Any], f: str) -> tuple[str, dict[str, Any]]:
+        table = tables[e["type_key"]]
+        fi = table.info(f)
+        gold_vals = ev.MappedAccessor(data.gold[e["uid"]], table).get(f)
+        native_vals = ev.NativeAccessor(e).get(f)
+        if fi.transform and fi.transform not in pl.VALUE_PRESERVING:
+            label = fi.transform
+        elif native_vals and not gold_vals:
+            label = "normalized_empty"
+        else:
+            label = "value_changed"
+        return label, {"field": f, "src": fi.src, "label": label, "path": fi.path}
+
+    g1v_lost: Counter = Counter()
+    g1v_gained: Counter = Counter()
+    g1v_rows: dict[str, list[dict[str, Any]]] = {"lost": [], "gained": []}
+    for kind, pairs, counter in (("lost", sets["gold_star_repr"] - sets["gold_star"], g1v_lost),
+                                 ("gained", sets["gold_star"] - sets["gold_star_repr"], g1v_gained)):
+        for rid, uid in sorted(pairs):
+            e = by_uid[uid]
+            table = tables[e["type_key"]]
+            conv = variant_of(rid, uid)
+            gstar = ev.MappedAccessor(data.gold[uid], table)
+            repr_acc = ReprAccessor(ev.NativeAccessor(e), table)
+            causes = []
+            for f in conv.fields:
+                fires = _safe(conv.predicate, HybridAccessor(gstar, repr_acc, {f}))
+                if (kind == "lost" and fires) or (kind == "gained" and not fires):
+                    causes.append(value_label(e, f)[1])
+            if not causes:
+                counter["multiple_or_unknown"] += 1
+            for c in causes:
+                counter[f"{e['type_key']} {c['src'] or c['field']} ({c['label']})"] += 1
+            g1v_rows[kind].append({"rule": rid, "uid": uid, "type": e["type_key"], "causes": causes})
+
+    # Δ_pipeline attribution (candidate causes, not a substitution test)
     pipe_causes: Counter = Counter()
     pipe_rows = []
     for rid, uid in sorted(sets["gold_star"] - sets["gold"]):
@@ -346,16 +447,13 @@ def compute(prep: Prepared, data: DetectionInput) -> tuple[dict[str, Any], dict[
             for t in pr.ocsf.type_uids:
                 if str(t) not in [ev.as_text(x) for x in gacc.get("type_uid")]:
                     causes.append(f"logsource:type_uid={t} (gold {ev.as_text((gacc.get('type_uid') or [None])[0])})")
-            conv = pr.native[native_variant.get((rid, uid)) or next(iter(pr.native))]
+            conv = variant_of(rid, uid)
             for f in conv.fields:
                 if f in ("EventID", "Channel"):
                     continue
-                g1 = table.info(f).path
-                mapped = pr.ocsf.field_map.get(f)
-                if mapped is None:
-                    causes.append(f"field_not_mapped_by_pipeline:{f}")
-                elif g1 not in mapped:
-                    causes.append(f"path_differs:{f} pipeline={'|'.join(mapped)} g1={g1}")
+                c = path_cause(f, pr.ocsf.field_map, table)
+                if c:
+                    causes.append(c)
         if not causes:
             causes.append("other")
         for c in causes:
@@ -368,21 +466,27 @@ def compute(prep: Prepared, data: DetectionInput) -> tuple[dict[str, Any], dict[
         "rules_evaluated": len(rules),
         "alerts": {k: len(v) for k, v in sets.items()},
         "rules_fired": {k: len({r for r, _ in v}) for k, v in sets.items()},
-        "delta_schema": _delta(sets["native"], sets["gold_star"]),
+        "delta_schema": _delta(sets["native"], sets["gold_star_repr"]),
+        "delta_g1_value": _delta(sets["gold_star_repr"], sets["gold_star"]),
         "delta_pipeline": _delta(sets["gold_star"], sets["gold"]),
-        "delta_schema_plus_pipeline": _delta(sets["native"], sets["gold"]),
-        "rule_preservation": {"gold_star": _rule_preservation(sets["native"], sets["gold_star"]), "gold": _rule_preservation(sets["native"], sets["gold"])},
+        "delta_native_to_gold": _delta(sets["native"], sets["gold"]),
+        "rule_preservation": {k: _rule_preservation(sets["native"], sets[k]) for k in ("gold_star_repr", "gold_star", "gold")},
+        "predicate_errors": dict(sorted(errors.items())),
         "attribution": {
             "delta_schema_lost": dict(schema_causes.most_common(30)),
+            "delta_g1_value_lost": dict(g1v_lost.most_common(30)),
+            "delta_g1_value_gained": dict(g1v_gained.most_common(30)),
             "delta_pipeline_lost": dict(pipe_causes.most_common(30)),
         },
         "mappers": {},
     }
     detail["delta_schema_lost"] = schema_rows
+    detail["delta_g1_value"] = g1v_rows
     detail["delta_pipeline_lost"] = pipe_rows
     detail["delta_mapper_lost"] = {}
     detail["gained"] = {
-        "delta_schema": sorted(sets["gold_star"] - sets["native"]),
+        "delta_schema": sorted(sets["gold_star_repr"] - sets["native"]),
+        "delta_g1_value": sorted(sets["gold_star"] - sets["gold_star_repr"]),
         "delta_pipeline": sorted(sets["gold"] - sets["gold_star"]),
     }
     for m, mset in mapper_sets.items():

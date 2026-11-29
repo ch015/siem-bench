@@ -70,10 +70,16 @@ def test_g1_table_judgments():
 def test_sample_alert_sets_and_schema_attribution(sample_report):
     rep, out = sample_report
     det = rep["detection"]
-    assert det["alerts"] == {"native": 61, "gold_star": 41, "gold": 36}
-    assert det["delta_schema"]["lost"] == 20 and det["delta_schema"]["gained"] == 0
-    causes = det["attribution"]["delta_schema_lost"]
-    assert causes["sysmon:1 EventData.OriginalFileName (unmapped)"] == 5
+    assert det["alerts"] == {"native": 61, "gold_star_repr": 56, "gold_star": 41, "gold": 36}
+    # Δ_schema counts only fields G1 cannot place in OCSF (review J2); value changes are Δ_g1_value.
+    assert det["delta_schema"]["lost"] == 5 and det["delta_schema"]["gained"] == 0
+    assert det["attribution"]["delta_schema_lost"] == {"sysmon:1 EventData.OriginalFileName (unmapped)": 5}
+    assert det["delta_g1_value"]["lost"] == 15
+    assert det["attribution"]["delta_g1_value_lost"] == {
+        "sysmon:13 EventData.TargetObject (reg_key_path)": 11,
+        "sysmon:1 EventData.User (user_name)": 3,
+        "sysmon:1 EventData.Hashes (sysmon_hashes)": 1,
+    }
     detail = json.loads((out / "detection.json").read_text())
     per = detail["per_rule"]
     # the PE OriginalFileName rule fires natively but never on OCSF

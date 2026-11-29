@@ -235,6 +235,10 @@ class G1Table:
     def get(self, field: str) -> str | None:
         return self.info(field).path
 
+    def accepted_paths(self, src: str | None) -> set[str]:
+        """Main target and alternatives G1 accepts for a source field."""
+        return set(self._accepted.get(src or "", set()))
+
     def sources_of_path(self, path: str) -> list[str]:
         def covers(p: str) -> bool:
             return path == p or path.startswith(p + ".")
