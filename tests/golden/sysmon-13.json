@@ -1,0 +1,121 @@
+{
+ "gold": {
+  "activity_id": 2,
+  "actor": {
+   "process": {
+    "file": {
+     "name": "regedit.exe",
+     "path": "C:\\Windows\\regedit.exe",
+     "type_id": 1
+    },
+    "uid": "{0c0c0c0c-1111-2222-3333-444444444444}",
+    "user": {
+     "domain": "LAB",
+     "name": "admin"
+    }
+   }
+  },
+  "category_uid": 1,
+  "class_uid": 201002,
+  "device": {
+   "hostname": "dc02.lab.example.test",
+   "type_id": 0
+  },
+  "metadata": {
+   "event_code": "13",
+   "log_name": "Microsoft-Windows-Sysmon/Operational",
+   "log_provider": "Microsoft-Windows-Sysmon",
+   "log_version": "2",
+   "original_event_uid": "5150",
+   "product": {
+    "name": "Sysmon",
+    "vendor_name": "Microsoft"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "reg_value": {
+   "data": "DWORD (0x00000002)",
+   "name": "Level",
+   "path": "HKLM\\SOFTWARE\\Example\\Policy"
+  },
+  "severity_id": 1,
+  "time": 1772600880250,
+  "type_uid": 20100202,
+  "unmapped": {
+   "Keywords": "-9223372036854775808",
+   "ProcessID": "2644",
+   "ProviderGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+   "Task": "13",
+   "ThreadID": "3616"
+  }
+ },
+ "input": {
+  "@version": "1",
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "Computer": "dc02.lab.example.test",
+  "Details": "DWORD (0x00000002)",
+  "EventID": "13",
+  "EventReceivedTime": "2026-03-04 00:08:01",
+  "EventRecordID": "5150",
+  "EventTime": "2026-03-04 00:08:00",
+  "EventType": "SetValue",
+  "Image": "C:\\Windows\\regedit.exe",
+  "Keywords": "-9223372036854775808",
+  "Opcode": "0",
+  "ProcessGuid": "{0c0c0c0c-1111-2222-3333-444444444444}",
+  "ProcessID": "2644",
+  "ProviderGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+  "ProviderName": "Microsoft-Windows-Sysmon",
+  "RuleName": "-",
+  "SourceModuleName": "eventlog",
+  "TargetObject": "HKLM\\SOFTWARE\\Example\\Policy\\Level",
+  "Task": "13",
+  "ThreadID": "3616",
+  "User": "LAB\\admin",
+  "UtcTime": "2026-03-04 05:08:00.250",
+  "Version": "2",
+  "type": "nxlog-synthetic"
+ },
+ "layout": "native-names",
+ "note": "Hand-written expected outputs (IMPL-REVIEW M6). Synthetic input; values invented.",
+ "rule_ref": {
+  "activity_id": 2,
+  "actor": {
+   "process": {
+    "file": {
+     "name": "regedit.exe",
+     "path": "C:\\Windows\\regedit.exe",
+     "type_id": 1
+    },
+    "uid": "{0c0c0c0c-1111-2222-3333-444444444444}"
+   }
+  },
+  "category_uid": 1,
+  "class_uid": 201002,
+  "device": {
+   "hostname": "dc02.lab.example.test",
+   "type_id": 0
+  },
+  "metadata": {
+   "event_code": "13",
+   "product": {
+    "name": "Sysmon"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "reg_value": {
+   "data": "DWORD (0x00000002)",
+   "name": "Level",
+   "path": "HKLM\\SOFTWARE\\Example\\Policy\\Level"
+  },
+  "severity_id": 1,
+  "time": 1772600880250,
+  "type_uid": 20100202
+ }
+}

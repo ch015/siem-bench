@@ -1,0 +1,153 @@
+{
+ "gold": {
+  "activity_id": 1,
+  "actor": {
+   "process": {
+    "pid": 0
+   },
+   "session": {
+    "uid": "0x0"
+   },
+   "user": {
+    "uid": "S-1-0-0"
+   }
+  },
+  "auth_protocol": "NTLM",
+  "auth_protocol_id": 1,
+  "category_uid": 3,
+  "class_uid": 3002,
+  "device": {
+   "hostname": "dc02.lab.example.test",
+   "type_id": 0
+  },
+  "logon_process": {
+   "name": "NtLmSsp"
+  },
+  "logon_type_id": 3,
+  "metadata": {
+   "event_code": "4624",
+   "log_name": "Security",
+   "log_provider": "Microsoft-Windows-Security-Auditing",
+   "logged_time": 1772601060123,
+   "product": {
+    "name": "Windows Security Auditing",
+    "vendor_name": "Microsoft"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "session": {
+   "is_elevated": false,
+   "uid": "0x7b7b7b",
+   "uuid": "{00000000-0000-0000-0000-000000000000}"
+  },
+  "severity_id": 1,
+  "src_endpoint": {
+   "hostname": "WS11",
+   "ip": "203.0.113.50",
+   "port": 51515
+  },
+  "status_id": 1,
+  "time": 1772601060123,
+  "type_uid": 300201,
+  "unmapped": {
+   "ImpersonationLevel": "%%1833",
+   "KeyLength": "128",
+   "Keywords": "0x8020000000000000",
+   "LmPackageName": "NTLM V2",
+   "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+   "TargetLinkedLogonId": "0x0",
+   "Task": "12544",
+   "VirtualAccount": "%%1843"
+  },
+  "user": {
+   "domain": "LAB",
+   "name": "dave",
+   "uid": "S-1-5-21-1111111111-2222222222-3333333333-1106"
+  }
+ },
+ "input": {
+  "@timestamp": "2026-03-04T05:11:00.123Z",
+  "AuthenticationPackageName": "NTLM",
+  "Channel": "Security",
+  "ElevatedToken": "%%1843",
+  "EventID": "4624",
+  "Hostname": "dc02.lab.example.test",
+  "ImpersonationLevel": "%%1833",
+  "IpAddress": "203.0.113.50",
+  "IpPort": "51515",
+  "KeyLength": "128",
+  "Keywords": "0x8020000000000000",
+  "Level": "0",
+  "LmPackageName": "NTLM V2",
+  "LogonGuid": "{00000000-0000-0000-0000-000000000000}",
+  "LogonProcessName": "NtLmSsp ",
+  "LogonType": "3",
+  "ProcessId": "0x0",
+  "ProcessName": "-",
+  "ProviderGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+  "RestrictedAdminMode": "-",
+  "SourceName": "Microsoft-Windows-Security-Auditing",
+  "SubjectDomainName": "-",
+  "SubjectLogonId": "0x0",
+  "SubjectUserName": "-",
+  "SubjectUserSid": "S-1-0-0",
+  "TargetDomainName": "LAB",
+  "TargetLinkedLogonId": "0x0",
+  "TargetLogonId": "0x7b7b7b",
+  "TargetOutboundDomainName": "-",
+  "TargetOutboundUserName": "-",
+  "TargetUserName": "dave",
+  "TargetUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1106",
+  "Task": "12544",
+  "TimeCreated": "2026-03-04T05:11:00.123Z",
+  "TransmittedServices": "-",
+  "VirtualAccount": "%%1843",
+  "WorkstationName": "WS11"
+ },
+ "layout": "other",
+ "note": "Hand-written expected outputs (IMPL-REVIEW M6). Synthetic input; values invented.",
+ "rule_ref": {
+  "activity_id": 1,
+  "auth_protocol": "NTLM",
+  "category_uid": 3,
+  "class_uid": 3002,
+  "device": {
+   "hostname": "dc02.lab.example.test",
+   "type_id": 0
+  },
+  "logon_process": {
+   "name": "NtLmSsp"
+  },
+  "logon_type_id": 3,
+  "metadata": {
+   "event_code": "4624",
+   "product": {
+    "name": "Windows Security Auditing"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "session": {
+   "uid": "0x7b7b7b"
+  },
+  "severity_id": 1,
+  "src_endpoint": {
+   "hostname": "WS11",
+   "ip": "203.0.113.50",
+   "port": 51515
+  },
+  "status_id": 1,
+  "time": 1772601060123,
+  "type_uid": 300201,
+  "user": {
+   "domain": "LAB",
+   "name": "dave",
+   "uid": "S-1-5-21-1111111111-2222222222-3333333333-1106"
+  }
+ }
+}

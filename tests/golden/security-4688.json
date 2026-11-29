@@ -1,0 +1,166 @@
+{
+ "gold": {
+  "activity_id": 1,
+  "actor": {
+   "process": {
+    "file": {
+     "name": "explorer.exe",
+     "path": "C:\\Windows\\explorer.exe",
+     "type_id": 1
+    },
+    "pid": 5000
+   },
+   "session": {
+    "uid": "0x5a5a5"
+   },
+   "user": {
+    "domain": "LAB",
+    "name": "carol",
+    "uid": "S-1-5-21-1111111111-2222222222-3333333333-1105"
+   }
+  },
+  "category_uid": 1,
+  "class_uid": 1007,
+  "device": {
+   "hostname": "ws10.lab.example.test",
+   "type_id": 0
+  },
+  "metadata": {
+   "event_code": "4688",
+   "log_name": "Security",
+   "log_provider": "Microsoft-Windows-Security-Auditing",
+   "log_version": "2",
+   "original_event_uid": "9001",
+   "product": {
+    "name": "Windows Security Auditing",
+    "vendor_name": "Microsoft"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "process": {
+   "cmd_line": "\"C:\\Windows\\System32\\cmd.exe\" /c dir",
+   "file": {
+    "name": "cmd.exe",
+    "path": "C:\\Windows\\System32\\cmd.exe",
+    "type_id": 1
+   },
+   "integrity_id": 4,
+   "pid": 6699,
+   "session": {
+    "uid": "0x0"
+   },
+   "token_elevation_type_id": 3,
+   "user": {
+    "uid": "S-1-0-0"
+   }
+  },
+  "severity_id": 1,
+  "status_id": 1,
+  "time": 1772601000000,
+  "type_uid": 100701,
+  "unmapped": {
+   "Keywords": "-9214364837600034816",
+   "Opcode": "0",
+   "ProcessID": "4",
+   "ProviderGuid": "{54849625-5478-4994-A5BA-3E3B0328C30D}",
+   "Task": "13312",
+   "ThreadID": "88"
+  }
+ },
+ "input": {
+  "@timestamp": "2026-03-04T05:10:00.000Z",
+  "@version": "1",
+  "Category": "Process Creation",
+  "Channel": "Security",
+  "CommandLine": "\"C:\\Windows\\System32\\cmd.exe\" /c dir",
+  "EventID": "4688",
+  "EventReceivedTime": "2026-03-04 00:10:01",
+  "EventTime": "2026-03-04 00:10:00",
+  "EventType": "AUDIT_SUCCESS",
+  "ExecutionProcessID": "4",
+  "Hostname": "ws10.lab.example.test",
+  "Keywords": "-9214364837600034816",
+  "MandatoryLabel": "S-1-16-12288",
+  "NewProcessId": "0x1a2b",
+  "NewProcessName": "C:\\Windows\\System32\\cmd.exe",
+  "Opcode": "Info",
+  "OpcodeValue": "0",
+  "ParentProcessName": "C:\\Windows\\explorer.exe",
+  "ProcessId": "0x1388",
+  "ProviderGuid": "{54849625-5478-4994-A5BA-3E3B0328C30D}",
+  "RecordNumber": "9001",
+  "Severity": "INFO",
+  "SeverityValue": "2",
+  "SourceModuleName": "eventlog",
+  "SourceModuleType": "im_msvistalog",
+  "SourceName": "Microsoft-Windows-Security-Auditing",
+  "SubjectDomainName": "LAB",
+  "SubjectLogonId": "0x5a5a5",
+  "SubjectUserName": "carol",
+  "SubjectUserSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+  "TargetDomainName": "-",
+  "TargetLogonId": "0x0",
+  "TargetUserName": "-",
+  "TargetUserSid": "S-1-0-0",
+  "Task": "13312",
+  "ThreadID": "88",
+  "TokenElevationType": "%%1938",
+  "Version": "2",
+  "host": "collector.example.test",
+  "port": "40001",
+  "tags": "['syntheticDataset']"
+ },
+ "layout": "nxlog",
+ "note": "Hand-written expected outputs (IMPL-REVIEW M6). Synthetic input; values invented.",
+ "rule_ref": {
+  "activity_id": 1,
+  "actor": {
+   "process": {
+    "pid": 5000
+   },
+   "user": {
+    "domain": "LAB",
+    "name": "carol",
+    "uid": "S-1-5-21-1111111111-2222222222-3333333333-1105"
+   }
+  },
+  "category_uid": 1,
+  "class_uid": 1007,
+  "device": {
+   "hostname": "ws10.lab.example.test",
+   "type_id": 0
+  },
+  "metadata": {
+   "event_code": "4688",
+   "product": {
+    "name": "Windows Security Auditing"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "process": {
+   "cmd_line": "\"C:\\Windows\\System32\\cmd.exe\" /c dir",
+   "file": {
+    "name": "cmd.exe",
+    "path": "C:\\Windows\\System32\\cmd.exe",
+    "type_id": 1
+   },
+   "parent_process": {
+    "file": {
+     "name": "explorer.exe",
+     "path": "C:\\Windows\\explorer.exe",
+     "type_id": 1
+    }
+   },
+   "pid": 6699
+  },
+  "severity_id": 1,
+  "time": 1772601000000,
+  "type_uid": 100701
+ }
+}

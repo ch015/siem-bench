@@ -1,0 +1,178 @@
+{
+ "gold": {
+  "activity_id": 1,
+  "actor": {
+   "process": {
+    "cmd_line": "C:\\Windows\\Explorer.EXE",
+    "file": {
+     "name": "explorer.exe",
+     "path": "C:\\Windows\\explorer.exe",
+     "type_id": 1
+    },
+    "pid": 5000,
+    "uid": "{0e0e0e0e-1111-2222-3333-444444444444}",
+    "user": {
+     "domain": "LAB",
+     "name": "carol"
+    }
+   }
+  },
+  "category_uid": 1,
+  "class_uid": 1007,
+  "device": {
+   "hostname": "ws09.lab.example.test",
+   "type_id": 0
+  },
+  "metadata": {
+   "event_code": "1",
+   "log_name": "Microsoft-Windows-Sysmon/Operational",
+   "log_provider": "Microsoft-Windows-Sysmon",
+   "logged_time": 1772600940900,
+   "product": {
+    "name": "Sysmon",
+    "vendor_name": "Microsoft"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "process": {
+   "cmd_line": "powershell.exe -NoProfile -File C:\\Scripts\\task.ps1",
+   "file": {
+    "company_name": "Example Corp",
+    "desc": "Windows PowerShell",
+    "hashes": [
+     {
+      "algorithm_id": 1,
+      "value": "0123456789ABCDEF0123456789ABCDEF"
+     },
+     {
+      "algorithm_id": 3,
+      "value": "AAAABBBBCCCCDDDDEEEEFFFF0000111122223333444455556666777788889999"
+     }
+    ],
+    "name": "powershell.exe",
+    "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "product": {
+     "name": "Example OS"
+    },
+    "type_id": 1,
+    "version": "10.0.2"
+   },
+   "integrity": "Medium",
+   "integrity_id": 3,
+   "pid": 6000,
+   "session": {
+    "uid": "0x5a5a5",
+    "uuid": "{0d0d0d0d-1111-2222-3333-444444444444}"
+   },
+   "uid": "{0f0f0f0f-1111-2222-3333-444444444444}",
+   "user": {
+    "domain": "LAB",
+    "name": "carol"
+   },
+   "working_directory": "C:\\Scripts\\"
+  },
+  "severity_id": 1,
+  "status_id": 1,
+  "time": 1772600940777,
+  "type_uid": 100701,
+  "unmapped": {
+   "Keywords": "0x8000000000000000",
+   "OriginalFileName": "PowerShell.EXE",
+   "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+   "RuleName": "technique_id=T1059.001",
+   "Task": "1",
+   "TerminalSessionId": "2"
+  }
+ },
+ "input": {
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "CommandLine": "powershell.exe -NoProfile -File C:\\Scripts\\task.ps1",
+  "Company": "Example Corp",
+  "CurrentDirectory": "C:\\Scripts\\",
+  "Description": "Windows PowerShell",
+  "EventID": "1",
+  "FileVersion": "10.0.2",
+  "Hashes": "MD5=0123456789ABCDEF0123456789ABCDEF,SHA256=AAAABBBBCCCCDDDDEEEEFFFF0000111122223333444455556666777788889999",
+  "Hostname": "ws09.lab.example.test",
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "IntegrityLevel": "Medium",
+  "Keywords": "0x8000000000000000",
+  "Level": "4",
+  "LogonGuid": "{0d0d0d0d-1111-2222-3333-444444444444}",
+  "LogonId": "0x5a5a5",
+  "OriginalFileName": "PowerShell.EXE",
+  "ParentCommandLine": "C:\\Windows\\Explorer.EXE",
+  "ParentImage": "C:\\Windows\\explorer.exe",
+  "ParentProcessGuid": "{0e0e0e0e-1111-2222-3333-444444444444}",
+  "ParentProcessId": "5000",
+  "ParentUser": "LAB\\carol",
+  "ProcessGuid": "{0f0f0f0f-1111-2222-3333-444444444444}",
+  "ProcessId": "6000",
+  "Product": "Example OS",
+  "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+  "RuleName": "technique_id=T1059.001",
+  "SourceName": "Microsoft-Windows-Sysmon",
+  "Task": "1",
+  "TerminalSessionId": "2",
+  "TimeCreated": "2026-03-04T05:09:00.900Z",
+  "User": "LAB\\carol",
+  "UtcTime": "2026-03-04 05:09:00.777"
+ },
+ "layout": "other",
+ "note": "Hand-written expected outputs (IMPL-REVIEW M6). Synthetic input; values invented.",
+ "rule_ref": {
+  "activity_id": 1,
+  "actor": {
+   "process": {
+    "pid": 5000
+   }
+  },
+  "category_uid": 1,
+  "class_uid": 1007,
+  "device": {
+   "hostname": "ws09.lab.example.test",
+   "type_id": 0
+  },
+  "metadata": {
+   "event_code": "1",
+   "product": {
+    "name": "Sysmon"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "process": {
+   "cmd_line": "powershell.exe -NoProfile -File C:\\Scripts\\task.ps1",
+   "file": {
+    "name": "powershell.exe",
+    "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "type_id": 1
+   },
+   "integrity": "Medium",
+   "parent_process": {
+    "cmd_line": "C:\\Windows\\Explorer.EXE",
+    "file": {
+     "name": "explorer.exe",
+     "path": "C:\\Windows\\explorer.exe",
+     "type_id": 1
+    },
+    "pid": 5000,
+    "uid": "{0e0e0e0e-1111-2222-3333-444444444444}"
+   },
+   "pid": 6000,
+   "uid": "{0f0f0f0f-1111-2222-3333-444444444444}",
+   "user": {
+    "name": "LAB\\carol"
+   },
+   "working_directory": "C:\\Scripts\\"
+  },
+  "severity_id": 1,
+  "time": 1772600940777,
+  "type_uid": 100701
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "gold": {
+  "activity_id": 1,
+  "actor": {
+   "process": {
+    "file": {
+     "name": "agent.exe",
+     "path": "C:\\Program Files\\ExampleVendor\\agent.exe",
+     "type_id": 1
+    },
+    "pid": 4321,
+    "uid": "{0a0a0a0a-1111-2222-3333-444444444444}",
+    "user": {
+     "domain": "LAB",
+     "name": "bob"
+    }
+   }
+  },
+  "category_uid": 4,
+  "class_uid": 4001,
+  "connection_info": {
+   "direction_id": 2,
+   "protocol_name": "tcp",
+   "protocol_num": 6,
+   "protocol_ver_id": 4
+  },
+  "device": {
+   "hostname": "ws07.lab.example.test",
+   "type_id": 0
+  },
+  "dst_endpoint": {
+   "ip": "198.51.100.20",
+   "port": 443
+  },
+  "metadata": {
+   "event_code": "3",
+   "log_name": "Microsoft-Windows-Sysmon/Operational",
+   "log_provider": "Microsoft-Windows-Sysmon",
+   "log_version": "5",
+   "original_event_uid": "777",
+   "product": {
+    "name": "Sysmon",
+    "vendor_name": "Microsoft"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "severity_id": 1,
+  "src_endpoint": {
+   "hostname": "ws07.lab.example.test",
+   "ip": "192.0.2.10",
+   "port": 50123
+  },
+  "time": 1772600767123,
+  "type_uid": 400101,
+  "unmapped": {
+   "DestinationPortName": "https",
+   "Keywords": "-9223372036854775808",
+   "Opcode": "0",
+   "ProcessID": "3100",
+   "ProviderGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+   "Task": "3",
+   "ThreadID": "3200",
+   "UserID": "S-1-5-18"
+  }
+ },
+ "input": {
+  "@timestamp": "2026-03-04T05:06:07.890Z",
+  "@version": "1",
+  "AccountName": "SYSTEM",
+  "AccountType": "User",
+  "Channel": "Microsoft-Windows-Sysmon/Operational",
+  "DestinationHostname": "-",
+  "DestinationIp": "198.51.100.20",
+  "DestinationIsIpv6": "false",
+  "DestinationPort": "443",
+  "DestinationPortName": "https",
+  "Domain": "NT AUTHORITY",
+  "EventID": "3",
+  "EventReceivedTime": "2026-03-04 00:06:08",
+  "EventTime": "2026-03-04 00:06:07",
+  "EventType": "INFO",
+  "ExecutionProcessID": "3100",
+  "Hostname": "ws07.lab.example.test",
+  "Image": "C:\\Program Files\\ExampleVendor\\agent.exe",
+  "Initiated": "true",
+  "Keywords": "-9223372036854775808",
+  "Message": "Network connection detected",
+  "OpcodeValue": "0",
+  "ProcessGuid": "{0a0a0a0a-1111-2222-3333-444444444444}",
+  "ProcessId": "4321",
+  "Protocol": "tcp",
+  "ProviderGuid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+  "RecordNumber": "777",
+  "RuleName": "-",
+  "Severity": "INFO",
+  "SeverityValue": "2",
+  "SourceHostname": "ws07.lab.example.test",
+  "SourceIp": "192.0.2.10",
+  "SourceIsIpv6": "false",
+  "SourceModuleName": "eventlog",
+  "SourceModuleType": "im_msvistalog",
+  "SourceName": "Microsoft-Windows-Sysmon",
+  "SourcePort": "50123",
+  "SourcePortName": "-",
+  "Task": "3",
+  "ThreadID": "3200",
+  "User": "LAB\\bob",
+  "UserID": "S-1-5-18",
+  "UtcTime": "2026-03-04 05:06:07.123",
+  "Version": "5",
+  "host": "collector.example.test",
+  "port": "40000",
+  "tags": "['syntheticDataset']"
+ },
+ "layout": "nxlog",
+ "note": "Hand-written expected outputs (IMPL-REVIEW M6). Synthetic input; values invented.",
+ "rule_ref": {
+  "activity_id": 1,
+  "actor": {
+   "process": {
+    "file": {
+     "name": "agent.exe",
+     "path": "C:\\Program Files\\ExampleVendor\\agent.exe",
+     "type_id": 1
+    },
+    "pid": 4321,
+    "uid": "{0a0a0a0a-1111-2222-3333-444444444444}"
+   },
+   "user": {
+    "name": "LAB\\bob"
+   }
+  },
+  "category_uid": 4,
+  "class_uid": 4001,
+  "connection_info": {
+   "direction_id": 2,
+   "protocol_name": "tcp"
+  },
+  "device": {
+   "hostname": "ws07.lab.example.test",
+   "type_id": 0
+  },
+  "dst_endpoint": {
+   "ip": "198.51.100.20",
+   "port": 443
+  },
+  "metadata": {
+   "event_code": "3",
+   "product": {
+    "name": "Sysmon"
+   },
+   "profiles": [
+    "host"
+   ],
+   "version": "1.10.0"
+  },
+  "severity_id": 1,
+  "src_endpoint": {
+   "hostname": "ws07.lab.example.test",
+   "ip": "192.0.2.10",
+   "port": 50123
+  },
+  "time": 1772600767123,
+  "type_uid": 400101
+ }
+}
