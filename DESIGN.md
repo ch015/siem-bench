@@ -1,7 +1,7 @@
 # siem-bench 설계 문서 (DESIGN.md)
 
-- 상태: **초안 r2 (코드 없음)**. 독립 검토를 반영한 개정판. 
-- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2)
+- 상태: **초안 r3 (코드 없음)**. 독립 검토를 반영한 개정판(r2)에, 남은 미확인 항목을 1차 출처로 다시 확인한 보강(r3)을 더했다.
+- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3)
 - 라이선스: MIT (본 저장소의 코드와 문서. 외부 데이터와 규칙은 각자의 라이선스를 따른다. §4 참조)
 
 > **사실 확인 표기 규칙**
@@ -41,13 +41,15 @@
 - OCSF(Open Cybersecurity Schema Framework)는 벤더 중립 이벤트 스키마다. 정규화 품질은 탐지 품질로 직결된다. `CommandLine`이 빠지거나 부모 프로세스 정보가 엉뚱한 경로에 들어가면 Sigma 규칙은 오류 없이 조용히 실패한다.
 - LLM으로 파서와 매핑을 자동화하는 연구가 나오고 있다(§1.2). 그러나 **같은 원본, 같은 정답, 같은 Sigma 규칙**으로 매퍼 오류가 탐지 손실로 어떻게 전파되는지 분해해 보여 주는 공개 벤치마크는 확인하지 못했다(웹 검색 1회와 아래 문헌 초록 기준. 체계적 조사는 v0.0 과제 ⚠️).
 
-### 1.2 관련 연구 (초록 수준 확인)
+### 1.2 관련 연구 (r3: 본문 일부 확인)
 
-| 연구 | 내용 (초록 기준) | 확인 | siem-bench와의 관계 |
+r3에서 arXiv HTML 본문을 읽었다. 앞부분(약 40k자)은 원문으로 읽었고, 나머지는 자동 추출 요약으로만 봤다. 요약에만 근거한 내용은 ⚠️로 표시한다. 코드 저장소 라이선스는 GitHub API로 직접 확인했다.
+
+| 연구 | 내용 | 확인 | siem-bench와의 관계 |
 |---|---|---|---|
-| Matryoshka, "Semantic-Aware Parsing for Security Logs" (Piet 외, arXiv 2506.17512, 2025-06) | LLM으로 레이블 없이 구문 분석기와 OCSF 등 공통 스키마로의 매핑 규칙을 생성한다. 생성물은 결정론적 파서로 수집 시점에 적용한다. 인간이 작성한 파서와 비교 평가했다 | ✅ 초록. "OCSF 매핑이 여전히 어렵다"는 서술은 검색 요약 기준이고 본문 정독은 ⚠️ 미확인 | `llm-spec-author`(§7.2)와 같은 계열의 접근이다. **외부 기준선 후보**. 차이: siem-bench는 매핑 품질을 탐지 영향까지 이어서 측정한다 |
-| "Beyond Collection: Measuring the Detection Efficacy of Modern Security Logging Standards" (Holeman 외, arXiv 2605.05531, 2026-05) | SETC 프레임워크로 RCE 50건 시나리오를 재현하고 CIM, OCSF, ECS의 텔레메트리 완전성과 탐지 가능성을 비교했다 | ✅ 초록 | **표준 간 비교**다. siem-bench는 하나의 표준(OCSF) 안에서 **매퍼 간 비교**와 손실 원인 분해(Δ_schema/Δ_pipeline/Δ_mapper)에 집중한다 |
-| AuditBench (arXiv 2606.10281) | 보안 감사 로그 조사 과제에 대한 LLM 벤치마크 | ⚠️ 검색 결과 요약만 봄 | 조사(investigation) 과제다. 정규화는 다루지 않는 것으로 보인다 |
+| Matryoshka, "Semantic-Aware Parsing for Security Logs" (Piet 외, arXiv 2506.17512, v2 2025-11) | LLM으로 레이블 없이 구문 분석기와 OCSF 등 공통 스키마로의 매핑 규칙을 생성하고, 생성물을 결정론적으로 적용한다. 서론에 "the inherent difficulty of mapping to normalized security taxonomies for both humans and machines"라는 서술이 있다(원문 ✅). 다만 매핑이 "가장 어려운 단계"라고 단정하지는 않는다. 평가 지표는 Mapping Accuracy와 질의 단위 precision/recall이고, Sigma 같은 탐지 규칙 영향은 평가하지 않는다(⚠️ 요약 기준) | ✅ 초록, 서론 원문 / ⚠️ 평가 절 세부 | `llm-spec-author`(§7.2)와 같은 계열이다. 코드는 `julien-piet/matryoshka`에 있고 **GPL-3.0**이다 ✅. 외부 기준선으로 쓰려면 import하지 않고 **별도 프로세스로 실행하는 어댑터**로만 연결한다(§7.2, ⚖️) |
+| "Beyond Collection: Measuring the Detection Efficacy of Modern Security Logging Standards" (Holeman 외, arXiv 2605.05531, 2026-05) | SETC로 RCE 50건을 재현해 CIM, OCSF(1.6.0, 원문 ✅), ECS를 비교한다. 탐지 가능성은 수동 분석과 LLM 분석으로 판정한다(⚠️ 요약 기준). 같은 표준 안에서 매퍼를 비교하지는 않는다(⚠️ 요약 기준) | ✅ 초록, 앞부분 원문 / ⚠️ 방법 세부 | **표준 간 비교**다. siem-bench는 하나의 표준 안에서 **매퍼 간 비교**와 손실 원인 분해(Δ_schema/Δ_pipeline/Δ_mapper)에 집중하고, 탐지는 Sigma 규칙으로 결정론적으로 판정한다. SETC 코드 `hackgnar/setc`(MIT ✅)와 데이터 `hackgnar/setc-data`(MIT ✅)는 컷오프 이후 데이터 후보로 검토한다(v0.5) |
+| AuditBench ("Benchmarking and Exploring the Capabilities of LLMs for Attack Investigations", arXiv 2606.10281, v2 2026-09) | Linux/Windows 감사 로그로 경보 분류부터 지속성 메커니즘 식별까지 4개 조사 과제를 평가하는 LLM 벤치마크 | ✅ 초록 | 조사 과제다. 초록에는 OCSF나 정규화 언급이 없다. 본문은 확인하지 않았다(v0.0) |
 | SigmaHQ `pySigma-pipeline-ocsf` | Sigma 필드 → OCSF 경로 공식 처리 파이프라인(MIT, v0.1.2 2026-05-07, pre-release 표시) | ✅ | **주 참조 파이프라인**으로 채택(§8.2) |
 | `Bobby-Gray/pysigma_ocsf` | 개인 저장소의 Sigma→OCSF 매핑(MIT, 마지막 갱신 2024-06) | ✅ | 참조만 |
 
@@ -114,7 +116,7 @@ OCSF 1.10에서 확인한 사실 ✅:
 
 - System 카테고리(1) 클래스(Process Activity 1007, File System Activity 1001 등)는 `system.json`에서 `actor`와 `device`를 필수 속성으로 가진다. 프로세스와 파일 이벤트는 core만으로 표현할 수 있다.
 - Network Activity(4001)의 속성에는 `process`, `actor`, `device`가 없다. `actor`와 `device`는 **host 프로파일**(`profiles/host.json`)로만 추가된다. 같은 Network 카테고리의 DNS Activity(4003)도 같은 사정이다. IAM 카테고리(Authentication 3002 등)는 `iam.json`에 `actor`(recommended)가 있지만 `device`는 없으므로 호스트 정보는 host 프로파일이 필요하다.
-- Sysmon 12/13/14에 대응하는 Registry Key Activity와 Registry Value Activity는 core가 아니라 **windows 확장**(`extensions/windows`, 확장 uid 2)에 있다. 최종 class_uid는 확장 uid와 카테고리로 계산되는 값(201001/201002로 예상)이다 ⚠️ 컴파일된 스키마로 확인 필요.
+- Sysmon 12/13/14에 대응하는 Registry Key Activity와 Registry Value Activity는 core가 아니라 **windows 확장**(`extensions/windows`, 확장 uid 2)에 있다. 최종 class_uid는 Registry Key Activity **201001**, Registry Value Activity **201002**다 ✅(schema.ocsf.io `/api/1.10.0/classes/win/registry_*_activity`, r3 확인).
 - `time_dt` 같은 `*_dt` 형제 속성은 **datetime 프로파일**이 붙을 때만 생긴다.
 
 따라서 구성을 다음과 같이 정의한다.
@@ -141,17 +143,39 @@ OCSF 1.10에서 확인한 사실 ✅:
 
 | 데이터셋 | 저장소 | 라이선스 | 확인 | 형식과 특징 | 사용 계획 |
 |---|---|---|---|---|---|
-| OTRF Security-Datasets | `OTRF/Security-Datasets` | MIT | ✅ (저장소 단위) | zip 안에 JSON Lines. **EVTX 원문이 아니라 수집기를 거쳐 평탄화된 JSON**이다. 모든 레코드에 `@timestamp`, `Hostname`, `Message`(렌더링된 전체 텍스트), `Keywords`, `SourceName`, `TimeCreated`, `ProviderGuid` 등이 있다(샘플 1개 실측) ✅. `atomic/windows` zip 155개, `_metadata` YAML 104개(그중 Windows 100개) ✅. zip과 메타데이터의 1:1 대응 여부는 ⚠️ 미확인 | **v0.1 1차 소스**. 소스 어댑터로 native 정규 표현으로 바꾼다(§5.0) |
+| OTRF Security-Datasets | `OTRF/Security-Datasets` | LICENSE 파일: MIT. **단, README에 "License: GPL-3.0" 절이 남아 있다**(아래 주의사항) | ✅ (LICENSE 파일, README, LICENSE 변경 이력) ⚖️ | zip 안에 JSON Lines. **EVTX 원문이 아니라 수집기를 거쳐 평탄화된 JSON**이다(§4.1.1 실측) | **v0.1 1차 소스**. 소스 어댑터로 native 정규 표현으로 바꾼다(§5.0). 재배포하지 않는다 |
 | Splunk attack_data | `splunk/attack_data` | Apache-2.0 | ✅ (저장소 단위) | 데이터 파일은 Git LFS. 데이터셋마다 YAML 메타데이터(`mitre_technique`, `sourcetype`, `source`). 같은 기법 디렉터리 안에 Windows 로그와 벤더 제품 로그(`crowdstrike_falcon.log`, `cisco_evm_*.log` 등)가 섞여 있다 ✅(T1003.001/atomic_red_team 확인) | v0.2 2차 소스. **허용 목록 방식**으로 파일을 고른다: `windows-sysmon*.log`, `windows-security.log`만. 벤더 제품 로그와 최상위 `cisco_*`, `malware`, `honeypots`, `m365_copilot` 등은 제외 |
 | EVTX-ATTACK-SAMPLES | `sbousseaden/EVTX-ATTACK-SAMPLES` | GPL-3.0 | ✅ (`LICENSE.GPL`) | 원본 `.evtx` 파일 | v0.2+ EVTX 직접 파싱 경로 검증용. **로컬 전용**(§4.4) |
-| SigmaHQ `regression_data` | `SigmaHQ/sigma` 안의 `regression_data/` | 별도 라이선스 표시 없음. 저장소 LICENSE는 규칙(DRL)과 명세(퍼블릭 도메인)만 언급 | ⚠️ 데이터 라이선스 미확인 ⚖️ | r2026-07-01 기준 evtx/json 파일 394개 ✅. 규칙별로 일치해야 하는 샘플 | **G3 보조 기준 후보**(이벤트 단위 정답). 라이선스가 확인될 때까지 로컬 전용으로만 검토 |
+| SigmaHQ `regression_data` | `SigmaHQ/sigma` 안의 `regression_data/` | 디렉터리 안에 별도 라이선스 파일은 없다. 저장소 README의 "Licenses" 절은 "The content of this repository is released under the Detection Rule License (DRL) 1.1"이라고 적는다 ✅. LICENSE 파일은 규칙(DRL)과 명세(퍼블릭 도메인)만 언급한다 | ✅ (README 기준 DRL 1.1) ⚖️ (규칙이 아닌 로그 샘플에 DRL 조건이 어떻게 적용되는지) | r2026-07-01 기준 evtx/json 파일 394개 ✅. 규칙별로 일치해야 하는 샘플 | **G3 보조 기준 후보**(이벤트 단위 정답). DRL 1.1을 적용해 내려받아 쓰고, 재배포하지 않는다. 경보 출력에는 규칙 author를 보존한다 |
 | Atomic Red Team | `redcanaryco/atomic-red-team` | MIT | ✅ | 로그가 아니라 공격 절차 정의 | OTRF 메타데이터가 링크하는 절차 확인용. 직접 실행은 v1.0 이후, `docs/lab-safety.md` 선행 |
 
 세부 주의사항:
 
-- ⚠️ **미확인**: 저장소 단위 라이선스만 확인했다. v0.1에서 쓸 데이터셋마다 README와 메타데이터를 확인하고 결과를 `specs/datasets/*.yaml`의 `license_note`에 남긴다.
-- ⚠️ **미확인**: 데이터셋별 이벤트 수와 유형 분포. OTRF 샘플 1개(`psh_powershell_httplistener`, 110건: Sysmon 10/13/12/7/22, Security 5158/5156/5154, Eventlog 1102)만 실측했다. v0.1 데이터 조사에서 전수 측정한다.
+- **OTRF 라이선스 불일치 (r3 발견)** ✅: `LICENSE` 파일은 처음(2018)에 GPL-3.0이었고, 2021-08-02 커밋 `16404401`("Create LICENSE")에서 MIT로 바뀌었다. 그런데 README에는 지금도 "# License: GPL-3.0" 절이 있고 이전 저장소(`Cyb3rWard0g/Security-Datasets`)의 GNU GPL 링크를 건다(README 상단 배지는 MIT). 2021-08-02 이전에 공개된 데이터가 어느 조건으로 배포되는지, 기여자 동의 없이 재라이선스가 유효한지는 ⚖️ 법적 해석이 필요하다. **대응**: OTRF 데이터는 GPL-3.0일 수도 있다고 보고 EVTX-ATTACK-SAMPLES와 같은 보수적 정책을 적용한다. 즉 원본과 원본 값을 담은 파생 레코드(G2)를 배포하지 않는다(§4.4). 재배포 여부를 바꾸려면 OTRF 메인테이너에게 확인을 받아야 한다(소유자 결정 사항).
+- 파일 단위 라이선스 예외: OTRF Windows 메타데이터 YAML 100개 중 라이선스를 언급하는 파일은 0개다 ✅(r3 전수 검색). Splunk attack_data의 `datasets/TEMPLATE.yml`에는 라이선스 필드가 없다 ✅. 개별 데이터 파일 안에 조건이 숨어 있을 가능성까지 배제할 수는 없으므로, 새 데이터셋을 추가할 때마다 README와 메타데이터를 확인해 `specs/datasets/*.yaml`의 `license_note`에 남긴다.
 - 데이터 시기: OTRF 샘플은 2020년 수집, OTRF 저장소 마지막 푸시는 2024-03-20 ✅. 대부분 현행 LLM의 학습 컷오프 이전 공개분이다(§7.4 오염).
+
+#### 4.1.1 OTRF atomic/windows 실측 (r3)
+
+커밋 `d9d40ef1`의 `datasets/atomic/windows` zip 155개(85.0MB)와 `_metadata/SDWIN-*.yaml` 100개를 격리 디렉터리에 받아 전수 측정했다 ✅.
+
+- zip 구성: JSON 멤버 131개, 패킷 캡처 47개(`.cap` 43, `.pcapng` 4), macOS 리소스 포크(`__MACOSX/._*`) 14개(JSON이 아님). 어댑터는 JSON Lines 멤버만 읽고 `__MACOSX/`는 건너뛴다.
+- 레코드 수: **788,932건**.
+- 메타데이터 대응: 메타데이터가 가리키는 Windows zip 링크는 144개다. 그중 142개가 실제 zip과 맞고, 2개는 없는 파일을 가리킨다. **메타데이터가 없는 zip은 13개**다. 이 13개는 G3 보조 기준에서 뺀다.
+- 수집기 형식이 둘이다. (a) NXLog 계열로 보이는 형식: `@version`, `EventReceivedTime`, `SourceModuleName`, `SourceModuleType`, `host`, `port`, `tags`, `EventTime`, `Severity`, `SeverityValue` 등이 붙는다. (b) 다른 형식: `Level`, `TimeCreated`가 있다. 어느 수집기인지는 데이터에 명시되어 있지 않다. 모든 레코드의 90% 이상에 있는 키는 `@timestamp`, `Channel`, `EventID`, `Hostname`, `Keywords`, `ProviderGuid`, `SourceName`, `Task`다.
+- 주요 이벤트 유형(레코드 수 / 포함 데이터셋 수):
+
+  | 유형 | 레코드 | 데이터셋 | | 유형 | 레코드 | 데이터셋 |
+  |---|---|---|---|---|---|---|
+  | Sysmon 10 | 250,676 | 114 | | Security 5156 | 10,782 | 110 |
+  | Sysmon 12 | 148,641 | 114 | | Sysmon 11 | 6,650 | 113 |
+  | Sysmon 7 | 76,227 | 114 | | Sysmon 3 | 3,842 | 94 |
+  | Sysmon 13 | 65,137 | 114 | | Security 4688 | 1,970 | 107 |
+  | PowerShell 800 | 41,032 | 66 | | Sysmon 1 | 1,534 | 106 |
+  | PowerShell 4103 | 35,913 | 64 | | Security 4624 | 1,221 | 92 |
+  | Security 4658 | 33,060 | 109 | | Sysmon 22 | 710 | ⚠️ 미집계 |
+
+  측정 스크립트는 v0.1의 `siem-bench profile` 명령으로 구현해 재현할 수 있게 한다(§13).
 
 ### 4.2 표준, 규칙, 도구
 
@@ -165,7 +189,7 @@ OCSF 1.10에서 확인한 사실 ✅:
 | Sigma 규칙 | `SigmaHQ/sigma` | 규칙: DRL 1.1, 명세와 로고: 퍼블릭 도메인 | ✅ | 최신 릴리스 `r2026-07-01` ✅. 규칙 디렉터리: `rules`, `rules-threat-hunting`, `rules-emerging-threats`, `rules-dfir`, `rules-compliance`, `rules-placeholder`, `deprecated`, `unsupported` ✅. `rules/windows/` 규칙 2,403개 ✅ |
 | Sigma 명세 | `SigmaHQ/sigma-specification` | 퍼블릭 도메인 | ✅ | 수식어 목록은 `specification/sigma-appendix-modifiers.md` ✅ |
 | pySigma | `SigmaHQ/pySigma` | LGPL-2.1 | ✅ | 규칙 파싱과 처리 파이프라인 |
-| **pySigma OCSF 파이프라인** | `SigmaHQ/pySigma-pipeline-ocsf` | MIT | ✅ | 2025-02 생성, 최신 릴리스 v0.1.2(2026-05-07), README에 pre-release 표시. HEAD(`3a84aec8`)의 pyproject는 0.1.3(미릴리스) ✅. 지원 logsource: process_creation, network_connection, dns_query, image_load, file_*, registry_* 등 ✅. **대상 OCSF 버전 표기 없음** ⚠️ |
+| **pySigma OCSF 파이프라인** | `SigmaHQ/pySigma-pipeline-ocsf` | MIT | ✅ | 2025-02 생성, 최신 릴리스 v0.1.2(2026-05-07), README에 pre-release 표시. HEAD(`3a84aec8`)의 pyproject는 0.1.3(미릴리스) ✅. 지원 logsource: process_creation, network_connection, dns_query, image_load, file_*, registry_* 등 ✅. 대상 OCSF 버전은 문서나 패키지 메타데이터에 선언되어 있지 않다. 다만 PR #18 제목이 "correct and deepen network_connection field mappings to OCSF 1.5 Network Activity"라서 1.5 무렵을 기준으로 작성된 것으로 보인다 ✅(PR 제목). **1.10.0 C1 호환성 점검 결과는 §8.2** |
 | pySigma 파이프라인(sysmon, windows) | `SigmaHQ/pySigma-pipeline-*` | LGPL-2.1 | ✅ | native 기준선 필드 매핑 참고 |
 | pySigma SQLite 백엔드 | `SigmaHQ/pySigma-backend-sqlite` | LGPL-3.0 | ✅ | 자체 평가기 교차 검증용 로컬 백엔드 후보(§8.2) |
 | sigma-cli | `SigmaHQ/sigma-cli` | LGPL-2.1 | ✅ | 선택 |
@@ -191,14 +215,18 @@ OCSF 1.10에서 확인한 사실 ✅:
    | G1 매핑 명세 (본 프로젝트 저작물, 원본 값 없음) | 공개(MIT) + canary | **비공개 보관**. 공개 저장소에는 파일별 SHA-256만 커밋(사전 약속, commitment) |
    | G2 레코드 단위 정답 (원본 값 포함) | MIT/Apache 출처: 로컬 생성이 기본. 공개 여부는 v0.2에 결정 ⚖️ | 비공개 보관 |
    | `rule-ref` 매핑 YAML | 공개 | **비공개 보관**. 참조 매퍼의 매핑은 사실상 정답과 같은 정보이기 때문 |
-   | GPL 출처(EVTX-ATTACK-SAMPLES)에서 만든 G2 | 배포하지 않음 ⚖️. 명세와 생성 스크립트만 공개 | 비공개 |
+   | GPL 출처(EVTX-ATTACK-SAMPLES)와 GPL 가능성이 있는 출처(OTRF, §4.1)에서 만든 G2 | 배포하지 않음 ⚖️. 명세와 생성 스크립트만 공개 | 비공개 |
 
    비공개 분할은 메인테이너가 보관하고, 제출된 매퍼를 메인테이너 환경에서 채점한다(§9.5). 메이저 버전이 바뀌어 test 분할을 퇴역시킬 때 공개하고, 커밋해 둔 SHA-256으로 그동안 내용이 바뀌지 않았음을 보인다.
 3. **Sigma 규칙(DRL 1.1)**: 규칙 파일을 저장소에 복사하지 않는다. 릴리스 태그와 규칙 ID 목록으로 고정한다. 결과 보고서와 경보 출력에는 규칙의 `author`를 보존하고, 규칙 링크와 DRL 링크를 둔다 ✅(DRL 원문 확인).
 4. **ATT&CK**: 기법 데이터를 저장소에 포함하면 MITRE 저작권 표시와 라이선스 문구를 그대로 둔다 ✅.
 5. **LGPL 의존성(pySigma LGPL-2.1, pySigma-backend-sqlite LGPL-3.0)**: 수정하지 않고 라이브러리로 import한다. 소스를 복사하거나 수정본을 포함하지 않는다. Python 패키지 import는 LGPL과 충돌하지 않는다는 것이 일반적 해석이다 ⚖️. 수정이 필요하면 upstream에 기여하고 수정본을 쓰지 않는다.
 6. **테스트 픽스처**: 채점기 골든 테스트와 Sigma 평가기 명세 테스트는 **직접 작성한 합성 레코드와 합성 규칙만** 쓴다. GPL EVTX나 DRL 규칙을 픽스처로 넣지 않는다. 실제 규칙이 꼭 필요하면 DRL 표시(author, 링크, 라이선스)를 붙인다.
-7. **LLM 출력**: 응답 캐시를 공개하기 전에 사용하는 제공자별 이용약관의 출력 공개 조항을 확인하고 §14에 조항을 기록한다 ⚠️ 미확인.
+7. **LLM 출력** (r3 확인, 2026-11-29 조회): 세 제공자의 주 약관 모두 출력의 권리를 고객에게 둔다. 주 약관 본문에는 출력 공개를 직접 금지하는 조항이 없다. 대신 경쟁 모델 개발 금지 조항이 공통으로 있다.
+   - Anthropic Commercial Terms(Effective Jun 17, 2025): "Customer … owns its Outputs". 경쟁 제품·모델 개발 목적의 이용을 금지한다(D.4) ✅.
+   - OpenAI Services Agreement(Effective Jan 1, 2026): "Customer … owns all Output". Output으로 경쟁 모델을 개발하는 것을 금지한다(3.3(e)) ✅. 본문이 참조하는 "Sharing and Publication Policy"는 읽지 않았다 ⚠️.
+   - Google Gemini API Additional Terms(Effective Mar 23, 2026): Google은 생성 콘텐츠의 소유권을 주장하지 않는다. 경쟁 모델 개발을 금지한다. Search/Maps grounding 결과는 캐시와 학습을 제한한다 ✅. 참조하는 Google APIs Terms of Service는 읽지 않았다 ⚠️.
+   - **방침**: 공개하는 응답 캐시는 연구 재현용으로만 쓰도록 README에 명시하고, grounding 기능은 쓰지 않는다. 연결된 하위 정책(Usage Policy, Sharing and Publication Policy, Google APIs ToS)은 v0.3에서 모델을 확정할 때 확인한다. 이 문서는 법률 자문이 아니다 ⚖️.
 8. `NOTICE`와 `third_party/LICENSES/`(v0.1)에 위 내용을 모은다.
 
 ## 5. 정답 데이터(Ground Truth) 구성
@@ -419,7 +447,7 @@ RunContext = { ocsf_config: "C1", class_hint: list[int] | None, ... }
 | `llm-direct-fewshot` | LLM | 위에 dev 예시 k개 추가(같은 데이터셋에서 온 예시는 쓰지 않음, §7.3) |
 | `llm-direct-schema` | LLM | 구조화 출력/JSON 스키마 강제(제공자 지원 시) |
 | `llm-spec-author` | LLM + 결정론 | 유형마다 LLM이 dev 샘플을 보고 rule-ref와 같은 DSL로 매핑 명세를 작성한다. 실행은 결정론적 해석기로 한다 |
-| `external-*` | 외부 | 라이선스가 허용하는 외부 매퍼. Matryoshka 등 논문 구현의 공개 여부와 라이선스는 ⚠️ 미확인. **v0.3 기준선에 최소 1개**를 목표로 하고, 없으면 그 사실과 조사 내역을 보고한다 |
+| `external-*` | 외부 | 라이선스가 허용하는 외부 매퍼. 1순위 후보는 Matryoshka 구현 `julien-piet/matryoshka`(**GPL-3.0** ✅, r3)다. 본 저장소(MIT)에 코드를 넣거나 import하지 않고, 별도 설치한 도구를 **하위 프로세스로 실행해 입출력만 주고받는 어댑터**로 연결한다(⚖️). 이 도구는 원래 비정형 로그 라인용이므로, 이미 구조화된 Windows 이벤트에 어떻게 적용할지는 v0.3에서 확인한다 ⚠️. **v0.3 기준선에 최소 1개**를 목표로 하고, 없으면 조사 내역을 보고한다 |
 
 ### 7.3 공정성 규칙 (r2 신설)
 
@@ -484,8 +512,8 @@ RunContext = { ocsf_config: "C1", class_hint: list[int] | None, ... }
   - native: `pySigma-pipeline-sysmon` / `-windows` (버전 고정).
   - **주 참조 OCSF 파이프라인: SigmaHQ `pySigma-pipeline-ocsf`**(릴리스 v0.1.2 또는 착수 시점 최신 릴리스. 커밋 SHA 고정). 정답 작성자와 독립적으로 만들어진 공식 파이프라인을 써서 자체 파이프라인의 순환성 교란을 피한다.
   - 정답 정렬 파이프라인: G1에서 자동 생성(§6.4). 비교 조건.
-  - 공식 파이프라인이 대상으로 하는 OCSF 버전은 표기되어 있지 않다 ⚠️. v0.2 착수 시 C1(1.10.0) 스키마에 없는 경로를 쓰는지 검사하고 결과를 Δ_pipeline 해석에 반영한다.
-  - 관찰 사항(검토 시점 HEAD `3a84aec8`): `dns_query` 매핑에서 `Image`가 `query.hostname`으로 매핑되어 있다 ✅. 결함으로 보이며 Δ_pipeline이 잡아낼 사례다. 확인 후 upstream에 보고한다.
+  - **1.10.0 C1 호환성 점검 (r3)** ✅: HEAD `3a84aec8`의 `ocsf.py`에서 필드 매핑 블록 38개, 매핑 261개를 추출해 OCSF 1.10.0 C1 스키마(schema.ocsf.io export, `extensions=win&profiles=host`)의 클래스·객체 트리로 경로를 풀어 봤다. 결과: **149개는 유효한 OCSF 경로**, **49개는 의도적으로 `unmapped.*`**에 넣는 매핑, **63개는 원본 필드명을 그대로 두는 항등 매핑**(예: `windows_security`의 `SubjectUserName → SubjectUserName`, `pipe_created`), **스키마에 없는 OCSF 경로는 0개**였다. 경로 존재만 본 점검이며, 각 경로가 그 logsource의 대상 클래스에 속하는지는 v0.2에서 클래스별로 다시 검사한다. 항등 매핑 63개를 참조하는 규칙은 OCSF 출력에서 발화할 수 없으므로 Rule Convertibility에서 "미매핑 필드"로 분류한다.
+  - 관찰 사항(HEAD `3a84aec8`): `dns_query` 매핑에서 `Image`가 `query.hostname`으로 매핑되어 있다 ✅. 경로 자체는 유효하지만 의미상 결함으로 보이며 Δ_pipeline이 잡아낼 사례다. 2026-11-29 기준 upstream에 관련 이슈는 없다(저장소 이슈 검색 "dns" ✅. 열린 PR #36은 레지스트리 카테고리의 `Image` 매핑을 다룬다). upstream 보고는 외부 공개 행동이므로 **소유자 결정 사항**으로 남긴다.
 - **평가 방식**: pySigma로 규칙을 파싱해 AST를 얻고, **AST를 JSON 레코드에 직접 평가하는 자체 평가기**를 쓴다. SIEM 백엔드 의존성과 백엔드 변환 버그를 측정에서 빼기 위해서다.
 - **수식어 지원**: Sigma 명세의 수식어 전체 목록 ✅ — generic(`all`, `startswith`, `endswith`, `contains`, `exists`, `cased`, `neq`), string(`windash`, `re`와 하위 수식어), encoding(`base64`, `base64offset`, `utf16le`, `utf16be`, `utf16`, `wide`), numeric(`lt`, `lte`, `gt`, `gte`), time(`minute`~`year`), IP(`cidr`), specific(`expand`, `fieldref`). v0.2에서 선택된 규칙의 **수식어 사용 빈도를 먼저 측정**하고, 사용 규칙 비율이 높은 순으로 지원 목록을 정한다. 지원하지 않는 수식어를 쓰는 규칙은 제외하고 비율을 보고한다(목표: 제외 5% 이하).
 - **평가기 검증**: 명세 테스트(합성 규칙과 합성 레코드, §4.4-6)와 `pySigma-backend-sqlite`(LGPL-3.0) 결과의 표본 교차 비교.
@@ -535,7 +563,7 @@ siem-bench/
 
 세 방법을 두고 서로 교차 검증한다.
 
-1. **ocsf-server 컨테이너**(버전 고정)의 `/api/v2/validate` ✅(라우트 확인). 구성(프로파일, 확장) 지정 방식은 ⚠️ 미확인.
+1. **ocsf-server 컨테이너**(버전 고정)의 `/api/v2/validate` ✅(라우트 확인). 구성 지정 방식 ✅(r3, `lib/schema/validator2.ex` @ `b573f347`): 프로파일은 **이벤트의 `metadata.profiles` 배열**로 정하고, 정의되지 않은 프로파일은 `profile_unknown` 오류가 된다. 클래스(확장 클래스 포함)는 이벤트의 `class_uid`로 찾는다. 질의 매개변수는 `missing_recommended`(권장 속성 누락 경고) 하나다. 따라서 매퍼 출력에 `metadata.profiles: ["host"]`가 있어야 C1 기준으로 검증된다.
 2. 고정 스키마를 `ocsf-lib-py`로 컴파일하고, 선택된 구성의 JSON Schema를 만들어 `jsonschema`로 검증.
 3. 자체 검증기(필수 속성, 타입, enum, 경로 존재 여부). Hallucinated Attribute Rate 계산에 쓴다.
 
@@ -612,21 +640,42 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 | 소스 편중 | v0.x는 Windows 중심 | 결론의 범위를 소스별로 한정 |
 | 운영 위험(1인 메인테이너) | 비공개 분할 보관과 채점이 한 사람에게 달려 있다 | 해시 공개, 채점 절차 문서화, 공동 메인테이너 확보를 v1.0 조건으로 둔다 |
 
-## 12. 예산과 외부 의존 (r2 신설)
+## 12. 예산과 외부 의존 (r2 신설, r3 보강)
 
-### 12.1 LLM 호출 수와 비용 추정
+### 12.1 LLM 호출 수와 비용 추정 (r3: 금액 추정 추가)
 
 호출 수 = 레코드 수 × 직접 변환 변형 수 × 클래스 힌트 조건 수 × 모델 수 × 반복 k (+ 값 치환 세트).
 
 | 시나리오 | 레코드 | 변형 | 힌트 조건 | 모델 | k | 호출 수 |
 |---|---|---|---|---|---|---|
-| 전체 실행(상한 예시) | 10,000 | 3 | 2 | 4 | 3 | 720,000 |
-| **v0.3 계획** | P_acc 표본 약 1,500 | 3 | 2 (no-hint는 1개 모델만) | 3 | 3 | 약 30,000~40,000 |
-| 파일럿 | 100 | 3 | 1 | 3 | 1 | 900 |
+| 전체 실행(상한 예시) | 10,000 | 3 | 2 | 4 | 3 | 720,000 (모델당 180,000) |
+| **v0.3 계획** | P_acc 표본 약 1,500 | 3 | hint는 3개 모델, no-hint는 1개 모델 | 3 | 3 | **54,000** (hint 40,500 + no-hint 13,500) |
+| 파일럿 | 100 | 3 | 1 (hint) | 3 | 1 | 900 (모델당 300) |
 
+r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r3에서 54,000으로 바로잡았다.
+
+**금액 추정 (추정치다. 파일럿 실측 후 갱신한다)**
+
+- 단가 출처(조회일 2026-11-29, 각 사 공식 가격 페이지, 표준 등급, 배치 아님, USD / 1M 토큰) ✅:
+  - Anthropic https://platform.claude.com/docs/en/about-claude/pricing : Claude Sonnet 5.5 입력 $2 / 출력 $10. Claude Haiku 5.5 입력 $0.10 / 출력 $0.50(프롬프트 100,000토큰 이하. 초과 시 $0.50 / $2.50). Batch는 50% 할인으로 명시.
+  - Google https://aistudio.google.com/docs/pricing (ai.google.dev에서 이동됨) : gemini-3.8-flash 입력 $0.75 / 출력 $3.75(2026-12-31까지), **2027-01-01부터 $1.50 / $7.50**.
+  - 대표 모델은 상위 중간 등급 1개(Sonnet 5.5), 저가 등급 1개(Haiku 5.5), 다른 제공자의 중간 등급 1개(gemini-3.8-flash)로 골랐다. 실제 실험 모델은 v0.3에서 정한다.
+- **가정(호출당 토큰)**: 입력은 지시문 약 400 + 스키마 발췌 약 3,000 + 이벤트 1건 약 600 = **4,000**(0-shot, schema 강제). few-shot은 예시 3개(각 이벤트 600 + 정답 800)를 더해 **8,000**. 세 변형 평균 입력 **5,333**, 출력 **800**(OCSF JSON 1건). 이 값은 OTRF 실측 레코드 크기를 토큰으로 바꾼 측정값이 아니라 설계 가정이다 ⚠️.
+- 호출당 비용 = 5,333 × 입력 단가 / 1e6 + 800 × 출력 단가 / 1e6:
+  - Sonnet 5.5 ≈ $0.0187, Haiku 5.5 ≈ $0.00093, gemini-3.8-flash ≈ $0.0070(2027년 단가 $0.0140).
+
+| 시나리오 | Sonnet 5.5 | Haiku 5.5 | gemini-3.8-flash (현재 / 2027) | 합계 |
+|---|---|---|---|---|
+| 파일럿(모델당 300호출) | $5.6 | $0.3 | $2.1 / $4.2 | **약 $8~10** |
+| v0.3 hint(모델당 13,500호출) | $252.0 | $12.6 | $94.5 / $189.0 | — |
+| v0.3 no-hint(Sonnet 5.5만 13,500호출) | $252.0 | — | — | — |
+| **v0.3 계획 합계(54,000호출, 입력 약 288M / 출력 약 43M 토큰)** | | | | **약 $611 (2027 단가 적용 시 약 $706)** |
+| 상한 예시(모델당 180,000호출, 위 3개 모델만 계산) | $3,360 | $168 | $1,260 / $2,520 | 약 $4,788 / $6,048 + 4번째 모델(오픈 가중치는 GPU 비용) |
+
+- Batch API(Anthropic 50% 할인)를 쓰면 지연 측정이 어려워지므로 지연 측정용 표본만 표준 호출로 하고 나머지는 배치로 돌리는 방안을 v0.3에서 검토한다. 위 표는 할인 없는 상한이다.
+- 프롬프트 캐싱(스키마 발췌 고정 부분)을 쓰면 입력 비용이 더 줄 수 있으나 위 추정에는 넣지 않았다.
+- **갱신 조건**: 파일럿(900호출)에서 호출당 실제 입력·출력 토큰을 측정하고, 그 시점 단가로 이 표를 다시 계산한다. 실행 구성에는 **`budget_usd` 상한**(v0.3 제안 $800)을 두고 누적 비용이 넘으면 멈춘다.
 - `llm-spec-author`는 유형 수 × 소수 호출이라 무시할 만하다.
-- 토큰과 금액은 파일럿에서 실측한 호출당 평균 토큰으로 계산하고 표를 갱신한다. 현재 단가는 적지 않는다(측정일 단가를 결과에 기록).
-- 실행 구성에 **`budget_usd` 상한**을 두고, 누적 비용(매니페스트 기록)이 넘으면 실행을 멈춘다.
 - 탐지 평가(P_det 전체 레코드)는 비용이 크므로 LLM 매퍼는 **P_det의 부분집합**(test 데이터셋 중 일부 전체)에만 돌린다. 범위는 파일럿 결과로 정한다.
 
 ### 12.2 연산 자원
@@ -638,7 +687,7 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 
 | 의존 | 위험 | 대응 |
 |---|---|---|
-| Splunk attack_data Git LFS | LFS 대역폭과 할당량 제한 가능성 ⚠️ 정책 미확인 | 받은 파일은 SHA-256으로 검증하고 로컬 캐시. 팀 내부 미러를 두되 공개 재배포는 하지 않음 |
+| Splunk attack_data Git LFS | GitHub 문서(https://docs.github.com/en/billing/concepts/product-billing/git-lfs, 2026-11-29 조회) ✅: LFS 파일 다운로드 대역폭은 **저장소 소유자**의 사용량으로 계산된다. 무료 할당은 계정 플랜별(Free/Pro 10 GiB, Team/Enterprise Cloud 250 GiB)이고 청구 주기마다 초기화된다. 소유자 예산이 $0이면 초과 시 그 달의 LFS 사용이 막힌다. 즉 우리의 다운로드가 Splunk의 할당량을 쓰고, 할당량이 차면 그 달에는 받을 수 없다 | 꼭 필요한 파일만 허용 목록으로 받고(§4.1), SHA-256으로 검증해 로컬 캐시에 두어 다시 받지 않는다. CI에서는 받지 않는다(테스트는 합성 픽스처만). 팀 내부 미러를 두되 공개 재배포는 하지 않는다 |
 | 상용 LLM API | 단종, 가격 변경, 동작 변경 | 스냅샷 ID 고정, 응답 캐시, 오픈 가중치 기준선 |
 | GitHub 저장소 | 이동, 삭제, 강제 푸시 | 커밋 SHA 고정, 해시 검증. 소실 시 해당 데이터셋을 결과에서 표시 |
 | `pySigma-pipeline-ocsf` | pre-release, 매핑 변경 가능 | 커밋 SHA 고정, 버전 간 차이는 Δ_pipeline으로 보고 |
@@ -699,12 +748,14 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 
 ## 14. 사실 확인 로그
 
-확인일: 2026-11-29. 방법: GitHub REST API(`gh api`: 저장소 메타데이터, `/license`, `/releases`, `/git/matching-refs`, `/contents?ref=`, 트리), 저장소 파일 직접 열람, arXiv API 초록, 웹 검색. r2에서 검토자 주장도 모두 직접 다시 확인했다.
+확인일: 2026-11-29(r1, r2, r3). 방법: GitHub REST API(`gh api`: 저장소 메타데이터, `/license`, `/releases`, `/git/matching-refs`, `/contents?ref=`, 트리), 저장소 파일 직접 열람, arXiv API 초록, 웹 검색. r2에서 검토자 주장도 모두 직접 다시 확인했다.
 
 | 항목 | 결과 | 상태 |
 |---|---|---|
-| OTRF/Security-Datasets 라이선스, 마지막 푸시 | MIT, 2024-03-20 | ✅ |
-| OTRF 구조와 개수 | `atomic/windows` zip 155개, `_metadata` YAML 104개(SDWIN 100, SDLIN 2, SDAWS 2) | ✅ |
+| OTRF/Security-Datasets 라이선스, 마지막 푸시 | LICENSE 파일 MIT(2021-08-02 커밋 `16404401`에서 GPL-3.0 → MIT), README에 "License: GPL-3.0" 절 잔존, 마지막 푸시 2024-03-20 | ✅ (r3) / ⚖️ 적용 해석 |
+| OTRF 구조와 개수 | `atomic/windows` zip 155개, `_metadata` YAML 104개(SDWIN 100, SDLIN 2, SDAWS 2). 메타데이터 링크 144개 중 142개 일치, 2개 깨짐, 메타데이터 없는 zip 13개 | ✅ (r3 전수) |
+| OTRF atomic/windows 레코드 분포 | 788,932건, 유형 분포는 §4.1.1 | ✅ (r3 전수, 커밋 `d9d40ef1`) |
+| OTRF 메타데이터의 라이선스 언급 | 100개 중 0개 | ✅ (r3) |
 | OTRF 레코드 형식 | 샘플 1개(110건) 실측: 모든 레코드에 `@timestamp`, `Channel`, `EventID`, `Hostname`, `Keywords`, `Level`, `Message`, `ProviderGuid`, `SourceName`, `Task`, `TimeCreated` | ✅ |
 | splunk/attack_data 라이선스, LFS, 메타데이터 | Apache-2.0, `.gitattributes` LFS 지정, `datasets/TEMPLATE.yml` 필드 | ✅ |
 | splunk/attack_data 벤더 로그 혼재 | T1003.001/atomic_red_team에 `crowdstrike_falcon.log`, `cisco_evm_*.log` 등 | ✅ |
@@ -713,12 +764,14 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 | SigmaHQ/sigma 라이선스와 릴리스 | 규칙 DRL 1.1, 명세·로고 퍼블릭 도메인, `r2026-07-01` | ✅ |
 | DRL 1.1 조건 | 공유 시 author·링크·라이선스 표시, 경보 메시지에 author 보존 | ✅ |
 | Sigma 디렉터리와 규칙 수 | 규칙 디렉터리 8종, `rules/windows/` 2,403개(r2026-07-01) | ✅ |
-| Sigma `regression_data` | 파일 394개(r2026-07-01). 별도 라이선스 파일 없음 | ✅ (개수) / ⚠️ (라이선스) |
+| Sigma `regression_data` | 파일 394개(r2026-07-01). 별도 라이선스 파일 없음. 저장소 README "Licenses" 절: 저장소 콘텐츠 전체가 DRL 1.1 | ✅ (r3) / ⚖️ 로그 샘플에 대한 DRL 적용 해석 |
 | Sigma 수식어 목록 | `sigma-appendix-modifiers.md` 기준 §8.2 목록 | ✅ |
 | pySigma, sigma-cli, pipeline-sysmon/windows | LGPL-2.1 | ✅ |
 | `SigmaHQ/pySigma-pipeline-ocsf` | MIT, 2025-02-26 생성, v0.1.2(2026-05-07), HEAD `3a84aec8` pyproject 0.1.3, pre-release, 지원 logsource 목록 | ✅ |
 | `pySigma-pipeline-ocsf`의 dns_query `Image → query.hostname` | HEAD `3a84aec8`의 `ocsf.py`에서 확인 | ✅ |
-| `pySigma-pipeline-ocsf` 대상 OCSF 버전 | 표기 없음 | ⚠️ 미확인 |
+| `pySigma-pipeline-ocsf` 대상 OCSF 버전 | 공식 선언 없음. PR #18 제목이 "OCSF 1.5 Network Activity" | ✅ (r3, 선언 없음 확인) |
+| `pySigma-pipeline-ocsf`의 1.10.0 C1 경로 호환성 | 매핑 261개: 유효 경로 149, `unmapped.*` 49, 항등 63, 무효 경로 0 (경로 존재만 검사) | ✅ (r3) |
+| dns_query 매핑 upstream 이슈 | 2026-11-29 기준 관련 이슈 없음 | ✅ (r3) |
 | `pySigma-backend-sqlite` | LGPL-3.0, v2.3.0(2026-11-28) | ✅ |
 | OCSF 1.10 릴리스와 태그 | 릴리스 태그 `1.10` → `2d209039`(`version.json` 1.10.0). 태그 `v1.10.0` → `9695d9be`(`version.json` 1.11.0-dev). 브랜치 `v1.10.0` → `2d209039` | ✅ |
 | OCSF 1.10 Network Activity | 속성: activity_id, dst_endpoint, initiator, initiator_id, is_src_dst_assignment_known, src_endpoint, url (+ network 상위 속성). `process`/`actor`/`device` 없음 | ✅ |
@@ -726,7 +779,8 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 | OCSF system 카테고리 | `system.json`에 `actor`, `device` 필수 | ✅ |
 | OCSF iam 카테고리 | `iam.json`에 `actor`(recommended), `src_endpoint` 등. `device` 없음 | ✅ |
 | OCSF windows 확장 | uid 2, 레지스트리 키/값 활동·조회, prefetch, 서비스, 리소스 클래스 | ✅ |
-| windows 확장 레지스트리 클래스의 최종 class_uid | 201001/201002로 예상 | ⚠️ 컴파일 결과 미확인 |
+| windows 확장 레지스트리 클래스의 최종 class_uid | Registry Key Activity 201001, Registry Value Activity 201002 | ✅ (r3, schema.ocsf.io API) |
+| OCSF 1.10.0 컴파일 스키마 export | `https://schema.ocsf.io/1.10.0/export/schema?extensions=win&profiles=host`: 클래스 88개, 객체 201개. host 프로파일 속성에는 `profile: host` 표시가 붙는다 | ✅ (r3) |
 | OCSF datetime 프로파일 | `timestamp_t`마다 `*_dt` 형제 속성 추가 | ✅ |
 | OCSF base event 필수 속성 | severity_id, type_uid, class_uid, activity_id, time, metadata, category_uid 모두 required | ✅ |
 | ocsf-server 검증 라우트 | `/api/validate`, `/api/v2/validate`, `/api/v2/validate_bundle` | ✅ |
@@ -740,24 +794,27 @@ v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치�
 | omerbenamram/evtx | MIT/Apache-2.0 이중(`LICENSE-MIT`, `LICENSE-APACHE`, Cargo.toml) | ✅ (r1 표기 정정) |
 | omerbenamram/pyevtx-rs | Cargo.toml `MIT/Apache-2.0`, pyproject 분류자 MIT, LICENSE 파일 없음 | ✅ (메타데이터) |
 | Bobby-Gray/pysigma_ocsf | MIT, 2024-06-18 | ✅ |
-| Matryoshka (arXiv 2506.17512) | 초록: LLM으로 파서와 OCSF 매핑 규칙 생성, 결정론적 적용 | ✅ 초록 / ⚠️ 본문 |
-| arXiv 2605.05531 (SETC, CIM/OCSF/ECS 비교) | 초록 확인 | ✅ 초록 / ⚠️ 본문 |
-| AuditBench (arXiv 2606.10281) | 검색 결과 요약만 | ⚠️ |
+| Matryoshka (arXiv 2506.17512) | 초록과 서론 원문 확인. 코드 `julien-piet/matryoshka` GPL-3.0. 평가 절 세부는 요약만 봄 | ✅ (r3) / ⚠️ 평가 절 |
+| arXiv 2605.05531 (SETC, CIM/OCSF/ECS 비교) | 초록과 앞부분 원문(OCSF 1.6.0 사용). 코드 `hackgnar/setc` MIT, 데이터 `hackgnar/setc-data` MIT. 방법 세부는 요약만 봄 | ✅ (r3) / ⚠️ 방법 절 |
+| AuditBench (arXiv 2606.10281) | 초록 확인(조사 과제 4종, OCSF 언급 없음). 본문 미확인 | ✅ 초록 / ⚠️ 본문 |
 | canary 문자열 관행과 한계 | BIG-bench canary 목적, 일부 개발사가 필터링하지 않는다는 보고, BetterBench 권고 | ✅ (2차 출처 검색) |
-| 데이터셋 파일 단위 라이선스 예외 | 확인 안 함 | ⚠️ 미확인 |
-| 데이터셋별 이벤트 수와 유형 분포 | 샘플 1개만 실측 | ⚠️ 미확인 |
-| GitHub LFS 대역폭 정책이 공개 저장소 다운로드에 미치는 영향 | 확인 안 함 | ⚠️ 미확인 |
-| ocsf-server 검증 시 프로파일/확장 지정 방법 | 확인 안 함 | ⚠️ 미확인 |
-| 외부 매퍼(Matryoshka 등) 구현 공개 여부와 라이선스 | 확인 안 함 | ⚠️ 미확인 |
-| LLM 제공자의 출력 공개 조건 | 확인 안 함 | ⚠️ 미확인 |
+| 데이터셋 파일 단위 라이선스 예외 | OTRF 메타데이터 0건, Splunk TEMPLATE에 라이선스 필드 없음. 개별 파일 내용까지는 배제 불가 | ✅ (r3 범위) / 새 데이터셋 추가 시마다 확인 |
+| 데이터셋별 이벤트 수와 유형 분포 | OTRF atomic/windows 전수 실측(§4.1.1). Splunk는 미측정 | ✅ OTRF / ⚠️ Splunk(v0.2) |
+| GitHub LFS 대역폭 정책 | 다운로드 대역폭은 저장소 소유자 사용량, Free/Pro 10 GiB, $0 예산이면 초과 시 그 달 차단 | ✅ (r3, GitHub Docs) |
+| ocsf-server 검증 시 프로파일/확장 지정 방법 | 프로파일은 이벤트의 `metadata.profiles`, 클래스는 `class_uid`로 결정, 질의 매개변수는 `missing_recommended` | ✅ (r3, `validator2.ex`) |
+| 외부 매퍼(Matryoshka 등) 구현 공개 여부와 라이선스 | Matryoshka 공개(GPL-3.0). 구조화된 Windows 이벤트에 적용하는 방법은 미확인 | ✅ 라이선스 / ⚠️ 적용 방법(v0.3) |
+| LLM 제공자의 출력 조건 | Anthropic, OpenAI, Google 주 약관: 출력 권리는 고객, 공개 직접 금지 조항 없음, 경쟁 모델 개발 금지. 하위 정책은 미확인 | ✅ 주 약관(r3) / ⚠️ 하위 정책(v0.3) |
+| LLM 단가 | Anthropic, Google 공식 가격 페이지(2026-11-29 조회), §12.1 | ✅ (r3) |
+| LLM 호출당 토큰 | 설계 가정(입력 평균 5,333, 출력 800) | ⚠️ 파일럿 실측 전(v0.3) |
 | GPL 데이터 파생 정답의 배포 가능성 | 법적 해석 필요 | ⚖️ |
 | LGPL(2.1, 3.0) 라이브러리 import와 MIT 배포의 양립 | 일반적 해석상 가능 | ⚖️ |
 
 ## 15. 열린 질문
 
 1. `unmapped` 보존에 Weighted Retention 0.5점을 주는 것이 적절한가? 민감도 분석 후 확정한다.
-2. dev 레코드 단위 정답을 공개할 것인가, 로컬 생성만 지원할 것인가(MIT/Apache 출처에 한해)? v0.2에 결정한다.
+2. dev 레코드 단위 정답을 공개할 것인가, 로컬 생성만 지원할 것인가? r3에서 OTRF의 GPL 이력이 드러나 OTRF 출처는 로컬 생성으로 기울었다. Splunk(Apache-2.0) 출처만 v0.2에 결정한다.
 3. 독립 주석자(v0.4)와 공동 메인테이너(v1.0)를 어떻게 확보하는가?
 4. 정상(benign) 배경 로그를 공개적으로 확보할 방법이 있는가?
 5. 비공개 test 분할 운영(채점 서버 방식)과 공개 재현성 사이의 균형을 어디에 둘 것인가? 현재는 해시 약속 + 퇴역 시 공개로 정했다.
-6. `pySigma-pipeline-ocsf`가 C1 구성과 맞지 않는 경로를 많이 쓰면, 주 참조 파이프라인을 그대로 둘 것인가, upstream 기여 후 새 버전으로 고정할 것인가?
+6. `pySigma-pipeline-ocsf`의 항등 매핑(63개)과 의미 결함(dns_query)을 어떻게 다룰 것인가? 그대로 두고 Δ_pipeline으로 보고할 것인가, upstream에 기여한 뒤 새 버전으로 고정할 것인가? 경로 존재 점검에서는 무효 경로가 0개였다(r3).
+7. **소유자 결정 사항(외부 행동)**: (a) `pySigma-pipeline-ocsf` dns_query 매핑을 upstream에 보고할지, (b) OTRF 메인테이너에게 README의 GPL-3.0 절과 LICENSE(MIT)의 불일치를 문의할지.
