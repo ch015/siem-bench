@@ -1,0 +1,17 @@
+# OCSF pin for siem-bench (DESIGN.md §3.3, §9.1)
+version: 1.10.0
+# Release tag "1.10" -> this commit. Do NOT use tag "v1.10.0": it points to
+# the post-release 1.11.0-dev commit 9695d9beb6565e2a1df49ded27d9bcbe55a38a43.
+commit: 2d209039d9c476ab76e83fb58b6f99374d40a994
+main_config: C1
+configs:
+  C1: {profiles: [host], extensions: [win]}
+  C0: {profiles: [], extensions: []}
+export_url: https://schema.ocsf.io/1.10.0/export/schema?extensions=win&profiles=host
+export_retrieved: 2026-11-29
+export_sha256: f991e01fcfd7d6ca73b4b8e31ba23abc7813bf749b277592c80aeeef83225f4d
+vendored_file: src/siem_bench/ocsf/data/ocsf-1.10.0-win-host.json
+vendored_sha256: cef33c82610ac8771d00d24abab7b1e12368299b0925a560d037be7e75d1871a
+# Limitation: the export is served by schema.ocsf.io for version 1.10.0; it is
+# not compiled locally from the pinned commit. Compiling from the commit with
+# ocsf-lib-py and comparing is a v0.2 task.

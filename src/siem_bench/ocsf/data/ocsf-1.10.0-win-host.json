@@ -1,0 +1,8996 @@
+{
+ "classes": {
+  "authentication": {
+   "attributes": {
+    "account_switch_type": {
+     "caption": "Account Switch Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "account_switch_type_id": {
+     "caption": "Account Switch Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "activity_id": {
+     "caption": "Activity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "activity_name": {
+     "caption": "Activity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "actor": {
+     "caption": "Actor",
+     "object_type": "actor",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "auth_factors": {
+     "caption": "Authentication Factors",
+     "is_array": true,
+     "object_type": "auth_factor",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "auth_protocol": {
+     "caption": "Auth Protocol",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "auth_protocol_id": {
+     "caption": "Auth Protocol ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "authentication_token": {
+     "caption": "Authentication Token",
+     "object_type": "authentication_token",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "category_name": {
+     "caption": "Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_uid": {
+     "caption": "Category ID",
+     "enum": [
+      3
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "certificate": {
+     "caption": "Certificate",
+     "object_type": "certificate",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "class_name": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "class_uid": {
+     "caption": "Class ID",
+     "enum": [
+      3002
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "profile": "host",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "dst_endpoint": {
+     "caption": "Destination Endpoint",
+     "object_type": "network_endpoint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "enrichments": {
+     "caption": "Enrichments",
+     "is_array": true,
+     "object_type": "enrichment",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "http_request": {
+     "caption": "HTTP Request",
+     "object_type": "http_request",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "http_response": {
+     "caption": "HTTP Response",
+     "object_type": "http_response",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "is_cleartext": {
+     "caption": "Cleartext Credentials",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_mfa": {
+     "caption": "Multi Factor Authentication",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "is_new_logon": {
+     "caption": "New Logon",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_remote": {
+     "caption": "Remote",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "logon_process": {
+     "caption": "Logon Process",
+     "object_type": "process",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "logon_type": {
+     "caption": "Logon Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "logon_type_id": {
+     "caption": "Logon Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "metadata": {
+     "caption": "Metadata",
+     "object_type": "metadata",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "observables": {
+     "caption": "Observables",
+     "is_array": true,
+     "object_type": "observable",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "raw_data": {
+     "caption": "Raw Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "raw_data_hash": {
+     "caption": "Raw Data Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data_size": {
+     "caption": "Raw Data Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "service": {
+     "caption": "Service",
+     "object_type": "service",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "session": {
+     "caption": "Session",
+     "object_type": "session",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "severity": {
+     "caption": "Severity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "severity_id": {
+     "caption": "Severity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "src_endpoint": {
+     "caption": "Source Endpoint",
+     "object_type": "network_endpoint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_code": {
+     "caption": "Status Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_detail": {
+     "caption": "Status Detail",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_id": {
+     "caption": "Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "required",
+     "type": "timestamp_t"
+    },
+    "timezone_offset": {
+     "caption": "Timezone Offset",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type_name": {
+     "caption": "Type Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "enum": [
+      300200,
+      300201,
+      300202,
+      300203,
+      300204,
+      300205,
+      300206,
+      300207,
+      300299
+     ],
+     "requirement": "required",
+     "type": "long_t"
+    },
+    "unmapped": {
+     "caption": "Unmapped Data",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "user": {
+     "caption": "User",
+     "object_type": "user",
+     "requirement": "required",
+     "type": "object_t"
+    }
+   },
+   "caption": "Authentication",
+   "name": "authentication",
+   "uid": 3002
+  },
+  "base_event": {
+   "attributes": {
+    "activity_id": {
+     "caption": "Activity ID",
+     "enum": [
+      0,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "activity_name": {
+     "caption": "Activity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "actor": {
+     "caption": "Actor",
+     "object_type": "actor",
+     "profile": "host",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "category_name": {
+     "caption": "Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_uid": {
+     "caption": "Category ID",
+     "enum": [
+      0
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "class_name": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "class_uid": {
+     "caption": "Class ID",
+     "enum": [
+      0
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "profile": "host",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "enrichments": {
+     "caption": "Enrichments",
+     "is_array": true,
+     "object_type": "enrichment",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "metadata": {
+     "caption": "Metadata",
+     "object_type": "metadata",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "observables": {
+     "caption": "Observables",
+     "is_array": true,
+     "object_type": "observable",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "raw_data": {
+     "caption": "Raw Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "raw_data_hash": {
+     "caption": "Raw Data Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data_size": {
+     "caption": "Raw Data Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "severity": {
+     "caption": "Severity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "severity_id": {
+     "caption": "Severity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_code": {
+     "caption": "Status Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_detail": {
+     "caption": "Status Detail",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_id": {
+     "caption": "Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "required",
+     "type": "timestamp_t"
+    },
+    "timezone_offset": {
+     "caption": "Timezone Offset",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type_name": {
+     "caption": "Type Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      99
+     ],
+     "requirement": "required",
+     "type": "long_t"
+    },
+    "unmapped": {
+     "caption": "Unmapped Data",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "Base Event",
+   "name": "base_event",
+   "uid": 0
+  },
+  "dns_activity": {
+   "attributes": {
+    "activity_id": {
+     "caption": "Activity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "activity_name": {
+     "caption": "Activity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "actor": {
+     "caption": "Actor",
+     "object_type": "actor",
+     "profile": "host",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "answers": {
+     "caption": "DNS Answer",
+     "is_array": true,
+     "object_type": "dns_answer",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "app_name": {
+     "caption": "Application Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "app_protocol_name": {
+     "caption": "Application Protocol Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "authority": {
+     "caption": "DNS Authority Section",
+     "is_array": true,
+     "object_type": "dns_resource_record",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "category_name": {
+     "caption": "Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_uid": {
+     "caption": "Category ID",
+     "enum": [
+      4
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "class_name": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "class_uid": {
+     "caption": "Class ID",
+     "enum": [
+      4003
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "connection_info": {
+     "caption": "Connection Info",
+     "object_type": "network_connection_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cumulative_traffic": {
+     "caption": "Cumulative Traffic",
+     "object_type": "network_traffic",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "profile": "host",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "dst_endpoint": {
+     "caption": "Destination Endpoint",
+     "object_type": "network_endpoint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "enrichments": {
+     "caption": "Enrichments",
+     "is_array": true,
+     "object_type": "enrichment",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "flag_ids": {
+     "caption": "DNS Header Flags",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "is_array": true,
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "flags": {
+     "caption": "DNS Header Flags",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "ja4_fingerprint_list": {
+     "caption": "JA4+ Fingerprints",
+     "is_array": true,
+     "object_type": "ja4_fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "metadata": {
+     "caption": "Metadata",
+     "object_type": "metadata",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "network_observation_point": {
+     "caption": "Network Observation Point",
+     "object_type": "network_endpoint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "observables": {
+     "caption": "Observables",
+     "is_array": true,
+     "object_type": "observable",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "observation_point": {
+     "caption": "Observation Point",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "observation_point_id": {
+     "caption": "Observation Point ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "opcode": {
+     "caption": "DNS Opcode",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "opcode_id": {
+     "caption": "DNS Opcode ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "packet_list": {
+     "caption": "Packets",
+     "is_array": true,
+     "object_type": "packet",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "proxy": {
+     "caption": "Proxy",
+     "object_type": "network_proxy",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "query": {
+     "caption": "DNS Query",
+     "object_type": "dns_query",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "query_additional": {
+     "caption": "DNS Query Additional Section",
+     "object_type": "dns_section",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "query_time": {
+     "caption": "Query Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "raw_data": {
+     "caption": "Raw Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "raw_data_hash": {
+     "caption": "Raw Data Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data_size": {
+     "caption": "Raw Data Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "rcode": {
+     "caption": "Response Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "rcode_id": {
+     "caption": "Response Code ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "response_additional": {
+     "caption": "DNS Response Additional Section",
+     "object_type": "dns_section",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "response_time": {
+     "caption": "Response Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "severity": {
+     "caption": "Severity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "severity_id": {
+     "caption": "Severity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "src_endpoint": {
+     "caption": "Source Endpoint",
+     "object_type": "network_endpoint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_code": {
+     "caption": "Status Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_detail": {
+     "caption": "Status Detail",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_id": {
+     "caption": "Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "required",
+     "type": "timestamp_t"
+    },
+    "timezone_offset": {
+     "caption": "Timezone Offset",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "tls": {
+     "caption": "TLS",
+     "object_type": "tls",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "traffic": {
+     "caption": "Traffic",
+     "object_type": "network_traffic",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "transaction_id": {
+     "caption": "DNS Transaction ID",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type_name": {
+     "caption": "Type Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "enum": [
+      400300,
+      400301,
+      400302,
+      400306,
+      400399
+     ],
+     "requirement": "required",
+     "type": "long_t"
+    },
+    "unmapped": {
+     "caption": "Unmapped Data",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "DNS Activity",
+   "name": "dns_activity",
+   "uid": 4003
+  },
+  "file_activity": {
+   "attributes": {
+    "access_mask": {
+     "caption": "Access Mask",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "activity_id": {
+     "caption": "Activity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "activity_name": {
+     "caption": "Activity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "actor": {
+     "caption": "Actor",
+     "object_type": "actor",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "category_name": {
+     "caption": "Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_uid": {
+     "caption": "Category ID",
+     "enum": [
+      1
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "class_name": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "class_uid": {
+     "caption": "Class ID",
+     "enum": [
+      1001
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "component": {
+     "caption": "Component",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "connection_uid": {
+     "caption": "Connection Identifier",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "create_mask": {
+     "caption": "Create Mask",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "enrichments": {
+     "caption": "Enrichments",
+     "is_array": true,
+     "object_type": "enrichment",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "file": {
+     "caption": "File",
+     "object_type": "file",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "file_diff": {
+     "caption": "File Diff",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "file_result": {
+     "caption": "File Result",
+     "object_type": "file",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "metadata": {
+     "caption": "Metadata",
+     "object_type": "metadata",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "observables": {
+     "caption": "Observables",
+     "is_array": true,
+     "object_type": "observable",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "raw_data": {
+     "caption": "Raw Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "raw_data_hash": {
+     "caption": "Raw Data Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data_size": {
+     "caption": "Raw Data Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "severity": {
+     "caption": "Severity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "severity_id": {
+     "caption": "Severity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_code": {
+     "caption": "Status Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_detail": {
+     "caption": "Status Detail",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_id": {
+     "caption": "Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "required",
+     "type": "timestamp_t"
+    },
+    "timezone_offset": {
+     "caption": "Timezone Offset",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type_name": {
+     "caption": "Type Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "enum": [
+      100100,
+      100101,
+      100102,
+      100103,
+      100104,
+      100105,
+      100106,
+      100107,
+      100108,
+      100109,
+      100110,
+      100111,
+      100112,
+      100113,
+      100114,
+      100199
+     ],
+     "requirement": "required",
+     "type": "long_t"
+    },
+    "unmapped": {
+     "caption": "Unmapped Data",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "File System Activity",
+   "name": "file_activity",
+   "uid": 1001
+  },
+  "network_activity": {
+   "attributes": {
+    "activity_id": {
+     "caption": "Activity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "activity_name": {
+     "caption": "Activity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "actor": {
+     "caption": "Actor",
+     "object_type": "actor",
+     "profile": "host",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "app_name": {
+     "caption": "Application Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "app_protocol_name": {
+     "caption": "Application Protocol Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_name": {
+     "caption": "Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_uid": {
+     "caption": "Category ID",
+     "enum": [
+      4
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "class_name": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "class_uid": {
+     "caption": "Class ID",
+     "enum": [
+      4001
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "connection_info": {
+     "caption": "Connection Info",
+     "object_type": "network_connection_info",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cumulative_traffic": {
+     "caption": "Cumulative Traffic",
+     "object_type": "network_traffic",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "profile": "host",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "dst_endpoint": {
+     "caption": "Destination Endpoint",
+     "object_type": "network_endpoint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "enrichments": {
+     "caption": "Enrichments",
+     "is_array": true,
+     "object_type": "enrichment",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "initiator": {
+     "caption": "Initiator",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "initiator_id": {
+     "caption": "Initiator ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "is_src_dst_assignment_known": {
+     "caption": "Source/Destination Assignment Known",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "ja4_fingerprint_list": {
+     "caption": "JA4+ Fingerprints",
+     "is_array": true,
+     "object_type": "ja4_fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "metadata": {
+     "caption": "Metadata",
+     "object_type": "metadata",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "network_observation_point": {
+     "caption": "Network Observation Point",
+     "object_type": "network_endpoint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "observables": {
+     "caption": "Observables",
+     "is_array": true,
+     "object_type": "observable",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "observation_point": {
+     "caption": "Observation Point",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "observation_point_id": {
+     "caption": "Observation Point ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "packet_list": {
+     "caption": "Packets",
+     "is_array": true,
+     "object_type": "packet",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "proxy": {
+     "caption": "Proxy",
+     "object_type": "network_proxy",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "raw_data": {
+     "caption": "Raw Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "raw_data_hash": {
+     "caption": "Raw Data Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data_size": {
+     "caption": "Raw Data Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "severity": {
+     "caption": "Severity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "severity_id": {
+     "caption": "Severity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "src_endpoint": {
+     "caption": "Source Endpoint",
+     "object_type": "network_endpoint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_code": {
+     "caption": "Status Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_detail": {
+     "caption": "Status Detail",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_id": {
+     "caption": "Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "required",
+     "type": "timestamp_t"
+    },
+    "timezone_offset": {
+     "caption": "Timezone Offset",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "tls": {
+     "caption": "TLS",
+     "object_type": "tls",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "traffic": {
+     "caption": "Traffic",
+     "object_type": "network_traffic",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "type_name": {
+     "caption": "Type Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "enum": [
+      400100,
+      400101,
+      400102,
+      400103,
+      400104,
+      400105,
+      400106,
+      400107,
+      400199
+     ],
+     "requirement": "required",
+     "type": "long_t"
+    },
+    "unmapped": {
+     "caption": "Unmapped Data",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "url": {
+     "caption": "URL",
+     "object_type": "url",
+     "requirement": "recommended",
+     "type": "object_t"
+    }
+   },
+   "caption": "Network Activity",
+   "name": "network_activity",
+   "uid": 4001
+  },
+  "process_activity": {
+   "attributes": {
+    "activity_id": {
+     "caption": "Activity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "activity_name": {
+     "caption": "Activity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "actor": {
+     "caption": "Actor",
+     "object_type": "actor",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "actual_permissions": {
+     "caption": "Actual Permissions",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "category_name": {
+     "caption": "Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_uid": {
+     "caption": "Category ID",
+     "enum": [
+      1
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "class_name": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "class_uid": {
+     "caption": "Class ID",
+     "enum": [
+      1007
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "enrichments": {
+     "caption": "Enrichments",
+     "is_array": true,
+     "object_type": "enrichment",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "exit_code": {
+     "caption": "Exit Code",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "injection_type": {
+     "caption": "Injection Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "injection_type_id": {
+     "caption": "Injection Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "launch_type": {
+     "caption": "Launch Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "launch_type_id": {
+     "caption": "Launch Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "metadata": {
+     "caption": "Metadata",
+     "object_type": "metadata",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "module": {
+     "caption": "Module",
+     "object_type": "module",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "observables": {
+     "caption": "Observables",
+     "is_array": true,
+     "object_type": "observable",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "process": {
+     "caption": "Process",
+     "object_type": "process",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "raw_data": {
+     "caption": "Raw Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "raw_data_hash": {
+     "caption": "Raw Data Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data_size": {
+     "caption": "Raw Data Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "requested_permissions": {
+     "caption": "Requested Permissions",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "severity": {
+     "caption": "Severity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "severity_id": {
+     "caption": "Severity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_code": {
+     "caption": "Status Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_detail": {
+     "caption": "Status Detail",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_id": {
+     "caption": "Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "terminating_signal": {
+     "caption": "Terminating Signal",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "terminating_signal_id": {
+     "caption": "Terminating Signal ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      24,
+      25,
+      26,
+      31,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "required",
+     "type": "timestamp_t"
+    },
+    "timezone_offset": {
+     "caption": "Timezone Offset",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type_name": {
+     "caption": "Type Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "enum": [
+      100700,
+      100701,
+      100702,
+      100703,
+      100704,
+      100705,
+      100799
+     ],
+     "requirement": "required",
+     "type": "long_t"
+    },
+    "unmapped": {
+     "caption": "Unmapped Data",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "Process Activity",
+   "name": "process_activity",
+   "uid": 1007
+  },
+  "win/registry_key_activity": {
+   "attributes": {
+    "access_mask": {
+     "caption": "Access Mask",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "activity_id": {
+     "caption": "Activity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "activity_name": {
+     "caption": "Activity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "actor": {
+     "caption": "Actor",
+     "object_type": "actor",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "category_name": {
+     "caption": "Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_uid": {
+     "caption": "Category ID",
+     "enum": [
+      1
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "class_name": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "class_uid": {
+     "caption": "Class ID",
+     "enum": [
+      201001
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "create_mask": {
+     "caption": "Create Mask",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "enrichments": {
+     "caption": "Enrichments",
+     "is_array": true,
+     "object_type": "enrichment",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "metadata": {
+     "caption": "Metadata",
+     "object_type": "metadata",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "observables": {
+     "caption": "Observables",
+     "is_array": true,
+     "object_type": "observable",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "open_mask": {
+     "caption": "Open Mask",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "prev_reg_key": {
+     "caption": "Previous Registry Key",
+     "object_type": "win/reg_key",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "raw_data": {
+     "caption": "Raw Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "raw_data_hash": {
+     "caption": "Raw Data Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data_size": {
+     "caption": "Raw Data Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "reg_key": {
+     "caption": "Registry Key",
+     "object_type": "win/reg_key",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "severity": {
+     "caption": "Severity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "severity_id": {
+     "caption": "Severity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_code": {
+     "caption": "Status Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_detail": {
+     "caption": "Status Detail",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_id": {
+     "caption": "Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "required",
+     "type": "timestamp_t"
+    },
+    "timezone_offset": {
+     "caption": "Timezone Offset",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type_name": {
+     "caption": "Type Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "enum": [
+      20100100,
+      20100101,
+      20100102,
+      20100103,
+      20100104,
+      20100105,
+      20100106,
+      20100107,
+      20100108,
+      20100109,
+      20100199
+     ],
+     "requirement": "required",
+     "type": "long_t"
+    },
+    "unmapped": {
+     "caption": "Unmapped Data",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "Registry Key Activity",
+   "name": "registry_key_activity",
+   "uid": 201001
+  },
+  "win/registry_value_activity": {
+   "attributes": {
+    "activity_id": {
+     "caption": "Activity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "activity_name": {
+     "caption": "Activity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "actor": {
+     "caption": "Actor",
+     "object_type": "actor",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "category_name": {
+     "caption": "Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_uid": {
+     "caption": "Category ID",
+     "enum": [
+      1
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "class_name": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "class_uid": {
+     "caption": "Class ID",
+     "enum": [
+      201002
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "enrichments": {
+     "caption": "Enrichments",
+     "is_array": true,
+     "object_type": "enrichment",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "metadata": {
+     "caption": "Metadata",
+     "object_type": "metadata",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "observables": {
+     "caption": "Observables",
+     "is_array": true,
+     "object_type": "observable",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "prev_reg_value": {
+     "caption": "Previous Registry Value",
+     "object_type": "win/reg_value",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data": {
+     "caption": "Raw Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "raw_data_hash": {
+     "caption": "Raw Data Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "raw_data_size": {
+     "caption": "Raw Data Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "reg_value": {
+     "caption": "Registry Value",
+     "object_type": "win/reg_value",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "severity": {
+     "caption": "Severity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "severity_id": {
+     "caption": "Severity ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_code": {
+     "caption": "Status Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_detail": {
+     "caption": "Status Detail",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "status_id": {
+     "caption": "Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "required",
+     "type": "timestamp_t"
+    },
+    "timezone_offset": {
+     "caption": "Timezone Offset",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type_name": {
+     "caption": "Type Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "enum": [
+      20100200,
+      20100201,
+      20100202,
+      20100203,
+      20100204,
+      20100299
+     ],
+     "requirement": "required",
+     "type": "long_t"
+    },
+    "unmapped": {
+     "caption": "Unmapped Data",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "Registry Value Activity",
+   "name": "registry_value_activity",
+   "uid": 201002
+  }
+ },
+ "note": "Subset of the compiled OCSF schema (Apache-2.0). Descriptions removed; enum values reduced to their keys. See NOTICE.",
+ "objects": {
+  "account": {
+   "attributes": {
+    "is_disabled": {
+     "caption": "Disabled",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_locked": {
+     "caption": "Locked",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_on_premises_sync_enabled": {
+     "caption": "On-Premises Sync Enabled",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "Account"
+  },
+  "actor": {
+   "attributes": {
+    "app_name": {
+     "caption": "Application Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "app_uid": {
+     "caption": "Application ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "application": {
+     "caption": "Application",
+     "object_type": "application",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "authorizations": {
+     "caption": "Authorization Information",
+     "is_array": true,
+     "object_type": "authorization",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "iam_role": {
+     "caption": "IAM Role",
+     "object_type": "iam_role",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "idp": {
+     "caption": "Identity Provider",
+     "object_type": "idp",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "invoked_by": {
+     "caption": "Invoked by",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "process": {
+     "caption": "Process",
+     "object_type": "process",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "session": {
+     "caption": "Session",
+     "object_type": "session",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "user": {
+     "caption": "User",
+     "object_type": "user",
+     "requirement": "recommended",
+     "type": "object_t"
+    }
+   },
+   "caption": "Actor"
+  },
+  "agent": {
+   "attributes": {
+    "name": {
+     "caption": "Agent Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "policies": {
+     "caption": "Agent Policies",
+     "is_array": true,
+     "object_type": "policy",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "type": {
+     "caption": "Agent Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Agent ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_alt": {
+     "caption": "Alternate Agent ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "vendor_name": {
+     "caption": "Vendor Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "version": {
+     "caption": "Agent Version",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Agent"
+  },
+  "application": {
+   "attributes": {
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "criticality": {
+     "caption": "Business Criticality",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "criticality_id": {
+     "caption": "Criticality Level ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "data": {
+     "caption": "Data",
+     "requirement": "optional",
+     "type": "json_t"
+    },
+    "desc": {
+     "caption": "Application Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "first_seen_time": {
+     "caption": "First Seen",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "group": {
+     "caption": "Group",
+     "object_type": "group",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "optional",
+     "type": "hostname_t"
+    },
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "last_seen_time": {
+     "caption": "Last Seen",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Application Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "owner": {
+     "caption": "Owner",
+     "object_type": "user",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "product": {
+     "caption": "Product",
+     "object_type": "product",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "resource_relationship": {
+     "caption": "Application Relationship",
+     "object_type": "graph",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "risk_level": {
+     "caption": "Risk Level",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "risk_level_id": {
+     "caption": "Risk Level ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "risk_score": {
+     "caption": "Risk Score",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "sbom": {
+     "caption": "Related SBOM",
+     "object_type": "sbom",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "src_url": {
+     "caption": "Source URL",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "type": {
+     "caption": "Application Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Application ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_alt": {
+     "caption": "Application Alternative ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "url": {
+     "caption": "URL",
+     "object_type": "url",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "version": {
+     "caption": "Application Version",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Application"
+  },
+  "auth_factor": {
+   "attributes": {
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "email_addr": {
+     "caption": "Email Address",
+     "requirement": "optional",
+     "type": "email_t"
+    },
+    "factor_type": {
+     "caption": "Factor Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "factor_type_id": {
+     "caption": "Factor Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "is_hotp": {
+     "caption": "HMAC-based One-time Password (HOTP)",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "is_totp": {
+     "caption": "Time-based One-time Password (TOTP)",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "phone_number": {
+     "caption": "Phone Number",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "provider": {
+     "caption": "Provider",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "security_questions": {
+     "caption": "Security Questions",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Authentication Factor"
+  },
+  "authentication_token": {
+   "attributes": {
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "encryption_details": {
+     "caption": "Encryption Details",
+     "object_type": "encryption_details",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "expiration_time": {
+     "caption": "Expiration Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "is_renewable": {
+     "caption": "Renewable",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "kerberos_flags": {
+     "caption": "Kerberos Flags",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "preauth_type": {
+     "caption": "Pre-Authentication Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "preauth_type_id": {
+     "caption": "Pre-Authentication Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "session_key_encryption_details": {
+     "caption": "Session Key Encryption Details",
+     "object_type": "encryption_details",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "tenant_uid": {
+     "caption": "Tenant UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "zone": {
+     "caption": "Network Zone",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Authentication Token"
+  },
+  "authorization": {
+   "attributes": {
+    "decision": {
+     "caption": "Authorization Decision/Outcome",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "policy": {
+     "caption": "Policy",
+     "object_type": "policy",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "Authorization Result"
+  },
+  "autonomous_system": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "number": {
+     "caption": "Number",
+     "requirement": "recommended",
+     "type": "integer_t"
+    }
+   },
+   "caption": "Autonomous System"
+  },
+  "certificate": {
+   "attributes": {
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "expiration_time": {
+     "caption": "Expiration Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "fingerprints": {
+     "caption": "Fingerprints",
+     "is_array": true,
+     "object_type": "fingerprint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "is_self_signed": {
+     "caption": "Certificate Self-Signed",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "issuer": {
+     "caption": "Issuer Distinguished Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "sans": {
+     "caption": "Subject Alternative Names",
+     "is_array": true,
+     "object_type": "san",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "serial_number": {
+     "caption": "Certificate Serial Number",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "subject": {
+     "caption": "Subject Distinguished Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Digital Certificate"
+  },
+  "cpu_info": {
+   "attributes": {
+    "cores": {
+     "caption": "Cores",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cpu_architecture": {
+     "caption": "CPU Architecture",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "cpu_architecture_id": {
+     "caption": "CPU Architecture ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cpu_bits": {
+     "caption": "CPU Bits",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "model": {
+     "caption": "Model",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "speed_mhz": {
+     "caption": "Compute Unit Speed (MHz)",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "vendor_name": {
+     "caption": "Vendor Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "CPU Information"
+  },
+  "device": {
+   "attributes": {
+    "agent_list": {
+     "caption": "Agent List",
+     "is_array": true,
+     "object_type": "agent",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "autoscale_uid": {
+     "caption": "Autoscale UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "boot_time": {
+     "caption": "Boot Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "boot_uid": {
+     "caption": "Boot UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "desc": {
+     "caption": "Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "domain": {
+     "caption": "Domain",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "eid": {
+     "caption": "EID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "first_seen_time": {
+     "caption": "First Seen",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "groups": {
+     "caption": "Groups",
+     "is_array": true,
+     "object_type": "group",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "hw_info": {
+     "caption": "Hardware Info",
+     "object_type": "device_hw_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "hypervisor": {
+     "caption": "Hypervisor",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "iccid": {
+     "caption": "ICCID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "image": {
+     "caption": "Image",
+     "object_type": "image",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "imei": {
+     "caption": "IMEI",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "imei_list": {
+     "caption": "IMEI List",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "instance_uid": {
+     "caption": "Instance ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "interface_name": {
+     "caption": "Network Interface Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "interface_uid": {
+     "caption": "Network Interface ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "ip": {
+     "caption": "IP Address",
+     "requirement": "recommended",
+     "type": "ip_t"
+    },
+    "is_backed_up": {
+     "caption": "Back Ups Configured",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_compliant": {
+     "caption": "Compliant Device",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_managed": {
+     "caption": "Managed Device",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_mobile_account_active": {
+     "caption": "Mobile Account Active",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_personal": {
+     "caption": "Personal Device",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_shared": {
+     "caption": "Shared Device",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_supervised": {
+     "caption": "Supervised Device",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_trusted": {
+     "caption": "Trusted Device",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "last_seen_time": {
+     "caption": "Last Seen",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "location": {
+     "caption": "Geo Location",
+     "object_type": "location",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "mac": {
+     "caption": "MAC Address",
+     "requirement": "recommended",
+     "type": "mac_t"
+    },
+    "mac_vendor": {
+     "caption": "MAC Vendor",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "meid": {
+     "caption": "MEID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "model": {
+     "caption": "Model",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "network_interfaces": {
+     "caption": "Network Interfaces",
+     "is_array": true,
+     "object_type": "network_interface",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "org": {
+     "caption": "Organization",
+     "object_type": "organization",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "os": {
+     "caption": "OS",
+     "object_type": "os",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "os_machine_uuid": {
+     "caption": "OS Machine UUID",
+     "requirement": "optional",
+     "type": "uuid_t"
+    },
+    "owner": {
+     "caption": "Owner",
+     "object_type": "user",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "peripheral_devices": {
+     "caption": "Peripheral Device",
+     "is_array": true,
+     "object_type": "peripheral_device",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "pool": {
+     "caption": "Pool",
+     "object_type": "group",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "region": {
+     "caption": "Region",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "risk_level": {
+     "caption": "Risk Level",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "risk_level_id": {
+     "caption": "Risk Level ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "risk_score": {
+     "caption": "Risk Score",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "subnet": {
+     "caption": "Subnet",
+     "requirement": "optional",
+     "type": "subnet_t"
+    },
+    "subnet_uid": {
+     "caption": "Subnet UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "udid": {
+     "caption": "Unique Device Identifier",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_alt": {
+     "caption": "Alternate ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "vendor_name": {
+     "caption": "Vendor Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "vlan_uid": {
+     "caption": "VLAN",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "vpc_uid": {
+     "caption": "VPC UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "zone": {
+     "caption": "Network Zone",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Device"
+  },
+  "device_hw_info": {
+   "attributes": {
+    "bios_date": {
+     "caption": "BIOS Date",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "bios_manufacturer": {
+     "caption": "BIOS Manufacturer",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "bios_ver": {
+     "caption": "BIOS Version",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "chassis": {
+     "caption": "Chassis",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "cores": {
+     "caption": "Cores",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cpu_architecture": {
+     "caption": "CPU Architecture",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "cpu_architecture_id": {
+     "caption": "CPU Architecture ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cpu_bits": {
+     "caption": "CPU Bits",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cpu_cores": {
+     "caption": "CPU Cores",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cpu_count": {
+     "caption": "CPU Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cpu_info_list": {
+     "caption": "CPU Information",
+     "is_array": true,
+     "object_type": "cpu_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "cpu_speed": {
+     "caption": "Processor Speed",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cpu_type": {
+     "caption": "Processor Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "desktop_display": {
+     "caption": "Desktop Display",
+     "object_type": "display",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "gpu_count": {
+     "caption": "GPU Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "gpu_info_list": {
+     "caption": "GPU information",
+     "is_array": true,
+     "object_type": "gpu_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "keyboard_info": {
+     "caption": "Keyboard Information",
+     "object_type": "keyboard_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "ram_size": {
+     "caption": "RAM Size",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "serial_number": {
+     "caption": "Serial Number",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uuid": {
+     "caption": "UUID",
+     "requirement": "optional",
+     "type": "uuid_t"
+    },
+    "vendor_name": {
+     "caption": "Vendor Name",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Device Hardware Info"
+  },
+  "digital_signature": {
+   "attributes": {
+    "algorithm": {
+     "caption": "Algorithm",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "algorithm_id": {
+     "caption": "Algorithm ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "certificate": {
+     "caption": "Certificate",
+     "object_type": "certificate",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "developer_uid": {
+     "caption": "Developer UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "digest": {
+     "caption": "Message Digest",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "serialization": {
+     "caption": "Serialization",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "serialization_id": {
+     "caption": "Serialization ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "state": {
+     "caption": "State",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "state_id": {
+     "caption": "State ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Digital Signature"
+  },
+  "display": {
+   "attributes": {
+    "color_depth": {
+     "caption": "Color Depth",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "physical_height": {
+     "caption": "Physical Height",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "physical_orientation": {
+     "caption": "Physical Orientation",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "physical_width": {
+     "caption": "Physical Width",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "scale_factor": {
+     "caption": "Scale Factor",
+     "requirement": "optional",
+     "type": "integer_t"
+    }
+   },
+   "caption": "Display"
+  },
+  "dns_answer": {
+   "attributes": {
+    "class": {
+     "caption": "Resource Record Class",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "flag_ids": {
+     "caption": "DNS Header Flags",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "is_array": true,
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "flags": {
+     "caption": "DNS Header Flags",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "packet_uid": {
+     "caption": "Packet UID",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "rdata": {
+     "caption": "DNS RData",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "ttl": {
+     "caption": "TTL",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type": {
+     "caption": "Resource Record Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "DNS Answer"
+  },
+  "dns_query": {
+   "attributes": {
+    "class": {
+     "caption": "Resource Record Class",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "required",
+     "type": "hostname_t"
+    },
+    "opcode": {
+     "caption": "DNS Opcode",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "opcode_id": {
+     "caption": "DNS Opcode ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "packet_uid": {
+     "caption": "Packet UID",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type": {
+     "caption": "Resource Record Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "DNS Query"
+  },
+  "dns_resource_record": {
+   "attributes": {
+    "class": {
+     "caption": "Resource Record Class",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "rdata": {
+     "caption": "DNS RData",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "ttl": {
+     "caption": "TTL",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type": {
+     "caption": "Resource Record Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "DNS Resource Record"
+  },
+  "dns_section": {
+   "attributes": {
+    "records": {
+     "caption": "Resource Records",
+     "is_array": true,
+     "object_type": "dns_resource_record",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "tsig": {
+     "caption": "TSIG",
+     "object_type": "tsig",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "DNS Section"
+  },
+  "download_info": {
+   "attributes": {
+    "referrer": {
+     "caption": "HTTP Referrer",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "src_endpoint": {
+     "caption": "Source Endpoint",
+     "object_type": "network_endpoint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "src_url": {
+     "caption": "Source URL",
+     "requirement": "recommended",
+     "type": "url_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    }
+   },
+   "caption": "Download Info"
+  },
+  "edge": {
+   "attributes": {
+    "data": {
+     "caption": "Data",
+     "requirement": "optional",
+     "type": "json_t"
+    },
+    "is_directed": {
+     "caption": "Directed",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "relation": {
+     "caption": "Relation",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "source": {
+     "caption": "Source",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "target": {
+     "caption": "Target",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "Edge"
+  },
+  "encryption_details": {
+   "attributes": {
+    "algorithm": {
+     "caption": "Encryption Algorithm",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "algorithm_id": {
+     "caption": "Encryption Algorithm ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "key_length": {
+     "caption": "Encryption Key Length",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "key_uid": {
+     "caption": "Key UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Encryption Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Encryption Details"
+  },
+  "enrichment": {
+   "attributes": {
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "data": {
+     "caption": "Data",
+     "requirement": "required",
+     "type": "json_t"
+    },
+    "desc": {
+     "caption": "Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "provider": {
+     "caption": "Provider",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "reputation": {
+     "caption": "Reputation Scores",
+     "object_type": "reputation",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "short_desc": {
+     "caption": "Short Description",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "src_url": {
+     "caption": "Source URL",
+     "requirement": "recommended",
+     "type": "url_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Enrichment"
+  },
+  "environment_variable": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Environment Variable"
+  },
+  "extension": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Schema Extension"
+  },
+  "feature": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Feature"
+  },
+  "file": {
+   "attributes": {
+    "accessed_time": {
+     "caption": "Accessed Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "accessor": {
+     "caption": "Accessor",
+     "object_type": "user",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "attributes": {
+     "caption": "Attributes",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "company_name": {
+     "caption": "Company Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "confidentiality": {
+     "caption": "Confidentiality",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "confidentiality_id": {
+     "caption": "Confidentiality ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "creator": {
+     "caption": "Creator",
+     "object_type": "user",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "desc": {
+     "caption": "Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "download_info": {
+     "caption": "Download Info",
+     "object_type": "download_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "drive_type": {
+     "caption": "Drive Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "drive_type_id": {
+     "caption": "Drive Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "encryption_details": {
+     "caption": "Encryption Details",
+     "object_type": "encryption_details",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "ext": {
+     "caption": "File Extension",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "hashes": {
+     "caption": "Hashes",
+     "is_array": true,
+     "object_type": "fingerprint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "imported_symbols": {
+     "caption": "Imported Symbols",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "internal_name": {
+     "caption": "Internal Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "is_deleted": {
+     "caption": "Deleted",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_encrypted": {
+     "caption": "Encrypted",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_hidden": {
+     "caption": "Hidden",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_readonly": {
+     "caption": "Read-Only",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_system": {
+     "caption": "System",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "mime_type": {
+     "caption": "MIME type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "modifier": {
+     "caption": "Modifier",
+     "object_type": "user",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "file_name_t"
+    },
+    "owner": {
+     "caption": "Owner",
+     "object_type": "user",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "parent_folder": {
+     "caption": "Parent Folder",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "path": {
+     "caption": "Path",
+     "requirement": "recommended",
+     "type": "file_path_t"
+    },
+    "product": {
+     "caption": "Product",
+     "object_type": "product",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "security_descriptor": {
+     "caption": "Security Descriptor",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "shannon_entropy": {
+     "caption": "Shannon Entropy",
+     "requirement": "optional",
+     "type": "float_t"
+    },
+    "signature": {
+     "caption": "Digital Signature",
+     "object_type": "digital_signature",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "signatures": {
+     "caption": "Digital Signatures",
+     "is_array": true,
+     "object_type": "digital_signature",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "size": {
+     "caption": "Size",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "uri": {
+     "caption": "File URI",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "url": {
+     "caption": "URL",
+     "object_type": "url",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "volume": {
+     "caption": "Volume",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "xattributes": {
+     "caption": "Extended Attributes",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "File"
+  },
+  "fingerprint": {
+   "attributes": {
+    "algorithm": {
+     "caption": "Algorithm",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "algorithm_id": {
+     "caption": "Algorithm ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "encoding": {
+     "caption": "Encoding",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "encoding_id": {
+     "caption": "Encoding ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "serialization": {
+     "caption": "Serialization",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "serialization_id": {
+     "caption": "Serialization ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "required",
+     "type": "file_hash_t"
+    }
+   },
+   "caption": "Fingerprint"
+  },
+  "function_invocation": {
+   "attributes": {
+    "error": {
+     "caption": "Error Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "parameters": {
+     "caption": "Parameters",
+     "is_array": true,
+     "object_type": "parameter",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "return_value": {
+     "caption": "Return Value",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Function Invocation"
+  },
+  "gpu_info": {
+   "attributes": {
+    "bus_type": {
+     "caption": "Bus Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "bus_type_id": {
+     "caption": "Bus Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cores": {
+     "caption": "Cores",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "model": {
+     "caption": "Model",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "vendor_name": {
+     "caption": "Vendor Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "vram_mode": {
+     "caption": "VRAM Mode",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "vram_mode_id": {
+     "caption": "VRAM Mode ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "vram_size": {
+     "caption": "VRAM Size",
+     "requirement": "recommended",
+     "type": "integer_t"
+    }
+   },
+   "caption": "GPU Information"
+  },
+  "graph": {
+   "attributes": {
+    "desc": {
+     "caption": "Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "edges": {
+     "caption": "Edges",
+     "is_array": true,
+     "object_type": "edge",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "is_directed": {
+     "caption": "Directed",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "nodes": {
+     "caption": "Nodes",
+     "is_array": true,
+     "object_type": "node",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "query_language": {
+     "caption": "Query Language",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "query_language_id": {
+     "caption": "Query Language ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "Graph"
+  },
+  "group": {
+   "attributes": {
+    "desc": {
+     "caption": "Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "domain": {
+     "caption": "Domain",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "privileges": {
+     "caption": "Privileges",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Group Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_alt": {
+     "caption": "Alternate ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "Group"
+  },
+  "http_header": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "HTTP Header"
+  },
+  "http_request": {
+   "attributes": {
+    "args": {
+     "caption": "HTTP Arguments",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "body_length": {
+     "caption": "Request Body Length",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "http_headers": {
+     "caption": "HTTP Headers",
+     "is_array": true,
+     "object_type": "http_header",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "http_method": {
+     "caption": "HTTP Method",
+     "enum": [
+      "ACL",
+      "BASELINE-CONTROL",
+      "BIND",
+      "CHECKIN",
+      "CHECKOUT",
+      "CONNECT",
+      "COPY",
+      "DELETE",
+      "GET",
+      "HEAD",
+      "LABEL",
+      "LINK",
+      "LOCK",
+      "MERGE",
+      "MKACTIVITY",
+      "MKCALENDAR",
+      "MKCOL",
+      "MKREDIRECTREF",
+      "MKWORKSPACE",
+      "MOVE",
+      "OPTIONS",
+      "ORDERPATCH",
+      "PATCH",
+      "POST",
+      "PRI",
+      "PROPFIND",
+      "PROPPATCH",
+      "PUT",
+      "QUERY",
+      "REBIND",
+      "REPORT",
+      "SEARCH",
+      "TRACE",
+      "UNBIND",
+      "UNCHECKOUT",
+      "UNLINK",
+      "UNLOCK",
+      "UPDATE",
+      "UPDATEREDIRECTREF",
+      "VERSION-CONTROL"
+     ],
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "length": {
+     "caption": "Request Length",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "referrer": {
+     "caption": "HTTP Referrer",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "url": {
+     "caption": "URL",
+     "object_type": "url",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "user_agent": {
+     "caption": "HTTP User-Agent",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "version": {
+     "caption": "HTTP Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "x_forwarded_for": {
+     "caption": "X-Forwarded-For",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "ip_t"
+    }
+   },
+   "caption": "HTTP Request"
+  },
+  "http_response": {
+   "attributes": {
+    "body_length": {
+     "caption": "Response Body Length",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "code": {
+     "caption": "Response Code",
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "content_type": {
+     "caption": "HTTP Content Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "http_headers": {
+     "caption": "HTTP Headers",
+     "is_array": true,
+     "object_type": "http_header",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "latency": {
+     "caption": "Latency",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "length": {
+     "caption": "Response Length",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "message": {
+     "caption": "Message",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "status": {
+     "caption": "Status",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "HTTP Response"
+  },
+  "iam_role": {
+   "attributes": {
+    "account": {
+     "caption": "Account",
+     "object_type": "account",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "policies": {
+     "caption": "Policies",
+     "is_array": true,
+     "object_type": "policy",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "privileges": {
+     "caption": "Privileges",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "programmatic_credentials": {
+     "caption": "Programmatic Credentials",
+     "is_array": true,
+     "object_type": "programmatic_credential",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "resources": {
+     "caption": "Resources Array",
+     "is_array": true,
+     "object_type": "resource_details",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "session": {
+     "caption": "Session",
+     "object_type": "session",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_alt": {
+     "caption": "Alternate ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "IAM Role"
+  },
+  "idp": {
+   "attributes": {
+    "auth_factors": {
+     "caption": "Authentication Factors",
+     "is_array": true,
+     "object_type": "auth_factor",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "domain": {
+     "caption": "Domain",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "fingerprint": {
+     "caption": "Certificate Fingerprint",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "has_mfa": {
+     "caption": "MFA Enforced",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "issuer": {
+     "caption": "Issuer Details",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "protocol_name": {
+     "caption": "Supported Protocol",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "scim": {
+     "caption": "SCIM",
+     "object_type": "scim",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "sso": {
+     "caption": "SSO",
+     "object_type": "sso",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "state": {
+     "caption": "State",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "state_id": {
+     "caption": "State ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "tenant_uid": {
+     "caption": "Tenant UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "url_string": {
+     "caption": "Configuration URL",
+     "requirement": "optional",
+     "type": "url_t"
+    }
+   },
+   "caption": "Identity Provider"
+  },
+  "image": {
+   "attributes": {
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "path": {
+     "caption": "Path",
+     "requirement": "optional",
+     "type": "file_path_t"
+    },
+    "tag": {
+     "caption": "Image Tag",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "Image"
+  },
+  "ja4_fingerprint": {
+   "attributes": {
+    "section_a": {
+     "caption": "JA4 Section A",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "section_b": {
+     "caption": "JA4 Section B",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "section_c": {
+     "caption": "JA4 Section C",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "section_d": {
+     "caption": "JA4 Section D",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "JA4+ Fingerprint"
+  },
+  "key_value_object": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "values": {
+     "caption": "Values",
+     "is_array": true,
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Key:Value object"
+  },
+  "keyboard_info": {
+   "attributes": {
+    "function_keys": {
+     "caption": "Function Keys",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "ime": {
+     "caption": "IME",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "keyboard_layout": {
+     "caption": "Keyboard Layout",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "keyboard_subtype": {
+     "caption": "Keyboard Subtype",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "keyboard_type": {
+     "caption": "Keyboard Type",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Keyboard Information"
+  },
+  "ldap_person": {
+   "attributes": {
+    "cost_center": {
+     "caption": "Cost Center",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "deleted_time": {
+     "caption": "Deleted Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "department": {
+     "caption": "Department",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "display_name": {
+     "caption": "Display Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "email_addrs": {
+     "caption": "Email Addresses",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "email_t"
+    },
+    "employee_uid": {
+     "caption": "Employee ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "given_name": {
+     "caption": "Given Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "hire_time": {
+     "caption": "Hire Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "job_title": {
+     "caption": "Job Title",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "last_login_time": {
+     "caption": "Last Login",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "ldap_cn": {
+     "caption": "LDAP Common Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "ldap_dn": {
+     "caption": "LDAP Distinguished Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "leave_time": {
+     "caption": "Leave Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "location": {
+     "caption": "Geo Location",
+     "object_type": "location",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "manager": {
+     "caption": "Manager",
+     "object_type": "user",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "office_location": {
+     "caption": "Office Location",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "phone_number": {
+     "caption": "Telephone Number",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "surname": {
+     "caption": "Surname",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "LDAP Person"
+  },
+  "location": {
+   "attributes": {
+    "aerial_height": {
+     "caption": "Aerial Height",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "city": {
+     "caption": "City",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "continent": {
+     "caption": "Continent",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "coordinates": {
+     "caption": "Coordinates",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "float_t"
+    },
+    "country": {
+     "caption": "Country",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "desc": {
+     "caption": "Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "geodetic_altitude": {
+     "caption": "Geodetic Altitude",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "geodetic_vertical_accuracy": {
+     "caption": "Geodetic Vertical Accuracy",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "geohash": {
+     "caption": "Geohash",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "horizontal_accuracy": {
+     "caption": "Horizontal Accuracy",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "is_on_premises": {
+     "caption": "On-Premises",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "isp": {
+     "caption": "ISP Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "lat": {
+     "caption": "Latitude",
+     "requirement": "optional",
+     "type": "float_t"
+    },
+    "long": {
+     "caption": "Longitude",
+     "requirement": "optional",
+     "type": "float_t"
+    },
+    "postal_code": {
+     "caption": "Postal Code",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "pressure_altitude": {
+     "caption": "Pressure Altitude",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "provider": {
+     "caption": "Provider",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "region": {
+     "caption": "Region",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Geo Location"
+  },
+  "logger": {
+   "attributes": {
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "event_uid": {
+     "caption": "Event UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "is_truncated": {
+     "caption": "Is Truncated",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "log_facility": {
+     "caption": "Log Facility",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_facility_id": {
+     "caption": "Log Facility ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "log_format": {
+     "caption": "Log Format",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_level": {
+     "caption": "Log Level",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_name": {
+     "caption": "Log Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "log_provider": {
+     "caption": "Log Provider",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "log_version": {
+     "caption": "Log Version",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "logged_time": {
+     "caption": "Logged Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "product": {
+     "caption": "Product",
+     "object_type": "product",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "received_time": {
+     "caption": "Received Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "transmit_time": {
+     "caption": "Transmission Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "untruncated_size": {
+     "caption": "Untruncated Size",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Logger"
+  },
+  "metadata": {
+   "attributes": {
+    "correlation_uid": {
+     "caption": "Correlation UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "debug": {
+     "caption": "Debug Information",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "event_code": {
+     "caption": "Event Code",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "extension": {
+     "caption": "Schema Extension",
+     "object_type": "extension",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "extensions": {
+     "caption": "Schema Extensions",
+     "is_array": true,
+     "object_type": "extension",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "is_truncated": {
+     "caption": "Is Truncated",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_facility": {
+     "caption": "Log Facility",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_facility_id": {
+     "caption": "Log Facility ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "log_format": {
+     "caption": "Log Source Format",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_level": {
+     "caption": "Log Level",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_name": {
+     "caption": "Log Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "log_provider": {
+     "caption": "Log Provider",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_source": {
+     "caption": "Log Source",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "log_version": {
+     "caption": "Log Version",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "logged_time": {
+     "caption": "Logged Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "loggers": {
+     "caption": "Loggers",
+     "is_array": true,
+     "object_type": "logger",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "original_event_uid": {
+     "caption": "Original Event ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "original_time": {
+     "caption": "Original Time",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "processed_time": {
+     "caption": "Processed Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "product": {
+     "caption": "Product",
+     "object_type": "product",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "profiles": {
+     "caption": "Profiles",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "received_time": {
+     "caption": "Received Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "reporter": {
+     "caption": "Reporter",
+     "object_type": "reporter",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "sequence": {
+     "caption": "Sequence Number",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "source": {
+     "caption": "Source",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "tenant_uid": {
+     "caption": "Tenant UID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "total_queued_duration": {
+     "caption": "Total Queued Duration",
+     "object_type": "timespan",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "transformation_info_list": {
+     "caption": "Transformation Info",
+     "is_array": true,
+     "object_type": "transformation_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "transmit_time": {
+     "caption": "Transmission Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Event UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "untruncated_size": {
+     "caption": "Untruncated Size",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Metadata"
+  },
+  "module": {
+   "attributes": {
+    "base_address": {
+     "caption": "Base Address",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "file": {
+     "caption": "File",
+     "object_type": "file",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "function_invocation": {
+     "caption": "Function Invocation",
+     "object_type": "function_invocation",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "function_name": {
+     "caption": "Function Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "load_type": {
+     "caption": "Load Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "load_type_id": {
+     "caption": "Load Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "start_address": {
+     "caption": "Start Address",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Module"
+  },
+  "network_connection_info": {
+   "attributes": {
+    "boundary": {
+     "caption": "Boundary",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "boundary_id": {
+     "caption": "Boundary ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "community_uid": {
+     "caption": "Community ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "direction": {
+     "caption": "Direction",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "direction_id": {
+     "caption": "Direction ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "flag_history": {
+     "caption": "Connection Flag History",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "icmp_code": {
+     "caption": "ICMP Code",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "icmp_type": {
+     "caption": "ICMP Type",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "icmp_uid": {
+     "caption": "ICMP Identifier",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "protocol_name": {
+     "caption": "Protocol Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "protocol_num": {
+     "caption": "Protocol Number",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "protocol_ver": {
+     "caption": "IP Version",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "protocol_ver_id": {
+     "caption": "IP Version ID",
+     "enum": [
+      0,
+      4,
+      6,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "session": {
+     "caption": "Session",
+     "object_type": "session",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "tcp_flags": {
+     "caption": "TCP Flags",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Connection UID",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Network Connection Information"
+  },
+  "network_endpoint": {
+   "attributes": {
+    "agent_list": {
+     "caption": "Agent List",
+     "is_array": true,
+     "object_type": "agent",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "autonomous_system": {
+     "caption": "Autonomous System",
+     "object_type": "autonomous_system",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "domain": {
+     "caption": "Domain",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "fingerprints": {
+     "caption": "Fingerprints",
+     "is_array": true,
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "hw_info": {
+     "caption": "Hardware Info",
+     "object_type": "device_hw_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "instance_uid": {
+     "caption": "Instance ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "interface_name": {
+     "caption": "Network Interface Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "interface_uid": {
+     "caption": "Network Interface ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "intermediate_ips": {
+     "caption": "Intermediate IP Addresses",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "ip_t"
+    },
+    "ip": {
+     "caption": "IP Address",
+     "requirement": "recommended",
+     "type": "ip_t"
+    },
+    "isp": {
+     "caption": "ISP Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "isp_org": {
+     "caption": "ISP Org",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "location": {
+     "caption": "Geo Location",
+     "object_type": "location",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "mac": {
+     "caption": "MAC Address",
+     "requirement": "recommended",
+     "type": "mac_t"
+    },
+    "mac_vendor": {
+     "caption": "MAC Vendor",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "network_scope": {
+     "caption": "Network Scope",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "network_scope_id": {
+     "caption": "Network Scope ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "os": {
+     "caption": "OS",
+     "object_type": "os",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "owner": {
+     "caption": "Owner",
+     "object_type": "user",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "pool": {
+     "caption": "Pool",
+     "object_type": "group",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "port": {
+     "caption": "Port",
+     "requirement": "recommended",
+     "type": "port_t"
+    },
+    "proxy_endpoint": {
+     "caption": "Proxy Endpoint",
+     "object_type": "network_proxy",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "subnet_uid": {
+     "caption": "Subnet UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "svc_name": {
+     "caption": "Service Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "vlan_uid": {
+     "caption": "VLAN",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "vpc_uid": {
+     "caption": "VPC UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "wifi": {
+     "caption": "Wireless Network",
+     "object_type": "wifi",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "zone": {
+     "caption": "Network Zone",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Network Endpoint"
+  },
+  "network_interface": {
+   "attributes": {
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "ip": {
+     "caption": "IP Address",
+     "requirement": "recommended",
+     "type": "ip_t"
+    },
+    "mac": {
+     "caption": "MAC Address",
+     "requirement": "recommended",
+     "type": "mac_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "namespace": {
+     "caption": "Namespace",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "open_ports": {
+     "caption": "Open Ports",
+     "is_array": true,
+     "object_type": "port_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "subnet_prefix": {
+     "caption": "Subnet Prefix Length",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "wifi": {
+     "caption": "Wireless Network",
+     "object_type": "wifi",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "Network Interface"
+  },
+  "network_proxy": {
+   "attributes": {
+    "agent_list": {
+     "caption": "Agent List",
+     "is_array": true,
+     "object_type": "agent",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "autonomous_system": {
+     "caption": "Autonomous System",
+     "object_type": "autonomous_system",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "domain": {
+     "caption": "Domain",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "fingerprints": {
+     "caption": "Fingerprints",
+     "is_array": true,
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "hw_info": {
+     "caption": "Hardware Info",
+     "object_type": "device_hw_info",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "instance_uid": {
+     "caption": "Instance ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "interface_name": {
+     "caption": "Network Interface Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "interface_uid": {
+     "caption": "Network Interface ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "intermediate_ips": {
+     "caption": "Intermediate IP Addresses",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "ip_t"
+    },
+    "ip": {
+     "caption": "IP Address",
+     "requirement": "recommended",
+     "type": "ip_t"
+    },
+    "isp": {
+     "caption": "ISP Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "isp_org": {
+     "caption": "ISP Org",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "location": {
+     "caption": "Geo Location",
+     "object_type": "location",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "mac": {
+     "caption": "MAC Address",
+     "requirement": "recommended",
+     "type": "mac_t"
+    },
+    "mac_vendor": {
+     "caption": "MAC Vendor",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "network_scope": {
+     "caption": "Network Scope",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "network_scope_id": {
+     "caption": "Network Scope ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "os": {
+     "caption": "OS",
+     "object_type": "os",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "owner": {
+     "caption": "Owner",
+     "object_type": "user",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "pool": {
+     "caption": "Pool",
+     "object_type": "group",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "port": {
+     "caption": "Port",
+     "requirement": "recommended",
+     "type": "port_t"
+    },
+    "proxy_endpoint": {
+     "caption": "Proxy Endpoint",
+     "object_type": "network_proxy",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "subnet_uid": {
+     "caption": "Subnet UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "svc_name": {
+     "caption": "Service Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "vlan_uid": {
+     "caption": "VLAN",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "vpc_uid": {
+     "caption": "VPC UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "wifi": {
+     "caption": "Wireless Network",
+     "object_type": "wifi",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "zone": {
+     "caption": "Network Zone",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Network Proxy Endpoint"
+  },
+  "network_traffic": {
+   "attributes": {
+    "bytes": {
+     "caption": "Total Bytes",
+     "requirement": "recommended",
+     "type": "long_t"
+    },
+    "bytes_in": {
+     "caption": "Bytes In",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "bytes_missed": {
+     "caption": "Bytes Missed",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "bytes_out": {
+     "caption": "Bytes Out",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "chunks": {
+     "caption": "Chunks",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "chunks_in": {
+     "caption": "Chunks In",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "chunks_out": {
+     "caption": "Chunks Out",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "data_bytes": {
+     "caption": "Total Data Bytes",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "data_bytes_in": {
+     "caption": "Data Bytes In",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "data_bytes_out": {
+     "caption": "Data Bytes Out",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "packets": {
+     "caption": "Total Packets",
+     "requirement": "recommended",
+     "type": "long_t"
+    },
+    "packets_in": {
+     "caption": "Packets In",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "packets_out": {
+     "caption": "Packets Out",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "timespan": {
+     "caption": "Time Span",
+     "object_type": "timespan",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "Network Traffic"
+  },
+  "node": {
+   "attributes": {
+    "data": {
+     "caption": "Data",
+     "requirement": "optional",
+     "type": "json_t"
+    },
+    "desc": {
+     "caption": "Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Node"
+  },
+  "object": {
+   "attributes": {},
+   "caption": "Object"
+  },
+  "observable": {
+   "attributes": {
+    "event_uid": {
+     "caption": "Event UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "reputation": {
+     "caption": "Reputation Scores",
+     "object_type": "reputation",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "type_uid": {
+     "caption": "Type ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Observable"
+  },
+  "organization": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "ou_name": {
+     "caption": "Org Unit Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "ou_uid": {
+     "caption": "Org Unit ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "Organization"
+  },
+  "os": {
+   "attributes": {
+    "build": {
+     "caption": "OS Build",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "country": {
+     "caption": "Country",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "cpe_name": {
+     "caption": "The product CPE identifier",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "cpu_bits": {
+     "caption": "CPU Bits",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "edition": {
+     "caption": "OS Edition",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "kernel_release": {
+     "caption": "Kernel Release",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "lang": {
+     "caption": "Language",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "sp_name": {
+     "caption": "OS Service Pack",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "sp_ver": {
+     "caption": "OS Service Pack Version",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      99,
+      100,
+      101,
+      200,
+      201,
+      300,
+      301,
+      302,
+      400,
+      401,
+      402
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Operating System (OS)"
+  },
+  "package": {
+   "attributes": {
+    "architecture": {
+     "caption": "Architecture",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "cpe_name": {
+     "caption": "The product CPE identifier",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "epoch": {
+     "caption": "Epoch",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "hash": {
+     "caption": "Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "license": {
+     "caption": "Software License",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "license_url": {
+     "caption": "Software License URL",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "package_manager": {
+     "caption": "Package Manager",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "package_manager_url": {
+     "caption": "Package Manager URL",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "purl": {
+     "caption": "Package URL",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "release": {
+     "caption": "Software Release Details",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "src_url": {
+     "caption": "Source URL",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Package UID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "vendor_name": {
+     "caption": "Vendor Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Software Package"
+  },
+  "packet": {
+   "attributes": {
+    "encoding": {
+     "caption": "Encoding",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "encoding_id": {
+     "caption": "Encoding ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "end_offset": {
+     "caption": "End Offset",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "format": {
+     "caption": "Format",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "format_id": {
+     "caption": "Format ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "sequence_number": {
+     "caption": "Sequence Number",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "source": {
+     "caption": "Source",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "source_id": {
+     "caption": "Source ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "start_offset": {
+     "caption": "Start Offset",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "value": {
+     "caption": "Value",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Packet"
+  },
+  "parameter": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "post_value": {
+     "caption": "Post-Value",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "pre_value": {
+     "caption": "Pre-Value",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Parameter"
+  },
+  "peripheral_device": {
+   "attributes": {
+    "class": {
+     "caption": "Class",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "model": {
+     "caption": "Model",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "serial_number": {
+     "caption": "Serial Number",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Peripheral Device Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Peripheral Device Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "vendor_id_list": {
+     "caption": "Vendor ID List",
+     "is_array": true,
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "vendor_name": {
+     "caption": "Vendor Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Peripheral Device"
+  },
+  "policy": {
+   "attributes": {
+    "data": {
+     "caption": "Data",
+     "requirement": "optional",
+     "type": "json_t"
+    },
+    "desc": {
+     "caption": "Description",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "group": {
+     "caption": "Group",
+     "object_type": "group",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "is_applied": {
+     "caption": "Applied",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Policy"
+  },
+  "port_info": {
+   "attributes": {
+    "port": {
+     "caption": "Port",
+     "requirement": "required",
+     "type": "port_t"
+    },
+    "protocol_name": {
+     "caption": "Protocol Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "protocol_num": {
+     "caption": "Protocol Number",
+     "requirement": "optional",
+     "type": "integer_t"
+    }
+   },
+   "caption": "Port Information"
+  },
+  "process": {
+   "attributes": {
+    "ancestry": {
+     "caption": "Ancestry",
+     "is_array": true,
+     "object_type": "process_entity",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "call_stack": {
+     "caption": "Call Stack",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "cmd_line": {
+     "caption": "Command Line",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "cpid": {
+     "caption": "Common Process Identifier",
+     "requirement": "recommended",
+     "type": "uuid_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "environment_variables": {
+     "caption": "Environment Variables",
+     "is_array": true,
+     "object_type": "environment_variable",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "file": {
+     "caption": "File",
+     "object_type": "file",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "hosted_services": {
+     "caption": "Hosted Services",
+     "is_array": true,
+     "object_type": "win/win_service",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "integrity": {
+     "caption": "Integrity",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "integrity_id": {
+     "caption": "Integrity Level",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "lineage": {
+     "caption": "Lineage",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "file_path_t"
+    },
+    "loaded_modules": {
+     "caption": "Loaded Modules",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "process_name_t"
+    },
+    "parent_process": {
+     "caption": "Parent Process",
+     "object_type": "process",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "path": {
+     "caption": "Path",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "pid": {
+     "caption": "Process ID",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "ptid": {
+     "caption": "Process Thread ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "sandbox": {
+     "caption": "Sandbox",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "session": {
+     "caption": "Session",
+     "object_type": "session",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "terminated_time": {
+     "caption": "Terminated Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "tid": {
+     "caption": "Thread ID",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "token_elevation_type": {
+     "caption": "Token Elevation Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "token_elevation_type_id": {
+     "caption": "Token Elevation Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "user": {
+     "caption": "User",
+     "object_type": "user",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "working_directory": {
+     "caption": "Working Directory",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "xattributes": {
+     "caption": "Extended Attributes",
+     "object_type": "object",
+     "requirement": "optional",
+     "type": "object_t"
+    }
+   },
+   "caption": "Process"
+  },
+  "process_entity": {
+   "attributes": {
+    "cmd_line": {
+     "caption": "Command Line",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "cpid": {
+     "caption": "Common Process Identifier",
+     "requirement": "recommended",
+     "type": "uuid_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "process_name_t"
+    },
+    "path": {
+     "caption": "Path",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "pid": {
+     "caption": "Process ID",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "Process Entity"
+  },
+  "product": {
+   "attributes": {
+    "cpe_name": {
+     "caption": "The product CPE identifier",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "feature": {
+     "caption": "Feature",
+     "object_type": "feature",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "lang": {
+     "caption": "Language",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "path": {
+     "caption": "Path",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "url_string": {
+     "caption": "URL String",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "vendor_name": {
+     "caption": "Vendor Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Product"
+  },
+  "programmatic_credential": {
+   "attributes": {
+    "last_used_time": {
+     "caption": "Last Used Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Programmatic Credential"
+  },
+  "reporter": {
+   "attributes": {
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "ip": {
+     "caption": "IP Address",
+     "requirement": "recommended",
+     "type": "ip_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "org": {
+     "caption": "Organization",
+     "object_type": "organization",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "Reporter"
+  },
+  "reputation": {
+   "attributes": {
+    "base_score": {
+     "caption": "Reputation Score",
+     "requirement": "required",
+     "type": "float_t"
+    },
+    "provider": {
+     "caption": "Provider",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "score": {
+     "caption": "Reputation Score",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "score_id": {
+     "caption": "Reputation Score ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    }
+   },
+   "caption": "Reputation"
+  },
+  "resource_details": {
+   "attributes": {
+    "agent_list": {
+     "caption": "Agent List",
+     "is_array": true,
+     "object_type": "agent",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "criticality": {
+     "caption": "Criticality",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "criticality_id": {
+     "caption": "Criticality Level ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "data": {
+     "caption": "Data",
+     "requirement": "optional",
+     "type": "json_t"
+    },
+    "device": {
+     "caption": "Device",
+     "object_type": "device",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "group": {
+     "caption": "Group",
+     "object_type": "group",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "ip": {
+     "caption": "IP Address",
+     "requirement": "recommended",
+     "type": "ip_t"
+    },
+    "is_backed_up": {
+     "caption": "Back Ups Configured",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "namespace": {
+     "caption": "Namespace",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "owner": {
+     "caption": "Owner",
+     "object_type": "user",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "resource_relationship": {
+     "caption": "Resource Relationship",
+     "object_type": "graph",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "role": {
+     "caption": "Role",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "role_id": {
+     "caption": "Role ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "resource_uid_t"
+    },
+    "uid_alt": {
+     "caption": "Alternate ID",
+     "requirement": "optional",
+     "type": "resource_uid_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "user": {
+     "caption": "User",
+     "object_type": "user",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Resource Details"
+  },
+  "san": {
+   "attributes": {
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Subject Alternative Name"
+  },
+  "sbom": {
+   "attributes": {
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "package": {
+     "caption": "Software Package",
+     "object_type": "package",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "product": {
+     "caption": "Product",
+     "object_type": "product",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "software_components": {
+     "caption": "Software Components",
+     "is_array": true,
+     "object_type": "software_component",
+     "requirement": "required",
+     "type": "object_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "SBOM ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Software Bill of Materials"
+  },
+  "scim": {
+   "attributes": {
+    "auth_protocol": {
+     "caption": "Auth Protocol",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "auth_protocol_id": {
+     "caption": "Auth Protocol ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "error_message": {
+     "caption": "Last Error Message",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "is_group_provisioning_enabled": {
+     "caption": "SCIM Group Provisioning Enabled",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_user_provisioning_enabled": {
+     "caption": "SCIM User Provisioning Enabled",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "last_run_time": {
+     "caption": "Last Sync Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "protocol_name": {
+     "caption": "Supported Protocol",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "rate_limit": {
+     "caption": "Rate Limit",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "scim_group_schema": {
+     "caption": "SCIM Group Schema",
+     "requirement": "recommended",
+     "type": "json_t"
+    },
+    "scim_user_schema": {
+     "caption": "SCIM User Schema",
+     "requirement": "recommended",
+     "type": "json_t"
+    },
+    "state": {
+     "caption": "State",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "state_id": {
+     "caption": "State ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_alt": {
+     "caption": "External ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "url_string": {
+     "caption": "SCIM Endpoint URL",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "vendor_name": {
+     "caption": "Service Provider",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "version": {
+     "caption": "SCIM Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "SCIM"
+  },
+  "service": {
+   "attributes": {
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Service"
+  },
+  "session": {
+   "attributes": {
+    "count": {
+     "caption": "Count",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "credential_uid": {
+     "caption": "User Credential ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "expiration_reason": {
+     "caption": "Expiration Reason",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "expiration_time": {
+     "caption": "Expiration Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "is_elevated": {
+     "caption": "Elevated",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_mfa": {
+     "caption": "Multi Factor Authentication",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_remote": {
+     "caption": "Remote",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "is_vpn": {
+     "caption": "VPN Session",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "issuer": {
+     "caption": "Issuer Details",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "terminal": {
+     "caption": "Terminal",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_alt": {
+     "caption": "Alternate ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uuid": {
+     "caption": "UUID",
+     "requirement": "optional",
+     "type": "uuid_t"
+    }
+   },
+   "caption": "Session"
+  },
+  "software_component": {
+   "attributes": {
+    "author": {
+     "caption": "Author",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "hash": {
+     "caption": "Hash",
+     "object_type": "fingerprint",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "license": {
+     "caption": "Software License",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "purl": {
+     "caption": "Package URL",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "related_component": {
+     "caption": "Related Component",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "relationship": {
+     "caption": "Relationship",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "relationship_id": {
+     "caption": "Relationship ID",
+     "enum": [
+      0,
+      1,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Software Component"
+  },
+  "sso": {
+   "attributes": {
+    "auth_protocol": {
+     "caption": "Auth Protocol",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "auth_protocol_id": {
+     "caption": "Auth Protocol ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "certificate": {
+     "caption": "SAML Certificate",
+     "object_type": "certificate",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "created_time": {
+     "caption": "Created Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "duration_mins": {
+     "caption": "SSO Session Duration",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "idle_timeout": {
+     "caption": "SSO Idle Timeout",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "login_endpoint": {
+     "caption": "SSO Login Endpoint",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "logout_endpoint": {
+     "caption": "SSO Logout Endpoint",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "metadata_endpoint": {
+     "caption": "SSO Metadata Endpoint",
+     "requirement": "optional",
+     "type": "url_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "protocol_name": {
+     "caption": "Supported Protocol",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "scopes": {
+     "caption": "Scopes",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "vendor_name": {
+     "caption": "Service Provider",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "SSO"
+  },
+  "timespan": {
+   "attributes": {
+    "duration": {
+     "caption": "Duration Milliseconds",
+     "requirement": "recommended",
+     "type": "long_t"
+    },
+    "duration_days": {
+     "caption": "Duration Days",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "duration_hours": {
+     "caption": "Duration Hours",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "duration_mins": {
+     "caption": "Duration Minutes",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "duration_months": {
+     "caption": "Duration Months",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "duration_secs": {
+     "caption": "Duration Seconds",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "duration_weeks": {
+     "caption": "Duration Weeks",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "duration_years": {
+     "caption": "Duration Years",
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "end_time": {
+     "caption": "End Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "start_time": {
+     "caption": "Start Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "type": {
+     "caption": "Time Span Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Time Span Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    }
+   },
+   "caption": "Time Span"
+  },
+  "tls": {
+   "attributes": {
+    "alert": {
+     "caption": "Client TLS Alert",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "certificate": {
+     "caption": "Certificate",
+     "object_type": "certificate",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "certificate_chain": {
+     "caption": "Certificate Chain",
+     "is_array": true,
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "cipher": {
+     "caption": "Cipher Suite",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "client_ciphers": {
+     "caption": "Client Cipher Suites",
+     "is_array": true,
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "extension_list": {
+     "caption": "Extension List",
+     "is_array": true,
+     "object_type": "tls_extension",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "handshake_dur": {
+     "caption": "Handshake Duration",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "ja3_hash": {
+     "caption": "JA3 Hash",
+     "object_type": "fingerprint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "ja3s_hash": {
+     "caption": "JA3S Hash",
+     "object_type": "fingerprint",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "key_length": {
+     "caption": "Key Length",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "sans": {
+     "caption": "Subject Alternative Names",
+     "is_array": true,
+     "object_type": "san",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "server_ciphers": {
+     "caption": "Server Cipher Suites",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "sni": {
+     "caption": "Server Name Indication",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "tls_extension_list": {
+     "caption": "TLS Extension List",
+     "is_array": true,
+     "object_type": "tls_extension",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "required",
+     "type": "string_t"
+    }
+   },
+   "caption": "Transport Layer Security (TLS)"
+  },
+  "tls_extension": {
+   "attributes": {
+    "data": {
+     "caption": "Data",
+     "requirement": "recommended",
+     "type": "json_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      5,
+      10,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      41,
+      42,
+      43,
+      44,
+      45,
+      47,
+      48,
+      49,
+      50,
+      51,
+      99
+     ],
+     "requirement": "required",
+     "type": "integer_t"
+    }
+   },
+   "caption": "TLS Extension"
+  },
+  "transformation_info": {
+   "attributes": {
+    "lang": {
+     "caption": "Language",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "product": {
+     "caption": "Product",
+     "object_type": "product",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "time": {
+     "caption": "Event Time",
+     "requirement": "recommended",
+     "type": "timestamp_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "url_string": {
+     "caption": "URL String",
+     "requirement": "recommended",
+     "type": "url_t"
+    }
+   },
+   "caption": "Transformation Info"
+  },
+  "tsig": {
+   "attributes": {
+    "algorithm": {
+     "caption": "Algorithm",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "error": {
+     "caption": "TSIG Error",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "error_id": {
+     "caption": "TSIG Error ID",
+     "enum": [
+      0,
+      16,
+      17,
+      18,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "key_name": {
+     "caption": "Key Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "TSIG"
+  },
+  "url": {
+   "attributes": {
+    "categories": {
+     "caption": "Website Categorization",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "category_ids": {
+     "caption": "Website Categorization IDs",
+     "enum": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40,
+      43,
+      44,
+      45,
+      46,
+      47,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      71,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      92,
+      93,
+      95,
+      96,
+      97,
+      98,
+      99,
+      101,
+      102,
+      103,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      118,
+      121
+     ],
+     "is_array": true,
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "domain": {
+     "caption": "Domain",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "hostname": {
+     "caption": "Hostname",
+     "requirement": "recommended",
+     "type": "hostname_t"
+    },
+    "path": {
+     "caption": "Path",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "port": {
+     "caption": "Port",
+     "requirement": "recommended",
+     "type": "port_t"
+    },
+    "query_string": {
+     "caption": "HTTP Query String",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "resource_type": {
+     "caption": "Resource Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "scheme": {
+     "caption": "Scheme",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "subdomain": {
+     "caption": "Subdomain",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "url_string": {
+     "caption": "URL String",
+     "requirement": "recommended",
+     "type": "url_t"
+    }
+   },
+   "caption": "Uniform Resource Locator"
+  },
+  "user": {
+   "attributes": {
+    "account": {
+     "caption": "Account",
+     "object_type": "account",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "credential_uid": {
+     "caption": "User Credential ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "display_name": {
+     "caption": "Display Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "domain": {
+     "caption": "Domain",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "email_addr": {
+     "caption": "Email Address",
+     "requirement": "optional",
+     "type": "email_t"
+    },
+    "forward_addr": {
+     "caption": "Forwarding Address",
+     "requirement": "optional",
+     "type": "email_t"
+    },
+    "full_name": {
+     "caption": "Full Name",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "groups": {
+     "caption": "Groups",
+     "is_array": true,
+     "object_type": "group",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "has_mfa": {
+     "caption": "MFA Assigned",
+     "requirement": "recommended",
+     "type": "boolean_t"
+    },
+    "ldap_person": {
+     "caption": "LDAP Person",
+     "object_type": "ldap_person",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "recommended",
+     "type": "username_t"
+    },
+    "org": {
+     "caption": "Organization",
+     "object_type": "organization",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "phone_number": {
+     "caption": "Telephone Number",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "programmatic_credentials": {
+     "caption": "Programmatic Credentials",
+     "is_array": true,
+     "object_type": "programmatic_credential",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "risk_level": {
+     "caption": "Risk Level",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "risk_level_id": {
+     "caption": "Risk Level ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "risk_score": {
+     "caption": "Risk Score",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_alt": {
+     "caption": "Alternate ID",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    }
+   },
+   "caption": "User"
+  },
+  "wifi": {
+   "attributes": {
+    "access_point_status": {
+     "caption": "Access Point Status",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "access_point_status_id": {
+     "caption": "Access Point Status ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "band": {
+     "caption": "Band",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "band_id": {
+     "caption": "Band ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "bssid": {
+     "caption": "BSSID",
+     "requirement": "recommended",
+     "type": "mac_t"
+    },
+    "channel_number": {
+     "caption": "Channel Number",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "cipher": {
+     "caption": "Cipher",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "data_rate": {
+     "caption": "Data Rate",
+     "requirement": "optional",
+     "type": "float_t"
+    },
+    "is_access_point_on_wired_network": {
+     "caption": "Access Point On Wired Network",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "noise_floor": {
+     "caption": "Noise Floor",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "rssi": {
+     "caption": "RSSI",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "security_protocol": {
+     "caption": "Security Protocol",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "security_protocol_id": {
+     "caption": "Security Protocol ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "signal_noise_ratio": {
+     "caption": "Signal-to-Noise Ratio",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "signal_strength": {
+     "caption": "Signal Strength",
+     "requirement": "optional",
+     "type": "integer_t"
+    },
+    "ssid": {
+     "caption": "SSID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "standard": {
+     "caption": "Standard",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Wireless Network"
+  },
+  "win/reg_key": {
+   "attributes": {
+    "is_system": {
+     "caption": "System",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "path": {
+     "caption": "Path",
+     "requirement": "required",
+     "type": "reg_key_path_t"
+    },
+    "security_descriptor": {
+     "caption": "Security Descriptor",
+     "requirement": "optional",
+     "type": "string_t"
+    }
+   },
+   "caption": "Registry Key"
+  },
+  "win/reg_value": {
+   "attributes": {
+    "data": {
+     "caption": "Data",
+     "requirement": "optional",
+     "type": "json_t"
+    },
+    "is_default": {
+     "caption": "Default Value",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "is_system": {
+     "caption": "System",
+     "requirement": "optional",
+     "type": "boolean_t"
+    },
+    "modified_time": {
+     "caption": "Modified Time",
+     "requirement": "optional",
+     "type": "timestamp_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "path": {
+     "caption": "Path",
+     "requirement": "required",
+     "type": "reg_key_path_t"
+    },
+    "reg_binary_data": {
+     "caption": "Registry Binary Data",
+     "requirement": "optional",
+     "type": "bytestring_t"
+    },
+    "reg_integer_data": {
+     "caption": "Registry Integer Data",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "reg_string_data": {
+     "caption": "Registry String Data",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "reg_string_list_data": {
+     "caption": "Registry String List Data",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type": {
+     "caption": "Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "type_id": {
+     "caption": "Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    }
+   },
+   "caption": "Registry Value"
+  },
+  "win/win_service": {
+   "attributes": {
+    "cmd_line": {
+     "caption": "Command Line",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "hosting_process": {
+     "caption": "Hosting Process",
+     "object_type": "process_entity",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "labels": {
+     "caption": "Labels",
+     "is_array": true,
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "load_order_group": {
+     "caption": "Load Order Group",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "name": {
+     "caption": "Name",
+     "requirement": "required",
+     "type": "string_t"
+    },
+    "service_category": {
+     "caption": "Service Category",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "service_category_id": {
+     "caption": "Service Category ID",
+     "enum": [
+      0,
+      1,
+      2,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "service_dependencies": {
+     "caption": "Service Dependencies",
+     "is_array": true,
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "service_dll_file": {
+     "caption": "Service DLL",
+     "object_type": "file",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "service_error_control": {
+     "caption": "Service Error Control",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "service_error_control_id": {
+     "caption": "Service Error Control ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "service_file": {
+     "caption": "Service File",
+     "object_type": "file",
+     "requirement": "recommended",
+     "type": "object_t"
+    },
+    "service_start_name": {
+     "caption": "Service Start Name",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "service_start_type": {
+     "caption": "Service Start Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "service_start_type_id": {
+     "caption": "Service Start Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "service_type": {
+     "caption": "Service Type",
+     "requirement": "optional",
+     "type": "string_t"
+    },
+    "service_type_id": {
+     "caption": "Service Type ID",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      99
+     ],
+     "requirement": "recommended",
+     "type": "integer_t"
+    },
+    "tags": {
+     "caption": "Tags",
+     "is_array": true,
+     "object_type": "key_value_object",
+     "requirement": "optional",
+     "type": "object_t"
+    },
+    "uid": {
+     "caption": "Unique ID",
+     "requirement": "recommended",
+     "type": "string_t"
+    },
+    "uid_numeric": {
+     "caption": "Numeric Unique ID",
+     "requirement": "optional",
+     "type": "long_t"
+    },
+    "version": {
+     "caption": "Version",
+     "requirement": "recommended",
+     "type": "string_t"
+    }
+   },
+   "caption": "Windows Service"
+  }
+ },
+ "source": "https://schema.ocsf.io/1.10.0/export/schema?extensions=win&profiles=host",
+ "types": {
+  "boolean_t": {
+   "type": "boolean_t"
+  },
+  "bytestring_t": {
+   "type": "string_t"
+  },
+  "datetime_t": {
+   "type": "string_t"
+  },
+  "email_t": {
+   "type": "string_t"
+  },
+  "file_hash_t": {
+   "type": "string_t"
+  },
+  "file_name_t": {
+   "type": "string_t"
+  },
+  "file_path_t": {
+   "type": "string_t"
+  },
+  "float_t": {
+   "type": "float_t"
+  },
+  "hostname_t": {
+   "type": "string_t"
+  },
+  "integer_t": {
+   "type": "integer_t"
+  },
+  "ip_t": {
+   "type": "string_t"
+  },
+  "json_t": {
+   "type": "json_t"
+  },
+  "long_t": {
+   "type": "long_t"
+  },
+  "mac_t": {
+   "type": "string_t"
+  },
+  "port_t": {
+   "type": "integer_t"
+  },
+  "process_name_t": {
+   "type": "string_t"
+  },
+  "reg_key_path_t": {
+   "type": "string_t"
+  },
+  "resource_uid_t": {
+   "type": "string_t"
+  },
+  "string_t": {
+   "type": "string_t"
+  },
+  "subnet_t": {
+   "type": "string_t"
+  },
+  "timestamp_t": {
+   "type": "long_t"
+  },
+  "url_t": {
+   "type": "string_t"
+  },
+  "username_t": {
+   "type": "string_t"
+  },
+  "uuid_t": {
+   "type": "string_t"
+  }
+ },
+ "version": "1.10.0"
+}

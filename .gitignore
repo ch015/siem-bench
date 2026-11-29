@@ -8,10 +8,10 @@ build/
 .pytest_cache/
 
 # Data and results (never committed; see DESIGN.md §4.4)
-data/
-cache/
-results/
-private/
+/data/
+/cache/
+/results/
+/private/
 
 # Secrets
 .env
