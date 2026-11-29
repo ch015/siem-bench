@@ -6,6 +6,7 @@
 # and the caps below. A call that could cross any cap is refused before it is
 # sent and the run stops. Every response is appended to `cache`, so the run can
 # be re-scored offline with `provider: replay, fixtures: <cache>`.
+# Every HTTP attempt (retries included, SDK retries disabled) counts against max_calls.
 # Pilot size first (DESIGN.md §12.1): these caps allow about one sample run.
 # Prices: check https://platform.claude.com/docs/en/about-claude/pricing before use.
 # `fallbacks` is left unset on purpose: a response served by another model is
@@ -16,6 +17,9 @@ ocsf_pin: ../specs/ocsf/CONFIG
 specs: ../specs/gold/dev
 gold_status: silver
 bootstrap: {resamples: 1000, seed: 20261129}
+# USD cap over all live mappers of this run (each mapper also has its own caps,
+# cumulative over its cache file, i.e. over earlier runs too).
+llm_max_usd_total: 15.0
 mappers:
   - rule-ref
   - name: llm-direct

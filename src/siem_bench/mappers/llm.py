@@ -29,7 +29,7 @@ from siem_bench import __version__, jsonutil
 from siem_bench.adapters import otrf
 from siem_bench.llm import prompts
 from siem_bench.llm.budget import BudgetExceeded
-from siem_bench.llm.providers import LLMRequest, ProviderError, make_provider
+from siem_bench.llm.providers import LiveCallFailed, LLMRequest, ProviderError, make_provider
 from siem_bench.mapping import engine, transforms
 from siem_bench.mappers.base import MapperError
 from siem_bench.ocsf import load_schema
@@ -73,8 +73,8 @@ class _LLMBase:
         )
         try:
             resp = self.provider.complete(req)
-        except BudgetExceeded:
-            raise  # stops the run
+        except (BudgetExceeded, LiveCallFailed):
+            raise  # stops the run (the runner records the spend)
         except ProviderError as exc:
             raise self._fail(f"provider: {str(exc).split(' for request')[0][:80]}") from exc
         if resp.stop_reason == "max_tokens":

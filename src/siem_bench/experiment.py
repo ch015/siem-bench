@@ -124,6 +124,23 @@ def load_experiment(path: str | Path) -> Experiment:
     )
 
 
+def _with_total_budget(exp: Experiment) -> list[Any]:
+    """Live LLM mappers share one run-level USD cap, ``llm_max_usd_total`` (review m2)."""
+    live = [m for m in exp.mappers if isinstance(m, dict) and m.get("provider") == "anthropic"]
+    if not live:
+        return list(exp.mappers)
+    from siem_bench.llm.budget import TotalBudget
+    from siem_bench.llm.providers import LIVE_ENV, ProviderError
+    import os
+
+    if os.environ.get(LIVE_ENV) != "1":
+        raise ProviderError(f"live LLM calls are opt-in: set {LIVE_ENV}=1 (and budget caps) to enable provider `anthropic`")
+    if exp.raw.get("llm_max_usd_total") is None:
+        raise ValueError("an experiment with live LLM mappers needs `llm_max_usd_total` (USD cap over all of them)")
+    total = TotalBudget(max_usd=float(exp.raw["llm_max_usd_total"]))
+    return [{**m, "_total": total} if m in live else m for m in exp.mappers]
+
+
 def registry_dataset_ids(spec: dict[str, Any]) -> list[str]:
     """Dataset ids selected by a ``kind: registry`` input (also used by ``fetch --experiment``)."""
     reg = load_registry(spec["registry"])
@@ -190,6 +207,17 @@ def _summaries(by_cluster: dict[str, Counter], exp: Experiment) -> dict[str, Any
     return out
 
 
+def _write_abort(out_dir: Path, run_id: str, exc: Exception, mappers: list[Any]) -> None:
+    """A live LLM run stopped (cap or API failure): keep what was spent (review m2)."""
+    doc = {
+        "run_id": run_id,
+        "aborted": f"{type(exc).__name__}: {exc}",
+        "llm": {m.name: m.usage() for m in mappers if hasattr(m, "usage")},
+        "note": "spend so far; responses are in each mapper's cache file and are reused on the next run",
+    }
+    (out_dir / "aborted.json").write_text(jsonutil.dumps(doc, indent=1) + "\n", encoding="utf-8")
+
+
 def spec_fingerprint(spec: GoldSpec) -> str:
     """Hash of the spec after includes are merged, so edits to include files count."""
     return jsonutil.sha256_bytes(jsonutil.dumps(spec.doc.raw).encode())
@@ -222,7 +250,8 @@ def run(exp: Experiment, out_dir: Path | None = None, *, command: str = "") -> d
         raise ValueError("spec lint failed:\n" + "\n".join(problems))
     events, inputs_meta = _load_events(exp)
     events = _sample(events, exp.max_records_per_type_per_dataset)
-    mappers = [get_mapper(m) for m in exp.mappers]
+    mapper_specs = _with_total_budget(exp)
+    mappers = [get_mapper(m) for m in mapper_specs]
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs: dict[str, list[Any]] = {m.name: [] for m in mappers}
     gold_rows: list[Any] = []
@@ -257,6 +286,13 @@ def run(exp: Experiment, out_dir: Path | None = None, *, command: str = "") -> d
                 pred = m.map(ev)
             except MapperError:
                 pred, error = None, True
+            except Exception as exc:
+                from siem_bench.llm.budget import BudgetExceeded
+                from siem_bench.llm.providers import LiveCallFailed
+
+                if isinstance(exc, (BudgetExceeded, LiveCallFailed)):
+                    _write_abort(out_dir, run_id, exc, mappers)
+                raise
             c = mapping.score_record(ev, gold, pred, schema=schema, unscored=spec.unscored, alternatives=alternatives, error=error)
             c.update(loss.score_record(ev, spec, assignments, pred, schema))
             per[m.name]["dataset"][ev["dataset"]].update(c)

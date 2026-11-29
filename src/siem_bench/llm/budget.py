@@ -1,14 +1,21 @@
 """Call, token and cost caps for opt-in live LLM calls (DESIGN.md §12.1).
 
-Every cap is checked *before* a call, using a conservative estimate
-(input: characters / 3, output: the request's ``max_tokens``), and the
-actual usage is added after the call. A call that could cross any cap is
-refused with ``BudgetExceeded``; the run stops instead of overspending.
+Every cap is checked *before* a call, using an upper bound for the input
+(UTF-8 bytes of system + prompt: a byte-level BPE token covers at least
+one byte, so tokens <= bytes; review m7) and the request's ``max_tokens``
+for the output. Actual usage is added after the call. A call that could
+cross any cap is refused with ``BudgetExceeded``; the run stops instead of
+overspending. Every HTTP attempt counts against ``max_calls``, including
+failed ones (their token usage is unknown and recorded as 0; whether a
+failed attempt is billed was not verified).
+
+Caps are cumulative: a provider starts from the usage already recorded in
+its cache file (all earlier runs), and ``TotalBudget`` caps the USD spent
+by all LLM mappers of one run together (review m2).
 """
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -56,7 +63,7 @@ class Budget:
 
     @staticmethod
     def estimate_input(text: str) -> int:
-        return math.ceil(len(text) / 3)
+        return len(text.encode("utf-8"))
 
     def check(self, text: str, max_tokens: int) -> None:
         est_in = self.estimate_input(text)
@@ -89,3 +96,18 @@ class Budget:
             "refused": self.refused,
             "caps": {"max_calls": self.max_calls, "max_input_tokens": self.max_input_tokens, "max_output_tokens": self.max_output_tokens, "max_usd": self.max_usd},
         }
+
+
+@dataclass
+class TotalBudget:
+    """USD cap shared by every live LLM mapper of one run."""
+
+    max_usd: float
+    usd: float = 0.0
+
+    def check(self, projected_usd: float) -> None:
+        if self.usd + projected_usd > self.max_usd:
+            raise BudgetExceeded(f"run total ${self.usd + projected_usd:.4f} > ${self.max_usd:.2f}")
+
+    def record(self, usd: float) -> None:
+        self.usd += usd

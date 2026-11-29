@@ -171,7 +171,7 @@ def test_anthropic_provider_refusal_and_other_model(stub, tmp_path):
         prov.complete(LLMRequest(model="claude-opus-5-5", system="s", prompt="p", max_tokens=10))
     _Stub.reply = _reply(model="claude-opus-4-8")
     with pytest.raises(ProviderError, match="served by"):
-        prov.complete(LLMRequest(model="claude-opus-5-5", system="s", prompt="p", max_tokens=10))
+        prov.complete(LLMRequest(model="claude-opus-5-5", system="s", prompt="p2", max_tokens=10))
 
 
 def test_budget_stops_before_the_http_call(stub, tmp_path):
