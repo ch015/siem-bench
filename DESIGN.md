@@ -990,7 +990,7 @@ v0.2 구현(2026-11-30)의 실제 범위와 실측이다. 설계와 다른 점�
 2. **Δ_pipeline Gained는 규칙 하나("Scheduled TaskCache Change by Uncommon Program", `registry_set`)에 몰려 있다.** 파이프라인이 `Image`를 Registry Value Activity에 없는 `reg_key.path`로 바꾸므로 `Image` 기반 제외 필터가 언제나 거짓이 되고, 제외되어야 할 레코드에서 경보가 난다. 경보가 늘었다고 탐지가 좋아진 것이 아니라 오탐이 늘어난 것이다. 그래서 Lost와 Gained를 항상 따로 보고한다.
 3. **r6의 Δ_schema 수치(Lost 16, Gained 48)는 대부분 정답(G1)의 값 변환이었다(구현 검토 J2).** r7에서 Δ_schema(구성으로 담을 수 없는 필드)와 Δ_g1_value(G1이 값을 바꿔 담음)를 나눴더니 위 표와 같이 갈렸다. 예를 들어 "External Remote SMB Logon from Public IP" 규칙의 Gained는 원본의 `IpAddress: '-'`를 G1이 빈 값으로 정규화해 `'-'` 제외 필터가 동작하지 않아 생긴 것이고, 이제 Δ_g1_value Gained(`normalized_empty`)로 분류된다. 표현 차이가 오탐으로 이어지는 사례이며 사람 검토 대상이다.
 4. rule-ref의 Δ_mapper Gained 42건 중 30건은 "Potential AutoLogger Sessions Tampering"(`registry_set`) 규칙이다. rule-ref는 `TargetObject` 전체(값 이름 포함)를 `reg_value.path`에 두고, G1은 값 이름을 뺀 키 경로를 `reg_value.path`에, 값 이름을 `reg_value.name`에 둔다(OCSF `reg_value.path`의 뜻에 대한 해석 차이 ⚠️). 그래서 `TargetObject|endswith: '\Enabled'` 조건은 rule-ref 출력에서만 참이 된다. 여기에 2번의 `Image → reg_key.path` 결함으로 `wevtutil.exe` 제외 필터가 동작하지 않아 경보가 난다. native에서는 이 필터가 같은 레코드를 제외한다. 어느 쪽 표현이 맞는지는 검토 양식으로 사람이 판정해야 한다.
-5. 같은 실행의 매핑 정확도(표본 추출 없음): rule-ref Field F1 0.873 [0.844, 0.879](데이터셋 클러스터 11). 레코드의 87%가 Sysmon 13이라 v0.1 표본 결과(§16.3)와 직접 비교하지 않는다.
+5. 같은 실행의 매핑 정확도(표본 추출 없음): rule-ref Field F1 0.873 [0.844, 0.879] (데이터셋 클러스터 11). 레코드의 87%가 Sysmon 13이라 v0.1 표본 결과(§16.3)와 직접 비교하지 않는다.
 6. 모든 수치는 **같은 작성자가 쓴 silver 정답 대비**다. 파이프라인 결함 두 건은 정답과 무관하게 코드와 스키마로 확인했다(§14.1). 나머지는 사람 검토 전까지 잠정이다.
 
 ### 17.4 합성 샘플의 LLM 경로 (실제 모델 결과 아님)
