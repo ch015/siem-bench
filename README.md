@@ -43,8 +43,8 @@ uv run siem-bench run experiments/v0.1-rule.yaml --out results/v0.1-rule
 # v0.2: 탐지 영향 (같은 12개 데이터셋 전체 레코드 + SigmaHQ r2026-07-01 Windows 규칙)
 uv run siem-bench fetch --experiment experiments/v0.2-detect.yaml
 uv run siem-bench fetch-sigma                                      # SigmaHQ 규칙 2,403개, 파일마다 SHA-256 검증 (data/sigma/, git 제외)
-uv run siem-bench run experiments/v0.2-detect.yaml --out results/v0.2-detect   # 이 기기(Apple Silicon)에서 약 11분
-uv run siem-bench crosscheck-sqlite --experiment experiments/v0.2-detect.yaml    # 평가기를 pySigma SQLite 백엔드와 대조(약 4분)
+uv run siem-bench run experiments/v0.2-detect.yaml --out results/v0.2-detect   # 이 기기(Apple Silicon)에서 11~18분
+uv run siem-bench crosscheck-sqlite --experiment experiments/v0.2-detect.yaml    # 평가기를 pySigma SQLite 백엔드와 대조(native + 정답 OCSF, 약 7분)
 ```
 
 `fetch`는 `specs/datasets/otrf-atomic-windows.yaml`에 고정된 커밋과 SHA-256으로 받고, 체크섬이 다르면 실패한다. 받은 파일은 저장소 안 경로 그대로 `data/raw/<레지스트리>/` 아래에 두므로 이름이 같은 파일끼리 덮어쓰지 않는다. 모두 받은 뒤 다시 검증한다. 데이터셋 선택은 고정된 분할 파일(`specs/splits/otrf-atomic-windows.json`)의 dev 분할에서 전술별 층화로 12개다. `fetch-sigma`는 `specs/sigma/sigmahq.yaml`(릴리스 `r2026-07-01`, 커밋 `552f3fee`)의 소스 아카이브를 받아 `specs/sigma/sigmahq-rules.json`에 적힌 파일만 꺼내고 각각의 SHA-256을 검사한다. 규칙(DRL-1.1)은 저장소에 넣지 않는다. 테스트와 샘플 실행은 이 단계들을 쓰지 않는다.
@@ -60,7 +60,7 @@ uv run siem-bench crosscheck-sqlite --experiment experiments/v0.2-detect.yaml   
 | `siem-bench fetch --split dev --select N` | 고정 분할에서 전술별 층화로 N개를 골라 받기 |
 | `siem-bench profile [--input FILE.jsonl]` | 이벤트 유형 분포 집계 |
 | `siem-bench fetch-sigma` | 고정된 SigmaHQ 규칙을 받아 파일별 SHA-256 검증 (네트워크) |
-| `siem-bench crosscheck-sqlite --experiment FILE` | native 경보를 자체 평가기와 pySigma-backend-sqlite로 각각 계산해 비교 |
+| `siem-bench crosscheck-sqlite --experiment FILE` | native 경보와 정답 OCSF 경보를 자체 평가기와 pySigma-backend-sqlite로 각각 계산해 비교 |
 | `siem-bench review-form --experiment FILE --out F.csv` | 정답 사람 검토용 빈 양식 내보내기 ([docs/review-procedure.md](docs/review-procedure.md)) |
 | `siem-bench review-summary F.csv ...` | 채운 검토 양식의 판정 집계 |
 
@@ -71,9 +71,9 @@ uv run siem-bench crosscheck-sqlite --experiment experiments/v0.2-detect.yaml   
 **되는 것**
 
 - (v0.1) OCSF 1.10.0 스키마(core + host 프로파일 + windows 확장, 클래스 88개) 고정과 해시 검사, 자체 검증기. OTRF 레코드(네 가지 수집기 형식) → G0 어댑터. 이벤트 유형 6종(Sysmon 1/3/11/13, Security 4624/4688)의 G1 정답 명세. `rule-ref`, `unmapped-baseline`. Field F1 등 정확도·손실 지표와 데이터셋 클러스터 부트스트랩 CI. 체크섬 검증 다운로드, 고정 분할, 결정론적 보고서
-- **Sigma 탐지 영향(v0.2)**: SigmaHQ `r2026-07-01`(커밋 고정, 파일별 SHA-256)의 Windows 규칙을 범위·상태·단일 이벤트 조건으로 고르고, 원본(G0)·정답 정렬(G1)·공식 OCSF 파이프라인(`pySigma-pipeline-ocsf`)·매퍼 출력 네 가지에 같은 규칙을 적용한다. Δ_schema / Δ_pipeline / Δ_mapper를 Lost와 Gained로 따로 내고, 원인을 필드 단위로 분해한다. Rule Convertibility, 규칙 단위 보존율, 수식어 사용 빈도를 보고한다. **실제 OTRF 데이터(12개 데이터셋, 27,903건)와 규칙 1,528개로 실행했다**. 경보는 native 145 / G1 정렬 177 / 공식 OCSF 파이프라인 453건이었고, 공식 파이프라인(커밋 `3a84aec8`)의 결함 두 가지(Security 4624에 없는 `type_uid` 3002001을 붙임, registry 규칙의 `Image`를 클래스에 없는 `reg_key.path`로 바꿈)가 Δ_pipeline의 대부분을 설명했다(silver 정답 기준 잠정 수치, [DESIGN.md §17.3](DESIGN.md#173-v02-실측-결과-참고용-silver-정답-기준))
-- 평가기 교차 검증: 같은 규칙을 공식 `pySigma-backend-sqlite`로 SQL로 바꿔 돌린 결과와 비교한다. 실제 데이터 실행에서 native 경보 145건이 완전히 일치했다
-- **LLM 매퍼 코드 경로(v0.3 준비)**: `llm-direct`(이벤트마다 OCSF JSON 생성), `llm-spec-author`(유형마다 매핑 명세 작성 → 결정론적 실행), 클래스 힌트 on/off, 요청 키 캐시와 재생, 호출 수·토큰·비용 상한, opt-in Anthropic 공급자(공식 SDK). 테스트와 샘플은 **합성 응답 재생**으로 돈다
+- **Sigma 탐지 영향(v0.2)**: SigmaHQ `r2026-07-01`(커밋 고정, 파일별 SHA-256)의 Windows 규칙을 범위·상태·단일 이벤트 조건으로 고르고, 원본(G0)·G1이 담을 수 있는 필드만 남긴 원본·정답 정렬(G1)·공식 OCSF 파이프라인(`pySigma-pipeline-ocsf`)·매퍼 출력 다섯 가지에 같은 규칙을 적용한다. Δ_schema(구성에 자리가 없음) / Δ_g1_value(G1이 값을 바꿈) / Δ_pipeline / Δ_mapper를 Lost와 Gained로 따로 내고, 원인을 필드 단위로 분해한다. Rule Convertibility, 규칙 단위 보존율, 수식어 사용 빈도를 보고한다. **실제 OTRF 데이터(12개 데이터셋, 27,903건)와 규칙 1,528개로 실행했다**. 경보는 native 145 / G1 정렬 177 / 공식 OCSF 파이프라인 453건이었고(G1 표현 가능 필드만 쓴 경우는 §17.3), 공식 파이프라인(커밋 `3a84aec8`)의 결함 두 가지(Security 4624에 없는 `type_uid` 3002001을 붙임, registry 규칙의 `Image`를 클래스에 없는 `reg_key.path`로 바꿈)가 Δ_pipeline의 대부분을 설명했다(silver 정답 기준 잠정 수치, [DESIGN.md §17.3](DESIGN.md#173-v02-실측-결과-참고용-silver-정답-기준))
+- 평가기 교차 검증: 같은 규칙을 공식 `pySigma-backend-sqlite`로 SQL로 바꿔 돌린 결과와 비교한다. 대상은 **native 집합(native 파이프라인)과 정답 OCSF 집합(`pySigma-pipeline-ocsf`)** 두 가지이고, 실제 데이터에서 둘 다 완전히 일치했다(목록 아래 경로를 읽는 경우는 SQL 한 행에 담을 수 없어 건너뛰고 센다). G1 정렬 집합과 매퍼 집합은 같은 평가기·접근자를 쓰므로 따로 대조하지 않았다
+- **LLM 매퍼 코드 경로(v0.3 준비)**: `llm-direct`(이벤트마다 OCSF JSON 생성), `llm-spec-author`(유형마다 매핑 명세 작성 → 결정론적 실행), 클래스 힌트 on/off, 요청 키 캐시와 재생, 호출 수·토큰·비용 상한, opt-in Anthropic 공급자(공식 SDK. SDK 자동 재시도를 끄고 모든 HTTP 시도를 상한에 세며, 캐시를 먼저 읽고, 상한은 이전 실행까지 누적되고 실행 전체 USD 상한 `llm_max_usd_total`이 필요하다). 테스트와 샘플은 **합성 응답 재생**으로 돈다
 - 사람 검토 도구: 정답 검토 양식 내보내기와 집계(`review-form`, `review-summary`), Gained 경보 검토 양식(실행마다 생성), 절차 문서([docs/review-procedure.md](docs/review-procedure.md))
 
 **안 되는 것 (아직)**
@@ -81,7 +81,7 @@ uv run siem-bench crosscheck-sqlite --experiment experiments/v0.2-detect.yaml   
 - **실제 LLM 결과가 없다.** 유료 API를 한 번도 부르지 않았다. 보고서의 `llm-direct-mock`, `llm-spec-author-mock` 수치는 `scripts/make_mock_llm_fixtures.py`가 rule-ref 출력을 일부러 망가뜨려 만든 **합성 응답**의 점수이고, 어떤 모델의 성능도 아니다. 실호출 구성 예시는 `experiments/llm-live.example.yaml`(실행하지 않음)
 - **사람이 검토한 정답이 없다.** 정답은 모두 G1 명세에서 생성한 silver다. `rule-ref`와 G1 명세도 같은 작성자가 썼다. 검토 도구와 절차는 있지만 검토는 하지 않았다(사람이 해야 하는 일). 그래서 점수는 채점기와 분해 절차가 동작한다는 확인이지, 매퍼나 파이프라인 품질의 확정된 증거가 아니다
 - Gained 경보의 원인 판정(정답 오류 / 매퍼가 파이프라인 경로에 맞춤 / 우연): 양식만 있고 미판정
-- Δ_pipeline Lost의 원인은 치환 검증이 아니라 후보 목록이다(DESIGN §8.2). Δ_schema Lost는 단일 필드 치환만 한다
+- Δ_pipeline Lost의 원인은 치환 검증이 아니라 후보 목록이다(DESIGN §8.2). Δ_schema와 Δ_g1_value의 원인은 단일 필드 치환으로만 찾는다(두 필드가 함께 원인인 경우는 `multiple_or_unknown`)
 - C0 구성 비교, Splunk attack_data, EVTX-ATTACK-SAMPLES, `regression_data`, Technique Recall(공격 구간 레이블): 안 됨
 - tier-1 필드를 Sigma 규칙에서 자동 계산하기: 안 됨(수식어·필드 사용 빈도는 보고하지만 tier에 반영하지 않음)
 - 외부 매퍼(Matryoshka 등), 오픈 가중치 모델, k=3 반복, 사전 등록(`docs/prereg.md`): 안 됨
@@ -94,10 +94,11 @@ uv run siem-bench crosscheck-sqlite --experiment experiments/v0.2-detect.yaml   
 ```
 원본 로그 ─▶ native(G0) ─┬─▶ 매퍼 ─▶ OCSF ─▶ 스키마 검증 / 정답 대비 채점
                         │
-                        ├─▶ Sigma(원본 필드)                  ─▶ A_native ┐ Δ_schema   : OCSF 구성으로 표현할 수 없음
-   정답 OCSF ────────────┼─▶ Sigma(정답 정렬 파이프라인)         ─▶ A_gold*  ┤ Δ_pipeline : 규칙 변환 파이프라인 결함
-   정답 OCSF ────────────┼─▶ Sigma(pySigma-pipeline-ocsf)        ─▶ A_gold   ┤ Δ_mapper   : 매퍼 오류
-   매퍼 OCSF ────────────┴─▶ Sigma(pySigma-pipeline-ocsf)        ─▶ A_mapper ┘
+                        ├─▶ Sigma(원본 필드)                          ─▶ A_native     ┐ Δ_schema   : OCSF 구성(G1)에 자리가 없는 필드
+   G0, G1이 담는 필드만 ──┼─▶ Sigma(원본 필드, 원래 값)                 ─▶ A_gold*repr  ┤ Δ_g1_value : G1이 값을 바꿔 담음(변환, '-' → 빈 값)
+   정답 OCSF ────────────┼─▶ Sigma(G1 정렬: G1 경로로 읽음)             ─▶ A_gold*      ┤ Δ_pipeline : 규칙 변환 파이프라인 결함
+   정답 OCSF ────────────┼─▶ Sigma(pySigma-pipeline-ocsf)              ─▶ A_gold       ┤ Δ_mapper   : 매퍼 오류
+   매퍼 OCSF ────────────┴─▶ Sigma(pySigma-pipeline-ocsf)              ─▶ A_mapper     ┘
 ```
 
 각 Δ는 **놓친 경보(Lost)와 추가된 경보(Gained)를 따로** 보고한다. 대상 스키마는 OCSF 1.10.0에 host 프로파일과 windows 확장을 더한 구성으로 고정한다.
@@ -147,7 +148,7 @@ LLM 매퍼 실험(v0.3)의 비용은 공식 단가 기준으로 약 $611(54,000�
 |---|---|
 | v0.0 | 설계 확정 전 선행 과제: 관련 연구 조사, OCSF 파이프라인과 검증 도구 점검 |
 | v0.1 | Windows(Sysmon, Security) 어댑터, 분할(데이터셋 단위), 정답 명세, 규칙 기반 매퍼, 정확도와 손실 채점 |
-| **v0.2 (현재)** | Sigma 평가기, 탐지 영향(Δ_schema / Δ_pipeline / Δ_mapper), LLM 매퍼 인터페이스와 오프라인 재생. 사람 검토 정답과 실제 LLM 결과는 아직 없음 |
+| **v0.2 (현재)** | Sigma 평가기, 탐지 영향(Δ_schema / Δ_g1_value / Δ_pipeline / Δ_mapper), LLM 매퍼 인터페이스와 오프라인 재생. 사람 검토 정답과 실제 LLM 결과는 아직 없음 |
 | v0.3 | 가설 사전 등록 후 LLM 매퍼(실호출)와 외부 매퍼 평가, 비용·지연·재현성 지표 |
 | v0.4 | Linux / CloudTrail 소스, 주석자 간 일치도 연구 |
 | v0.5 | 일반화(held-out 유형, 값 암기 민감도, 컷오프 이후 데이터), 오류 원인 분석 |
