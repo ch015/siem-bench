@@ -95,7 +95,8 @@ def run_detection(
     classes = sorted({s.doc.class_uid for s in specs.values()})
     prep = impact.prepare(sel, schema, classes)
     t1 = time.time()
-    summary, detail = impact.compute(prep, impact.DetectionInput(events=events, gold=gold, outputs=outputs, specs=specs))
+    rule_types = {r.rule_id: frozenset(scope.types_for(r.category, r.service)) for r in sel.rules}
+    summary, detail = impact.compute(prep, impact.DetectionInput(events=events, gold=gold, outputs=outputs, specs=specs, rule_types=rule_types))
     t2 = time.time()
     print(
         f"detection: {len(sel.rules)} rules selected, {summary['rules_evaluated']} evaluated on {len(events)} records "

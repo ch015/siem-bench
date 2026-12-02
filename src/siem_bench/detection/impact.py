@@ -312,6 +312,11 @@ class DetectionInput:
     gold: dict[str, dict[str, Any]]  # uid -> gold OCSF
     outputs: dict[str, dict[str, dict[str, Any] | None]]  # mapper -> uid -> OCSF
     specs: dict[str, GoldSpec]
+    # rule id -> event types its log source can match (scope). When given, the native-field
+    # sets are evaluated only on records of those types, and an OCSF predicate whose
+    # conversion added type_uid conditions only on records with one of those type_uids.
+    # Both restrictions skip evaluations that cannot fire (DESIGN.md §6.4, v0.3).
+    rule_types: dict[str, frozenset[str]] | None = None
 
 
 def _delta(a: set, b: set) -> dict[str, Any]:
@@ -336,6 +341,74 @@ def pr_native(pr: PreparedRule, variant: str | None) -> pl.Converted:
     return pr.native[variant] if variant in pr.native else next(iter(pr.native.values()))
 
 
+def required_field_values(trees: list[Any], field: str) -> set[str] | None:
+    """Lower-cased values a record's ``field`` must have for any condition tree to be true.
+
+    Only ``field == value`` leaves reached from the root through AND nodes count
+    (pySigma's AddConditionTransformation ANDs the log source condition with the
+    whole rule). Returns None when some tree has no such leaf: no filtering then.
+    """
+    from sigma import conditions as C
+
+    out: set[str] = set()
+    for tree in trees:
+        found: set[str] = set()
+        stack = [tree]
+        while stack:
+            n = stack.pop()
+            if isinstance(n, C.ConditionAND):
+                stack.extend(n.args)
+            elif isinstance(n, C.ConditionFieldEqualsValueExpression) and n.field == field:
+                num = getattr(n.value, "number", None)
+                if num is None and getattr(n.value, "contains_special", lambda: True)():
+                    return None  # a wildcard value: not a plain equality, no filtering
+                found.add(str(int(num)) if num is not None else str(n.value).lower())
+        if not found:
+            return None
+        if len(found) == 1:
+            out |= found  # two different required values in one tree: it can never be true
+    return out
+
+
+def required_type_uids(trees: list[Any]) -> set[str] | None:
+    return required_field_values(trees, "type_uid")
+
+
+def required_values(trees: list[Any], field: str) -> set[str] | None:
+    """String values of ``field == value`` leaves reached through AND nodes (log source conditions), or None."""
+    from sigma import conditions as C
+
+    out: set[str] = set()
+    for tree in trees:
+        stack = [tree]
+        while stack:
+            n = stack.pop()
+            if isinstance(n, C.ConditionAND):
+                stack.extend(n.args)
+            elif isinstance(n, C.ConditionFieldEqualsValueExpression) and n.field == field:
+                out.add(str(n.value))
+    return out or None
+
+
+def _may_match(required: set[str] | None, value: str | None) -> bool:
+    """False only when the record certainly fails a required log source value ("" = attribute absent)."""
+    return required is None or value is None or value in required
+
+
+def _cname(record: dict[str, Any] | None) -> str | None:
+    """class_name lower-cased; "" when absent (a class_name condition cannot hold); None when not a string."""
+    v = (record or {}).get("class_name", "")
+    return v.lower() if isinstance(v, str) else None
+
+
+def _tuid(record: dict[str, Any] | None) -> str | None:
+    """type_uid of a record as text, or None when it is absent or not a plain value (no filtering then)."""
+    v = (record or {}).get("type_uid")
+    if isinstance(v, bool) or not isinstance(v, (int, str)):
+        return None
+    return str(v)
+
+
 def compute(prep: Prepared, data: DetectionInput) -> tuple[dict[str, Any], dict[str, Any]]:
     """Return (summary for report.json, detail rows for detection.json)."""
     tables = {t: pl.G1Table(s) for t, s in data.specs.items()}
@@ -345,6 +418,17 @@ def compute(prep: Prepared, data: DetectionInput) -> tuple[dict[str, Any], dict[
     native_variant: dict[tuple[str, str], str] = {}
     by_uid = {e["uid"]: e for e in data.events}
     errors: dict[str, int] = {}
+    tuid_filter: dict[str, set[str]] = {}
+    cname_filter: dict[str, set[str]] = {}
+    if data.rule_types is not None:
+        for p in rules:
+            if p.ocsf.conv.ok:
+                req = required_type_uids(p.ocsf.conv.trees)
+                if req is not None:
+                    tuid_filter[p.rule.rule_id] = req
+                req = required_field_values(p.ocsf.conv.trees, "class_name")
+                if req is not None:
+                    cname_filter[p.rule.rule_id] = req
     for e in data.events:
         uid = e["uid"]
         gold = data.gold[uid]
@@ -354,21 +438,33 @@ def compute(prep: Prepared, data: DetectionInput) -> tuple[dict[str, Any], dict[
         gstar = ev.MappedAccessor(gold, table)
         gacc = ev.OcsfAccessor(gold)
         macc = {m: ev.OcsfAccessor(rows.get(uid)) for m, rows in data.outputs.items()}
+        gold_tuid = _tuid(gold)
+        mapper_tuid = {m: _tuid(rows.get(uid)) for m, rows in data.outputs.items()}
+        gold_cname = _cname(gold)
+        mapper_cname = {m: _cname(rows.get(uid)) for m, rows in data.outputs.items()}
         for pr in rules:
             rid = pr.rule.rule_id
-            v = _fires_native(pr, nat, errors)
-            if v:
-                sets["native"].add((rid, uid))
-                native_variant[(rid, uid)] = v
-            if _fires_native(pr, repr_acc, errors):
-                sets["gold_star_repr"].add((rid, uid))
-            if _fires_native(pr, gstar, errors):
-                sets["gold_star"].add((rid, uid))
+            if data.rule_types is None or e["type_key"] in data.rule_types.get(rid, ()):
+                v = _fires_native(pr, nat, errors)
+                if v:
+                    sets["native"].add((rid, uid))
+                    native_variant[(rid, uid)] = v
+                if _fires_native(pr, repr_acc, errors):
+                    sets["gold_star_repr"].add((rid, uid))
+                if _fires_native(pr, gstar, errors):
+                    sets["gold_star"].add((rid, uid))
             if pr.ocsf.conv.ok:
-                if _safe(pr.ocsf.conv.predicate, gacc, errors):
-                    sets["gold"].add((rid, uid))
+                tuids = tuid_filter.get(rid)
+                cnames = cname_filter.get(rid)
+                if _may_match(tuids, gold_tuid) and _may_match(cnames, gold_cname):
+                    if _safe(pr.ocsf.conv.predicate, gacc, errors):
+                        sets["gold"].add((rid, uid))
                 for m, acc in macc.items():
-                    if data.outputs[m].get(uid) is not None and _safe(pr.ocsf.conv.predicate, acc, errors):
+                    if data.outputs[m].get(uid) is None:
+                        continue
+                    if not (_may_match(tuids, mapper_tuid[m]) and _may_match(cnames, mapper_cname[m])):
+                        continue
+                    if _safe(pr.ocsf.conv.predicate, acc, errors):
                         mapper_sets[m].add((rid, uid))
 
     by_id = {p.rule.rule_id: p for p in rules}
@@ -447,6 +543,13 @@ def compute(prep: Prepared, data: DetectionInput) -> tuple[dict[str, Any], dict[
             for t in pr.ocsf.type_uids:
                 if str(t) not in [ev.as_text(x) for x in gacc.get("type_uid")]:
                     causes.append(f"logsource:type_uid={t} (gold {ev.as_text((gacc.get('type_uid') or [None])[0])})")
+            # v0.3: records that carry class_name (converter output) can also miss a class_name condition
+            # (pySigma-pipeline-ocsf selects image_load, dns_query, registry_event by class_name).
+            gold_cn = [ev.as_text(x) for x in gacc.get("class_name")]
+            if gold_cn:
+                for cn in sorted(required_values(pr.ocsf.conv.trees, "class_name") or ()):
+                    if cn.lower() not in [g.lower() for g in gold_cn]:
+                        causes.append(f"logsource:class_name={cn} (record {gold_cn[0]})")
             conv = variant_of(rid, uid)
             for f in conv.fields:
                 if f in ("EventID", "Channel"):
