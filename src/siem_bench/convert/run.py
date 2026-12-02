@@ -79,7 +79,26 @@ def load_tiers(path: Path | None) -> tuple[dict[str, set[str]], dict[str, Any] |
 
 
 def _safe_name(label: str) -> str:
-    return re.sub(r"[^A-Za-z0-9._-]+", "_", label).strip("_") or "input"
+    """File-name-safe form of an input label; non-ASCII letters stay (review K3)."""
+    return re.sub(r'[\x00-\x1f/\\:*?"<>|]+', "_", label).strip("_ .") or "input"
+
+
+def out_names(labels: list[str]) -> list[str]:
+    """Unique output base names for --per-file, in input order.
+
+    Different labels can give the same safe name (``x y/a`` and ``x_y/a``), and file systems may ignore case
+    (``A.evtx``, ``a.evtx``): a later collision gets ``#2``, ``#3`` ... (review K3).
+    """
+    used: set[str] = set()
+    out = []
+    for lab in labels:
+        base = _safe_name(lab)
+        name, i = base, 2
+        while name.casefold() in used:
+            name, i = f"{base}#{i}", i + 1
+        used.add(name.casefold())
+        out.append(name)
+    return out
 
 
 def _open_out(path: Path, gz: bool) -> TextIO:
@@ -102,13 +121,16 @@ def run_convert(opts: ConvertOptions) -> dict[str, Any]:
             raise win.InputError(f"vendored OCSF JSON Schema files do not match their manifest: {bad}")
     stats = win.ReadStats()
     roots = [Path(p) for p in opts.inputs]
-    files = win.expand_paths(roots)
+    inputs = win.expand_inputs(roots)
+    files = [f for f, _ in inputs]
+    explicit = dict(inputs)
     labels: dict[Path, str] = {}
     seen: Counter = Counter()
     for f in files:
         lab = win._label(f, roots)
         seen[lab] += 1
         labels[f] = lab if seen[lab] == 1 else f"{lab}#{seen[lab]}"
+    names = dict(zip(files, out_names([labels[f] for f in files]), strict=True))
     opts.out_dir.mkdir(parents=True, exist_ok=True)
     ext = ".ndjson.gz" if opts.gzip_out else ".ndjson"
     t0 = time.monotonic()
@@ -116,22 +138,28 @@ def run_convert(opts: ConvertOptions) -> dict[str, Any]:
     base = 0
     skipped_unsupported = 0
     resumed = 0
+    resumed_records = 0
     single: TextIO | None = None
     if not opts.per_file:
         single = _open_out(opts.out_dir / f"ocsf{ext}", opts.gzip_out)
     try:
         for f in files:
             lab = labels[f]
-            part = opts.out_dir / "ocsf" / (_safe_name(lab) + ext)
-            state_file = opts.out_dir / "ocsf" / (_safe_name(lab) + ".state.json")
-            if opts.per_file and opts.resume and state_file.exists() and part.exists():
-                st = jsonutil.load_json(state_file)
+            part = opts.out_dir / "ocsf" / (names[f] + ext)
+            state_file = opts.out_dir / "ocsf" / (names[f] + ".state.json")
+            fstat = f.stat()
+            ident = {"input": lab, "size": fstat.st_size, "mtime_ns": fstat.st_mtime_ns}
+            st = jsonutil.load_json(state_file) if opts.per_file and opts.resume and state_file.exists() and part.exists() else None
+            if st is not None and all(st.get(k) == v for k, v in ident.items()):
+                # resume only when the state belongs to this very input, unchanged (review K3)
                 cv.merge_state(conv, st["converter"])
                 off.merge(st["official"])
                 stats.files += 1
                 stats.records += st["read"]["records"]
                 stats.errors += st["read"]["errors"]
+                stats.files_skipped += st["read"].get("files_skipped", 0)
                 stats.error_kinds.update(st["read"]["error_kinds"])
+                resumed_records += st["read"]["records"]
                 written += st["written"]
                 base += st["base"]
                 skipped_unsupported += st["skipped_unsupported"]
@@ -143,10 +171,14 @@ def run_convert(opts: ConvertOptions) -> dict[str, Any]:
             fw, fb, fs = 0, 0, 0
             out = _open_out(part.with_suffix(part.suffix + ".part"), opts.gzip_out) if opts.per_file else single
             try:
-                for ev in win.iter_file(f, opts.fmt, sub_stats, lab):
+                for ev in win.iter_file(f, opts.fmt, sub_stats, lab, explicit[f]):
                     if opts.limit is not None and written + fw >= opts.limit:
                         break
                     res = sub_conv.convert(ev)
+                    if res.skip:
+                        sub_stats.error(res.skip, ev["uid"], "Winlogbeat/Elastic document without winlog.event_data "
+                                        "(ECS fields only): the event's own fields are not in the document")
+                        continue
                     if res.record is None:
                         fs += 1
                         continue
@@ -175,14 +207,16 @@ def run_convert(opts: ConvertOptions) -> dict[str, Any]:
             skipped_unsupported += fs
             if opts.per_file:
                 os.replace(part.with_suffix(part.suffix + ".part"), part)
-                st = {"input": lab, "read": {"records": sub_stats.records, "errors": sub_stats.errors, "error_kinds": dict(sub_stats.error_kinds)},
+                st = {**ident, "read": {"records": sub_stats.records, "errors": sub_stats.errors, "files_skipped": sub_stats.files_skipped,
+                                        "error_kinds": dict(sub_stats.error_kinds)},
                       "written": fw, "base": fb, "skipped_unsupported": fs, "converter": cv.state(sub_conv), "official": sub_off.to_state()}
                 state_file.write_text(jsonutil.dumps(st) + "\n", encoding="utf-8")
                 cv.merge_state(conv, st["converter"])
                 off.merge(st["official"])
-                stats.files += 1
+                stats.files += sub_stats.files
                 stats.records += sub_stats.records
                 stats.errors += sub_stats.errors
+                stats.files_skipped += sub_stats.files_skipped
                 stats.error_kinds.update(sub_stats.error_kinds)
                 stats.by_format.update(sub_stats.by_format)
                 for ex in sub_stats.examples:
@@ -196,14 +230,15 @@ def run_convert(opts: ConvertOptions) -> dict[str, Any]:
     elapsed = time.monotonic() - t0
     tiers, tiers_info = load_tiers(opts.tiers_file)
     report = build_report(opts, conv, stats, off if do_official else None, tiers, tiers_info, written=written, base=base,
-                          skipped_unsupported=skipped_unsupported, elapsed=elapsed, resumed=resumed)
+                          skipped_unsupported=skipped_unsupported, elapsed=elapsed, resumed=resumed, resumed_records=resumed_records)
     exit_code(report, opts.fail_on)
     write_reports(opts.out_dir, report)
     return report
 
 
 def build_report(opts: ConvertOptions, conv: cv.Converter, stats: win.ReadStats, off: OfficialStats | None, tiers: dict[str, set[str]],
-                 tiers_info: dict[str, Any] | None, *, written: int, base: int, skipped_unsupported: int, elapsed: float, resumed: int) -> dict[str, Any]:
+                 tiers_info: dict[str, Any] | None, *, written: int, base: int, skipped_unsupported: int, elapsed: float, resumed: int,
+                 resumed_records: int = 0) -> dict[str, Any]:
     rows = conv.type_rows(tiers)
     supported_records = sum(r["records"] for r in rows if r["supported"])
     unsupported_records = sum(r["records"] for r in rows if not r["supported"])
@@ -227,8 +262,10 @@ def build_report(opts: ConvertOptions, conv: cv.Converter, stats: win.ReadStats,
             "records_skipped_unsupported": skipped_unsupported,
             "resumed_files": resumed,
         },
-        "throughput": {"seconds": round(elapsed, 3), "records_per_second": round(stats.records / elapsed, 1) if elapsed > 0 else None,
-                       "note": "wall clock for read + convert + validate + write"},
+        # review n2: only records read in this run, and no rate under one second (start-up cost dominates)
+        "throughput": {"seconds": round(elapsed, 3), "records_this_run": stats.records - resumed_records,
+                       "records_per_second": round((stats.records - resumed_records) / elapsed, 1) if elapsed >= 1.0 else None,
+                       "note": "wall clock for read + convert + validate + write; not reported for runs under 1 s"},
         "tiers": tiers_info,
         "types": rows,
         "unsupported_types": [{"type_key": r["type_key"], "records": r["records"]} for r in rows if not r["supported"]],
@@ -254,7 +291,7 @@ def exit_code(report: dict[str, Any], fail_on: list[str]) -> int:
     if "invalid" in fail_on:
         if (report.get("validation") or {}).get("invalid_records") or (report.get("official_validation") or {}).get("invalid_records"):
             reasons.append("invalid")
-    if "skipped" in fail_on and report["input"]["records_skipped"]:
+    if "skipped" in fail_on and (report["input"]["records_skipped"] or report["input"].get("files_skipped")):
         reasons.append("skipped")
     if "unsupported" in fail_on and report["unsupported_records"]:
         reasons.append("unsupported")
@@ -270,14 +307,18 @@ def _blocks(r: dict[str, Any]) -> list[tuple[Any, ...]]:
     kv = [
         ("Input files", inp["files"]),
         ("Records read", inp["records_read"]),
-        ("Records skipped (unreadable)", inp["records_skipped"]),
+        ("Files skipped (not a log, truncated EVTX ...)", inp.get("files_skipped", 0)),
+        ("Records skipped (unreadable, or left out)", inp["records_skipped"]),
+        ("… Winlogbeat/Elastic documents without winlog.event_data (ECS fields only; the event's own fields are missing)",
+         inp["skip_reasons"].get("no_event_data", 0)),
         ("Records written (OCSF)", out["records_written"]),
         ("… with a mapping for their event type", out["records_with_mapping"]),
         ("… as Base Event (no mapping for the type)", out["records_base_event"]),
         ("Records left out (no mapping, --unsupported skip)", out["records_skipped_unsupported"]),
         ("Output", out["path"]),
         ("OCSF", f"{r['ocsf']['version']} + host profile + windows extension"),
-        ("Throughput", f"{r['throughput']['records_per_second']} records/s ({r['throughput']['seconds']} s)"),
+        ("Throughput", (f"{r['throughput']['records_per_second']} records/s" if r["throughput"]["records_per_second"] is not None
+                        else "n/a (run under 1 s)") + f" ({r['throughput']['records_this_run']} records in {r['throughput']['seconds']} s)"),
     ]
     if val:
         kv.append(("Schema check (own validator)", f"{val['valid_records']} valid, {val['invalid_records']} invalid"))
@@ -291,7 +332,7 @@ def _blocks(r: dict[str, Any]) -> list[tuple[Any, ...]]:
                    "Tier-1: the fields Sigma rules read for that type (computed from the pinned SigmaHQ rules)."))
     b.append(("table", ["Event type", "OCSF class", "Records", "Mapping rate", "Tier-1 mapping rate", "Fields not mapped"],
               [[t["type_key"], t["class_uid"] if t["supported"] else "0 (Base Event)" if t["class_uid"] == 0 else "(skipped)", t["records"],
-                pct(t["mapping_rate"]), pct(t["tier1_mapping_rate"]),
+                pct(t["mapping_rate"]), pct(t["tier1_mapping_rate"]) + (" (no tier-1 field present)" if t["tier1_mapping_rate"] == 0.0 and not t["tier1_fields"] else ""),
                 sum(1 for f in t["fields"] if f["status"] != "mapped")] for t in r["types"]]))
     if r["unsupported_types"]:
         b.append(("h3", "Event types without a mapping"))
@@ -313,7 +354,7 @@ def _blocks(r: dict[str, Any]) -> list[tuple[Any, ...]]:
         if offv["agreement_with_own_validator"]:
             b.append(("h3", "Agreement between the two validators (records)"))
             b.append(("table", ["Own / official", "Records"], [[k, v] for k, v in offv["agreement_with_own_validator"].items()]))
-    if inp["records_skipped"]:
+    if inp["records_skipped"] or inp.get("files_skipped"):
         b.append(("h2", "Unreadable records"))
         b.append(("table", ["Kind", "Where", "Message"], [[e["kind"], e["where"], e["message"]] for e in inp["skip_examples"]]))
     return b

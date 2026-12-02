@@ -108,6 +108,7 @@ class Result:
     type_key: str
     supported: bool
     issues: list[Any] = field(default_factory=list)
+    skip: str | None = None  # reason when a record is left out on purpose (e.g. "no_event_data")
 
 
 class Converter:
@@ -131,6 +132,10 @@ class Converter:
     def convert(self, ev: dict[str, Any]) -> Result:
         tk = ev["type_key"]
         spec = self.specs.get(tk)
+        if spec is not None and ev.get("collector", {}).get("winlog.event_data") == "absent":
+            # Review K1: an Elastic document whose ingest pipeline moved event_data to ECS fields would become
+            # a near-empty record that validates; it is skipped and counted instead.
+            return Result(None, tk, True, skip="no_event_data")
         st = self.types[tk]
         st.records += 1
         if spec is None:
@@ -204,6 +209,7 @@ class Converter:
                                "tier1": src in tier1})
             n_all = sum(total.values())
             n_t1 = sum(t1.values())
+            absent = sorted(tier1 - set(st.fields))
             rows.append({
                 "type_key": tk,
                 "supported": st.supported,
@@ -212,7 +218,9 @@ class Converter:
                 "field_occurrences": n_all,
                 "mapping_rate": round(total["mapped"] / n_all, 4) if n_all else None,
                 "tier1_fields": sorted(tier1 & set(st.fields)),
-                "tier1_mapping_rate": round(t1["mapped"] / n_t1, 4) if n_t1 else None,
+                # 0.0 when the type has tier-1 fields but none occurred (review K1), None when it has none
+                "tier1_mapping_rate": round(t1["mapped"] / n_t1, 4) if n_t1 else (0.0 if tier1 else None),
+                "tier1_fields_absent": absent,
                 "status_counts": dict(sorted(total.items())),
                 "fields": fields,
             })

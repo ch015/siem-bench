@@ -45,6 +45,16 @@ whitespace); URLs, retrieval date and SHA-256 of each response are in
 manifest.json in the same folder. Same upstream and license as above
 (Apache License 2.0).
 
+OCSF constraints and captions (included, v0.3)
+Files: src/siem_bench/ocsf/data/ocsf-1.10.0-constraints.json
+       src/siem_bench/ocsf/data/ocsf-1.10.0-captions.json
+
+The class/object constraints (at_least_one, just_one) and the enum
+captions (class, category, activity, type, severity, status names) of the
+same pinned schema export (SHA-256 checked), extracted by
+scripts/vendor_ocsf_constraints.py. Same upstream and license as above
+(Apache License 2.0).
+
 ------------------------------------------------------------------------
 2. Datasets (NOT included; downloaded by `siem-bench fetch`)
 ------------------------------------------------------------------------

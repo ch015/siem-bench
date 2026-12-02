@@ -469,7 +469,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         return int(args.func(args) or 0)
-    except (UsageError, InputError, RulesError, FileNotFoundError, IsADirectoryError, PermissionError) as exc:
+    except (UsageError, InputError, RulesError, OSError) as exc:  # review m9: any file-system error is exit 2
         print(f"siem-bench: error: {exc}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:

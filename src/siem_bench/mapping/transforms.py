@@ -174,7 +174,11 @@ def t_token_elevation_type_id(v: Any) -> Any:
     s = t_str(v)
     if s is None:
         return None
-    return _TOKEN_ELEVATION.get(s, 99)
+    if s in _TOKEN_ELEVATION:
+        return _TOKEN_ELEVATION[s]
+    # Winlogbeat renders the message id: "TokenElevationTypeFull (2)" (review m8)
+    m = re.fullmatch(r"TokenElevationType\w*\s*\(([123])\)", s)
+    return int(m.group(1)) if m else 99
 
 
 def t_win_level_severity_id(v: Any) -> Any:

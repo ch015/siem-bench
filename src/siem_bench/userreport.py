@@ -41,7 +41,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 
 def _cell_md(v: Any) -> str:
     s = "" if v is None else str(v)
+    s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")  # review n1: no raw HTML in Markdown
     return s.replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ").replace("`", "'")
+
+
+def _esc_md(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def render_markdown(title: str, subtitle: str, blocks: list[Block]) -> str:
@@ -49,11 +54,11 @@ def render_markdown(title: str, subtitle: str, blocks: list[Block]) -> str:
     for b in blocks:
         kind = b[0]
         if kind in ("h2", "h3"):
-            out += [("## " if kind == "h2" else "### ") + b[1], ""]
+            out += [("## " if kind == "h2" else "### ") + _esc_md(b[1]), ""]
         elif kind == "p":
-            out += [b[1], ""]
+            out += [_esc_md(b[1]), ""]
         elif kind == "note":
-            out += [f"> {b[1]}", ""]
+            out += [f"> {_esc_md(b[1])}", ""]
         elif kind == "list":
             out += [f"- {_cell_md(x)}" for x in b[1]] + [""]
         elif kind == "kv":

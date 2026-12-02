@@ -49,6 +49,7 @@ import gzip
 import io
 import json
 import re
+import tempfile
 import xml.etree.ElementTree as ET
 from collections import Counter
 from collections.abc import Iterable, Iterator
@@ -63,6 +64,15 @@ EVTX_MAGIC = b"ElfFile\x00"
 GZIP_MAGIC = b"\x1f\x8b"
 _INPUT_SUFFIXES = (".evtx", ".xml", ".json", ".jsonl", ".ndjson", ".log", ".txt")
 MAX_EXAMPLES = 20
+# One <Event> larger than this is skipped (review m5): an unclosed element would otherwise grow the buffer
+# to the size of the rest of the file. Real events are a few KB; PowerShell script blocks stay far below.
+MAX_EVENT_BYTES = 16 * 1024 * 1024
+# A gzipped .evtx is decompressed to a temporary file first (the parser needs a seekable file); this caps it.
+MAX_GZIP_EVTX_BYTES = 4 * 1024 * 1024 * 1024
+EVTX_CHUNK_BYTES = 65536
+_GUID = re.compile(r"\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\}")
+# Winlogbeat renders the numeric Level as text (log.level); review m8
+_WINLOG_LEVELS = {"critical": "1", "error": "2", "warning": "3", "information": "4", "info": "4", "verbose": "5"}
 
 
 class InputError(Exception):
@@ -74,6 +84,7 @@ class ReadStats:
     files: int = 0
     records: int = 0
     errors: int = 0
+    files_skipped: int = 0
     by_format: Counter = field(default_factory=Counter)
     error_kinds: Counter = field(default_factory=Counter)
     examples: list[dict[str, Any]] = field(default_factory=list)
@@ -84,9 +95,17 @@ class ReadStats:
         if len(self.examples) < MAX_EXAMPLES:
             self.examples.append({"kind": kind, "where": where, "message": message[:300]})
 
+    def file_error(self, kind: str, where: str, message: str) -> None:
+        """A whole file was skipped (unrecognised, truncated ...): counted apart from records."""
+        self.files_skipped += 1
+        self.error_kinds[kind] += 1
+        if len(self.examples) < MAX_EXAMPLES:
+            self.examples.append({"kind": kind, "where": where, "message": message[:300]})
+
     def summary(self) -> dict[str, Any]:
         return {
             "files": self.files,
+            "files_skipped": self.files_skipped,
             "records_read": self.records,
             "records_skipped": self.errors,
             "by_format": dict(sorted(self.by_format.items())),
@@ -111,9 +130,16 @@ def _text(v: Any) -> Any:
     return json.dumps(v, sort_keys=True, ensure_ascii=False)
 
 
+def _norm(v: Any) -> Any:
+    """GUIDs in lower case: EVTX renders them lower case, Splunk XML and Winlogbeat upper case (review m8)."""
+    if isinstance(v, str) and len(v) == 38 and _GUID.fullmatch(v):
+        return v.lower()
+    return v
+
+
 def make_g0(system: dict[str, Any], event_data: dict[str, Any], collector: dict[str, Any], *, uid: str, dataset: str, source_format: str) -> dict[str, Any]:
-    system = {k: _text(v) for k, v in system.items() if v is not None}
-    event_data = {k: _text(v) for k, v in event_data.items() if v is not None}
+    system = {k: _norm(_text(v)) for k, v in system.items() if v is not None}
+    event_data = {k: _norm(_text(v)) for k, v in event_data.items() if v is not None}
     collector = {k: _text(v) for k, v in collector.items() if v is not None}
     provider = system.get("ProviderName")
     provider_from = "record"
@@ -284,24 +310,50 @@ def from_xml(text: str, *, uid: str, dataset: str, source_format: str = "xml") -
     return make_g0(system, data, collector, uid=uid, dataset=dataset, source_format=source_format)
 
 
-def iter_xml_events(chunks: Iterable[str]) -> Iterator[str]:
-    """Split a text stream into ``<Event ...>...</Event>`` strings (events do not nest)."""
-    buf = ""
+def iter_xml_events(chunks: Iterable[str], on_error: Any = None) -> Iterator[str]:
+    """Split a text stream into ``<Event ...>...</Event>`` strings (events do not nest).
+
+    An event longer than ``MAX_EVENT_BYTES`` characters is dropped and reported as
+    ``xml_record_too_large``; an event still open at the end as ``xml_unclosed_event``
+    (``on_error(kind, message)``). The search for ``</Event>`` resumes where it stopped,
+    so a long event is scanned once.
+    """
+    report = on_error or (lambda kind, message: None)
     start_re = re.compile(r"<Event[\s>]")
+    buf = ""
+    start = -1  # position of the open <Event in buf, -1 when none
+    scan = 0  # where the next search starts
     for chunk in chunks:
         buf += chunk
         while True:
-            m = start_re.search(buf)
-            if not m:
-                # keep a tail that could hold the start of "<Event"
-                buf = buf[-6:]
-                break
-            end = buf.find("</Event>", m.start())
+            if start < 0:
+                m = start_re.search(buf, scan)
+                if not m:
+                    tail = max(len(buf) - 6, 0)  # keep a tail that could hold the start of "<Event"
+                    buf, scan = buf[tail:], 0
+                    break
+                start, scan = m.start(), m.start()
+            end = buf.find("</Event>", scan)
             if end < 0:
-                buf = buf[m.start():]
+                if len(buf) - start > MAX_EVENT_BYTES:
+                    report("xml_record_too_large", f"an <Event> longer than {MAX_EVENT_BYTES} characters was skipped")
+                    buf, start, scan = buf[start + 6:], -1, 0  # look for the next <Event
+                    continue
+                buf, scan = buf[start:], max(len(buf) - start - 8, 0)
+                start = 0
                 break
-            yield buf[m.start(): end + len("</Event>")]
-            buf = buf[end + len("</Event>"):]
+            nxt = start_re.search(buf, start + 6, end)
+            if nxt:  # another <Event opens before this one closes: this one was never closed
+                report("xml_unclosed_event", "an <Event> element is not closed before the next one starts")
+                start, scan = nxt.start(), nxt.start()
+                continue
+            if end - start > MAX_EVENT_BYTES:
+                report("xml_record_too_large", f"an <Event> longer than {MAX_EVENT_BYTES} characters was skipped")
+            else:
+                yield buf[start: end + len("</Event>")]
+            buf, start, scan = buf[end + len("</Event>"):], -1, 0
+    if start >= 0:
+        report("xml_unclosed_event", "the input ends inside an <Event> element")
 
 
 # --- JSON shapes -------------------------------------------------------------------------
@@ -337,11 +389,18 @@ def from_winlogbeat(doc: dict[str, Any], *, uid: str, dataset: str) -> dict[str,
     system["UserID"] = (wl.get("user") or {}).get("identifier")
     # Winlogbeat sets @timestamp from the event's TimeCreated.
     system["TimeCreated"] = doc.get("@timestamp")
+    if "Level" not in system:
+        lvl = _WINLOG_LEVELS.get(str((doc.get("log") or {}).get("level", "")).lower())
+        if lvl:
+            system["Level"] = lvl
     data = {k: v for k, v in (wl.get("event_data") or {}).items()}
     for k, v in (wl.get("user_data") or {}).items():
         if k not in ("xml_name",):
             data.setdefault(k, v)
     collector: dict[str, Any] = {}
+    if "event_data" not in wl and "user_data" not in wl:
+        # Elastic's ingest pipelines move event_data to ECS fields and delete it (review K1).
+        collector["winlog.event_data"] = "absent"
     for k in _WINLOG_RENDERED:
         if k in wl:
             collector[f"winlog.{k}"] = wl[k]
@@ -415,6 +474,21 @@ def _open_bytes(path: Path) -> io.BufferedIOBase:
     return fh
 
 
+def _encoding(head: bytes) -> str:
+    """Text encoding from a byte-order mark (review m3: PowerShell 5.1 redirection writes UTF-16LE with BOM)."""
+    if head.startswith(b"\xef\xbb\xbf"):
+        return "utf-8-sig"
+    if head.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return "utf-16"
+    return "utf-8"
+
+
+def _text_reader(path: Path) -> io.TextIOWrapper:
+    with _open_bytes(path) as fh:
+        enc = _encoding(fh.read(4))
+    return io.TextIOWrapper(_open_bytes(path), encoding=enc, errors="replace")
+
+
 def sniff(path: str | Path) -> str:
     """Return ``evtx``, ``xml`` or ``json`` for a file, or raise InputError."""
     p = Path(path)
@@ -425,7 +499,10 @@ def sniff(path: str | Path) -> str:
         raise InputError(f"{p}: cannot read ({exc.strerror or exc})") from exc
     if head.startswith(EVTX_MAGIC):
         return "evtx"
-    text = head.decode("utf-8", errors="replace").lstrip("﻿ \t\r\n")
+    enc = _encoding(head)
+    if enc == "utf-16":
+        head = head[: len(head) - len(head) % 2]
+    text = head.decode(enc, errors="replace").lstrip("﻿ \t\r\n")
     if text.startswith("<"):
         return "xml"
     if text.startswith("{") or text.startswith("["):
@@ -435,20 +512,25 @@ def sniff(path: str | Path) -> str:
     raise InputError(f"{p}: unknown format (not EVTX, event XML or JSON); pass --format to override")
 
 
-def expand_paths(paths: Iterable[str | Path]) -> list[Path]:
-    out: list[Path] = []
+def expand_inputs(paths: Iterable[str | Path]) -> list[tuple[Path, bool]]:
+    """(file, named explicitly) pairs. Files found in a folder that turn out not to be logs are skipped
+    and counted; a file named on the command line that cannot be read is an input error (review m1)."""
+    out: list[tuple[Path, bool]] = []
     for raw in paths:
         p = Path(raw)
         if p.is_dir():
-            found = sorted(q for q in p.rglob("*") if q.is_file() and _looks_like_input(q))
-            out.extend(found)
+            out.extend((q, False) for q in sorted(q for q in p.rglob("*") if q.is_file() and _looks_like_input(q)))
         elif p.is_file():
-            out.append(p)
+            out.append((p, True))
         else:
             raise InputError(f"{p}: no such file or directory")
     if not out:
         raise InputError("no input files found")
     return out
+
+
+def expand_paths(paths: Iterable[str | Path]) -> list[Path]:
+    return [p for p, _ in expand_inputs(paths)]
 
 
 def _looks_like_input(p: Path) -> bool:
@@ -470,8 +552,17 @@ def _label(path: Path, roots: list[Path]) -> str:
     return path.name
 
 
-def iter_file(path: Path, fmt: str, stats: ReadStats, label: str) -> Iterator[dict[str, Any]]:
-    kind = sniff(path) if fmt == "auto" else fmt
+def iter_file(path: Path, fmt: str, stats: ReadStats, label: str, explicit: bool = True) -> Iterator[dict[str, Any]]:
+    if fmt == "auto":
+        try:
+            kind = sniff(path)
+        except InputError as exc:
+            if explicit:
+                raise
+            stats.file_error("unrecognised_file", label, str(exc).split(": ", 1)[-1])
+            return
+    else:
+        kind = fmt
     stats.files += 1
     if kind == "evtx":
         yield from _iter_evtx(path, stats, label)
@@ -488,11 +579,50 @@ def _iter_evtx(path: Path, stats: ReadStats, label: str) -> Iterator[dict[str, A
         import evtx
     except ImportError as exc:  # pragma: no cover - evtx is a pinned dependency
         raise InputError("the `evtx` package is required to read .evtx files") from exc
+    with open(path, "rb") as fh:
+        gz = fh.read(2) == GZIP_MAGIC
+    if gz:  # review m2: the parser needs the plain file
+        with tempfile.TemporaryDirectory(prefix="siem-bench-evtx-") as tmp:
+            plain = Path(tmp) / "input.evtx"
+            with gzip.open(path, "rb") as src, open(plain, "wb") as dst:
+                copied = 0
+                while block := src.read(1 << 20):
+                    copied += len(block)
+                    if copied > MAX_GZIP_EVTX_BYTES:
+                        raise InputError(f"{path}: decompresses to more than {MAX_GZIP_EVTX_BYTES} bytes")
+                    dst.write(block)
+            yield from _iter_evtx_plain(plain, path, stats, label, evtx)
+        return
+    yield from _iter_evtx_plain(path, path, stats, label, evtx)
+
+
+def evtx_truncation(path: Path) -> str | None:
+    """A message when the file is shorter than its header's chunk count says (review m4), else None."""
+    import struct
+
+    with open(path, "rb") as fh:
+        head = fh.read(0x30)
+    if len(head) < 0x30 or not head.startswith(EVTX_MAGIC):
+        return None
+    block, chunks = struct.unpack_from("<HH", head, 0x28)
+    expected = block + chunks * EVTX_CHUNK_BYTES
+    size = path.stat().st_size
+    if size < expected:
+        return f"file is {size} bytes but its header announces {chunks} chunk(s) ({expected} bytes): truncated copy?"
+    return None
+
+
+def _iter_evtx_plain(path: Path, shown: Path, stats: ReadStats, label: str, evtx: Any) -> Iterator[dict[str, Any]]:
+    truncated = evtx_truncation(path)
+    if truncated:
+        stats.file_error("evtx_truncated", label, truncated)
     try:
         parser = evtx.PyEvtxParser(str(path))
         records = parser.records_json()
     except Exception as exc:  # noqa: BLE001 - evtx raises its own error types
-        raise InputError(f"{path}: not a readable EVTX file ({exc})") from exc
+        if truncated:
+            return  # already counted; nothing readable
+        raise InputError(f"{shown}: not a readable EVTX file ({exc})") from exc
     n = 0
     while True:
         try:
@@ -516,13 +646,19 @@ def _iter_evtx(path: Path, stats: ReadStats, label: str) -> Iterator[dict[str, A
 
 def _iter_xml(path: Path, stats: ReadStats, label: str) -> Iterator[dict[str, Any]]:
     def chunks() -> Iterator[str]:
-        with _open_bytes(path) as fh:
-            reader = io.TextIOWrapper(fh, encoding="utf-8", errors="replace")
+        with _text_reader(path) as reader:
             while block := reader.read(1 << 20):
                 yield block
 
     n = 0
-    for text in iter_xml_events(chunks()):
+    problems = 0
+
+    def on_error(kind: str, message: str) -> None:
+        nonlocal problems
+        problems += 1
+        stats.error(kind, f"{label}:{n + 1}", message)
+
+    for text in iter_xml_events(chunks(), on_error):
         n += 1
         uid = f"{label}:{n}"
         try:
@@ -533,13 +669,12 @@ def _iter_xml(path: Path, stats: ReadStats, label: str) -> Iterator[dict[str, An
         stats.records += 1
         stats.by_format["xml"] += 1
         yield ev
-    if n == 0:
+    if n == 0 and not problems:
         raise InputError(f"{path}: no <Event> elements found")
 
 
 def _json_docs(path: Path, stats: ReadStats, label: str) -> Iterator[tuple[int, Any]]:
-    with _open_bytes(path) as fh:
-        reader = io.TextIOWrapper(fh, encoding="utf-8", errors="replace")
+    with _text_reader(path) as reader:
         first = reader.read(1 << 16)
         stripped = first.lstrip("﻿ \t\r\n")
         if stripped.startswith("["):
@@ -601,5 +736,5 @@ def iter_events(paths: Iterable[str | Path], fmt: str = "auto", stats: ReadStats
         raise InputError(f"unknown format {fmt!r}; expected one of {FORMATS}")
     roots = [Path(p) for p in paths]
     stats = stats if stats is not None else ReadStats()
-    for path in expand_paths(roots):
-        yield from iter_file(path, fmt, stats, _label(path, roots))
+    for path, explicit in expand_inputs(roots):
+        yield from iter_file(path, fmt, stats, _label(path, roots), explicit)

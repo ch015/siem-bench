@@ -27,8 +27,9 @@ def test_three_shapes_of_the_same_events_give_the_same_g0():
         assert a["type_key"] == b["type_key"] == c["type_key"]
         assert a["System"] == b["System"]  # evtx_dump integers become the XML text
         assert a["EventData"] == b["EventData"] == c["EventData"]
-        # Winlogbeat renders Level/Task/Opcode/Keywords as names: kept as collector fields, not System
-        assert {k: v for k, v in a["System"].items() if k not in ("Level", "Task", "Opcode", "Keywords")} == c["System"]
+        # Winlogbeat renders Task/Opcode/Keywords as names: kept as collector fields, not System.
+        # Level comes back from log.level (review m8).
+        assert {k: v for k, v in a["System"].items() if k not in ("Task", "Opcode", "Keywords")} == c["System"]
         assert "winlog.keywords" in c["collector"]
 
 
