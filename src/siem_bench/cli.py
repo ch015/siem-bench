@@ -270,9 +270,10 @@ def cmd_convert(args: argparse.Namespace) -> int:
     )
     report = crun.run_convert(opts)
     o, v, off = report["output"], report.get("validation"), report.get("official_validation")
-    print(f"read {report['input']['records_read']} records from {report['input']['files']} file(s) "
-          f"({report['input']['records_skipped']} unreadable) in {report['throughput']['seconds']}s "
-          f"= {report['throughput']['records_per_second']} records/s")
+    inp, tp = report["input"], report["throughput"]
+    rate = f"{tp['records_per_second']} records/s" if tp["records_per_second"] is not None else "rate n/a (under 1 s)"
+    print(f"read {inp['records_read']} records from {inp['files']} file(s) ({inp['records_skipped']} records and "
+          f"{inp.get('files_skipped', 0)} files skipped) in {tp['seconds']}s, {rate}")
     print(f"wrote {o['records_written']} OCSF records ({o['records_with_mapping']} mapped, {o['records_base_event']} Base Event) -> {Path(args.out_dir) / o['path']}")
     if v:
         print(f"own validator: {v['valid_records']} valid, {v['invalid_records']} invalid")

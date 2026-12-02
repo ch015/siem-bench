@@ -137,3 +137,12 @@ def test_n2_throughput_is_not_reported_for_tiny_or_resumed_runs(tmp_path):
     rep = json.loads((out / "convert-report.json").read_text())
     assert rep["throughput"]["records_per_second"] is None  # 18 records in well under a second
     assert rep["throughput"]["records_this_run"] == 18
+
+
+def test_n2_cli_summary_line_has_no_none_rate(tmp_path, capsys):
+    (tmp_path / "in").mkdir()
+    (tmp_path / "in" / "a.xml").write_text(XML.read_text())
+    (tmp_path / "in" / "agent.log").write_text("not a log\n")
+    assert main(["convert", str(tmp_path / "in"), "--out-dir", str(tmp_path / "o"), "--quiet"]) == 0
+    line = capsys.readouterr().out.splitlines()[0]
+    assert "None" not in line and "rate n/a (under 1 s)" in line and "1 files skipped" in line
