@@ -523,3 +523,9 @@ specs/sigma/sigmahq-rules.json:generic-api-key:963
 specs/sigma/sigmahq-rules.json:generic-api-key:964
 specs/sigma/sigmahq-rules.json:generic-api-key:967
 specs/sigma/sigmahq-rules.json:generic-api-key:969
+# Added 2026-12-03: synthetic Sigma rule UUIDs (5e1a0001-...) next to the name "duplicate_ids" in a test,
+# flagged by generic-api-key. Not secrets: the ids are invented test fixtures.
+d9fd5d8977a07b915ea6a19414b4583ebcfe2b24:tests/test_review_v03_impact.py:generic-api-key:31
+d9fd5d8977a07b915ea6a19414b4583ebcfe2b24:tests/test_review_v03_impact.py:generic-api-key:39
+tests/test_review_v03_impact.py:generic-api-key:31
+tests/test_review_v03_impact.py:generic-api-key:39
