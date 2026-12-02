@@ -1,0 +1,121 @@
+{
+ "files": {
+  "account_change.json": {
+   "class": "account_change",
+   "class_uid": 3001,
+   "response_sha256": "2d0ea84afdf353052641a6156b5d7fde758097a1d76615a06f58b3eed7e949df",
+   "sha256": "056b29cd7092da87b74de14817f48766bd1f92d8c97a7b2baf6a99348534e3ff",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/account_change?profiles=host&extensions=win"
+  },
+  "authentication.json": {
+   "class": "authentication",
+   "class_uid": 3002,
+   "response_sha256": "d6f45c4245b590dbc09558405375fd3464d153d81cf7879b97290279f3103c34",
+   "sha256": "64111109bd7cb16bd426f6afdd4f1062f96d1004a37bfee5a8549aa5b08650d4",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/authentication?profiles=host&extensions=win"
+  },
+  "authorize_session.json": {
+   "class": "authorize_session",
+   "class_uid": 3003,
+   "response_sha256": "f7616b16747d0066f0a5a377178a9f2c879f7c4161165c8460fad84ba72df928",
+   "sha256": "f12b01a892b660d3afd089f824bb8bd74306183a3bf83f7e90cf67c3bc82701e",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/authorize_session?profiles=host&extensions=win"
+  },
+  "base_event.json": {
+   "class": "base_event",
+   "class_uid": 0,
+   "response_sha256": "ab8f28f8fdb8efae2a14bfdc903cd55d08b279f8e495710d519868752a393d3f",
+   "sha256": "f7d298154045b67e67e6579bf595a3b10d1fb63c985d37fbf6033bf4f9d60898",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/base_event?profiles=host&extensions=win"
+  },
+  "dns_activity.json": {
+   "class": "dns_activity",
+   "class_uid": 4003,
+   "response_sha256": "a1a04443829df6665c95a230e6f8cadcb56d5580af36d93561ad110660cdf6be",
+   "sha256": "121b0a5c1d9048303985fc9da4949359f98218bea90cef191aae7f58d8168242",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/dns_activity?profiles=host&extensions=win"
+  },
+  "file_activity.json": {
+   "class": "file_activity",
+   "class_uid": 1001,
+   "response_sha256": "00655e9d8a126e831af792d558f4f073b209af4ac78aa62f428321dcf5e00f66",
+   "sha256": "8282f2071e4c98605340cf39dc08a3b35308548fcb38dcfefcce2939ef0fa173",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/file_activity?profiles=host&extensions=win"
+  },
+  "group_management.json": {
+   "class": "group_management",
+   "class_uid": 3006,
+   "response_sha256": "8fcc07b53fb0968332dbf59954afc27106add6fc8c8643a8aa501a8c3b09b7c4",
+   "sha256": "b3a0f6f51a3a2248a0ae3d4d2ea2264e47baa63aa12d304d312f6b298fc7ddae",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/group_management?profiles=host&extensions=win"
+  },
+  "kernel_extension_activity.json": {
+   "class": "kernel_extension_activity",
+   "class_uid": 1002,
+   "response_sha256": "d531f2674202adfa3048910852e8c3a44583c1a03a1c8e6ba7571eabe1b74fd1",
+   "sha256": "665a502815d96b30f4a971ca483f90223862464c84e2ab19162788637fafd2b4",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/kernel_extension_activity?profiles=host&extensions=win"
+  },
+  "module_activity.json": {
+   "class": "module_activity",
+   "class_uid": 1005,
+   "response_sha256": "a8ba8c79936a4c72ad79d4ecc54c0d078ca91cf31193a57b81c75907a736b67e",
+   "sha256": "fde73b7b03ea4172d6de4cbe3a9e0df725e59e0a1b048629962d9b7d536b4753",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/module_activity?profiles=host&extensions=win"
+  },
+  "network_activity.json": {
+   "class": "network_activity",
+   "class_uid": 4001,
+   "response_sha256": "9bc2f2da4ebe59d8c5333f2eb7eceb4b265958a9a1cd4cfb22688db36498fd32",
+   "sha256": "98e204d64ab3e84dcb852e4899ad4d56f4dad1bba54ea97a5536cb5c9fdf403e",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/network_activity?profiles=host&extensions=win"
+  },
+  "process_activity.json": {
+   "class": "process_activity",
+   "class_uid": 1007,
+   "response_sha256": "df763043d841c25b822e1516841a64425d970cb9147d11925470807bed92f97a",
+   "sha256": "3c7dc8ac1b4e49e582d60128b4f18a0d0b8c00e69ad254f54beaed689a9ad957",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/process_activity?profiles=host&extensions=win"
+  },
+  "script_activity.json": {
+   "class": "script_activity",
+   "class_uid": 1009,
+   "response_sha256": "39f24e95ee06fd0cc15df3ffce564c46d159ac16e695a33e5e05db57c79557be",
+   "sha256": "ce6328ed8b22c0a731ca1b1b64a08ee7652b672dbbebc56a71706b13728cc475",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/script_activity?profiles=host&extensions=win"
+  },
+  "smb_activity.json": {
+   "class": "smb_activity",
+   "class_uid": 4006,
+   "response_sha256": "b0f3d27e90b4d3530345db77de893f315f9a95b9dbcde74c1d141474153ba98d",
+   "sha256": "f19361131a7e3e42264094c9874ea0039f3918e53814b5ad4b818c7d45d6050a",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/smb_activity?profiles=host&extensions=win"
+  },
+  "win__registry_key_activity.json": {
+   "class": "win/registry_key_activity",
+   "class_uid": 201001,
+   "response_sha256": "ed879276ded45621e9cce503a872fc806d58f44cc9be929895c9457e065a58d7",
+   "sha256": "08a02394e1585bdee963fee1a6dc0e78f936f1792f7b5cfdcea586e80cf7189f",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/win/registry_key_activity?profiles=host&extensions=win"
+  },
+  "win__registry_value_activity.json": {
+   "class": "win/registry_value_activity",
+   "class_uid": 201002,
+   "response_sha256": "5ddb47d722d60909e872063bf8c3de6c36fe8d664471e862419b4648c5a61cde",
+   "sha256": "89cb690d3d99956bbb0526b9d0cd9de344a518eeb7399c6a1f28cc459a3a2dc6",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/win/registry_value_activity?profiles=host&extensions=win"
+  },
+  "win__windows_service_activity.json": {
+   "class": "win/windows_service_activity",
+   "class_uid": 201004,
+   "response_sha256": "cce3780e12baaafa96a1ca7a0e549afff0765ff71ad8cf40389e2e53603531e8",
+   "sha256": "5120b567c66e81f9cad6292c5b32e6870dda14a852abbde9f215342e3ad57772",
+   "url": "https://schema.ocsf.io/schema/1.10.0/classes/win/windows_service_activity?profiles=host&extensions=win"
+  }
+ },
+ "license": "Apache-2.0 (OCSF schema)",
+ "ocsf_version": "1.10.0",
+ "query": "profiles=host&extensions=win",
+ "retrieved": "2026-12-02",
+ "source": "https://schema.ocsf.io (OCSF schema server), JSON Schema draft-07 per class"
+}

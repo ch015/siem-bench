@@ -130,12 +130,22 @@ def cmd_validate(args: argparse.Namespace) -> int:
             skipped += 1  # mapper produced no output for this record (review m6)
             continue
         checked += 1
+        if args.official:
+            from siem_bench.ocsf import official
+
+            errs = official.validate(ev)
+            if errs:
+                bad += 1
+                for e in errs:
+                    print(f"line {n}: {e}")
+            continue
         issues = validate_event(ev, schema)
         if issues:
             bad += 1
             for i in issues:
                 print(f"line {n}: {i.code} {i.path}: {i.message}")
-    print(f"{checked - bad}/{checked} valid ({schema.config}), {skipped} skipped (no output)")
+    which = "official OCSF JSON Schema" if args.official else schema.config
+    print(f"{checked - bad}/{checked} valid ({which}), {skipped} skipped (no output)")
     return 1 if bad else 0
 
 
@@ -236,8 +246,40 @@ def cmd_review_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def _fail_on(value: str | None, choices: tuple[str, ...]) -> list[str]:
+    items = [v.strip() for v in (value or "").split(",") if v.strip()]
+    bad = [v for v in items if v not in choices]
+    if bad:
+        raise UsageError(f"--fail-on: unknown value(s) {bad}; choose from {', '.join(choices)}")
+    return items
+
+
 class UsageError(Exception):
     pass
+
+
+def cmd_convert(args: argparse.Namespace) -> int:
+    from siem_bench.convert import run as crun
+
+    if args.resume and not args.per_file:
+        raise UsageError("--resume needs --per-file (resume works per input file)")
+    opts = crun.ConvertOptions(
+        inputs=args.inputs, out_dir=Path(args.out_dir), fmt=args.format, unsupported=args.unsupported, validate=args.validate,
+        tiers_file=Path(args.tiers) if args.tiers else None, per_file=args.per_file, resume=args.resume, gzip_out=args.gzip,
+        limit=args.limit, progress=not args.quiet, fail_on=_fail_on(args.fail_on, crun.FAIL_ON),
+    )
+    report = crun.run_convert(opts)
+    o, v, off = report["output"], report.get("validation"), report.get("official_validation")
+    print(f"read {report['input']['records_read']} records from {report['input']['files']} file(s) "
+          f"({report['input']['records_skipped']} unreadable) in {report['throughput']['seconds']}s "
+          f"= {report['throughput']['records_per_second']} records/s")
+    print(f"wrote {o['records_written']} OCSF records ({o['records_with_mapping']} mapped, {o['records_base_event']} Base Event) -> {Path(args.out_dir) / o['path']}")
+    if v:
+        print(f"own validator: {v['valid_records']} valid, {v['invalid_records']} invalid")
+    if off:
+        print(f"official OCSF JSON Schema: {off['valid_records']} valid, {off['invalid_records']} invalid")
+    print(f"report: {Path(args.out_dir) / 'convert-report.html'} (.md, .json)")
+    return report["exit"]["code"]
 
 
 def cmd_tiers(args: argparse.Namespace) -> int:
@@ -271,12 +313,37 @@ def cmd_tiers(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="siem-bench",
-        description="OCSF normalization benchmark; tier-1 fields from Sigma rules (see README).",
-        epilog="Exit codes: 0 success; 1 a check failed "
+        description="Convert Windows logs to OCSF 1.10; "
+        "also the OCSF normalization benchmark (see README).",
+        epilog="Exit codes: 0 success; 1 a --fail-on condition was met (convert) or a check failed "
         "(lint-specs, validate); 2 usage or input error (bad option, missing or unreadable file); 3 internal error.",
     )
     p.add_argument("--version", action="version", version=f"siem-bench {__version__}")
     sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
+
+    sp = sub.add_parser(
+        "convert",
+        help="convert Windows logs (EVTX, event XML, Winlogbeat/Elastic, Splunk, NXLog JSON) to OCSF NDJSON with a mapping report",
+        description="Convert Windows event logs to OCSF 1.10 NDJSON and report, per event type and field, what reached an OCSF "
+        "attribute. Inputs: .evtx files, event XML (one <Event> per line, e.g. Splunk XmlWinEventLog, or wevtutil output), "
+        "JSON Lines / JSON arrays of evtx_dump, Winlogbeat/Elastic (_source), Splunk (_raw XML) or NXLog records; .gz is "
+        "read directly; directories are read recursively.",
+    )
+    sp.add_argument("inputs", nargs="+", metavar="INPUT", help="log files or directories")
+    sp.add_argument("--out-dir", default="siem-bench-out", help="output directory (default: %(default)s)")
+    sp.add_argument("--format", default="auto", choices=["auto", "evtx", "xml", "json"], help="input format (default: sniff each file)")
+    sp.add_argument("--unsupported", default="base", choices=["base", "skip"],
+                    help="event types without a mapping: write an OCSF Base Event with all fields in unmapped (base, default) or leave them out (skip)")
+    sp.add_argument("--validate", default="own", choices=["own", "official", "both", "none"],
+                    help="schema check of every output record: own validator (fast, default), the official OCSF JSON Schema, both, or none")
+    sp.add_argument("--tiers", help="tier-1 field file from `siem-bench tiers` (default: the one computed from the pinned SigmaHQ release)")
+    sp.add_argument("--per-file", action="store_true", help="write one ocsf/<input>.ndjson per input file (needed for --resume)")
+    sp.add_argument("--resume", action="store_true", help="with --per-file: skip input files finished by an earlier run")
+    sp.add_argument("--gzip", action="store_true", help="gzip the NDJSON output")
+    sp.add_argument("--limit", type=int, help="stop after N output records")
+    sp.add_argument("--fail-on", help="exit 1 if any of: invalid (schema check failed), skipped (unreadable records), unsupported (records without a mapping); comma-separated")
+    sp.add_argument("--quiet", action="store_true", help="no progress lines")
+    sp.set_defaults(func=cmd_convert)
 
     sp = sub.add_parser("tiers", help="compute tier-1 fields (fields Sigma rules read) per event type",
                         description="Count, per event type, which source fields single-event Sigma rules read.")
@@ -348,9 +415,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--dataset")
     sp.set_defaults(func=cmd_map)
 
-    sp = sub.add_parser("validate", help="validate OCSF JSONL against the vendored schema")
+    sp = sub.add_parser("validate", help="validate OCSF JSONL against the vendored schema (or the official OCSF JSON Schema)")
     sp.add_argument("--input", required=True)
     sp.add_argument("--config", default="C1", choices=["C0", "C1"])
+    sp.add_argument("--official", action="store_true", help="use the vendored official OCSF JSON Schemas (C1: host profile, windows extension)")
     sp.set_defaults(func=cmd_validate)
 
     sp = sub.add_parser("run", help="run an experiment config")
