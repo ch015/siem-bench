@@ -14,6 +14,7 @@ dependencies = [
     "pysigma-pipeline-windows==3.0.0",
     # Released 0.1.2 requires pySigma < 2; HEAD (0.1.3, unreleased) supports pySigma 2.
     "pysigma-pipeline-ocsf @ git+https://github.com/SigmaHQ/pySigma-pipeline-ocsf@3a84aec8723431341ab4d6f082e4fade33289960",
+    "evtx==0.15.0",
 ]
 
 [project.optional-dependencies]
