@@ -1,0 +1,33 @@
+# Sigma log sources -> event types the converter maps (v0.3, used by `siem-bench sigma-impact`
+# and `siem-bench tiers`). The v0.2 benchmark keeps its own narrower scope in specs/sigma/logsources.yaml.
+# Category event IDs follow pySigma-pipeline-sysmon 3.0.0 (sysmon_<category>_eventid items).
+# Rules for other log sources are reported as out of scope, not evaluated.
+categories:
+  process_creation: [sysmon:1, security:4688]
+  file_change: [sysmon:2]
+  network_connection: [sysmon:3]
+  process_termination: [sysmon:5]
+  driver_load: [sysmon:6]
+  image_load: [sysmon:7]
+  create_remote_thread: [sysmon:8]
+  raw_access_thread: [sysmon:9]
+  process_access: [sysmon:10]
+  file_event: [sysmon:11]
+  registry_add: [sysmon:12]
+  registry_delete: [sysmon:12]
+  registry_set: [sysmon:13]
+  registry_rename: [sysmon:14]
+  registry_event: [sysmon:12, sysmon:13, sysmon:14]
+  create_stream_hash: [sysmon:15]
+  pipe_created: [sysmon:17, sysmon:18]
+  dns_query: [sysmon:22]
+  file_delete: [sysmon:23]
+  file_delete_detected: [sysmon:26]
+  file_executable_detected: [sysmon:29]
+  ps_script: [microsoft-windows-powershell:4104]
+services:
+  security: [security:4624, security:4625, security:4672, security:4688, security:4697, security:4720, security:4728,
+             security:4732, security:4768, security:4769, security:4776, security:5140, security:5145]
+  sysmon: [sysmon:1, sysmon:2, sysmon:3, sysmon:5, sysmon:6, sysmon:7, sysmon:8, sysmon:9, sysmon:10, sysmon:11,
+           sysmon:12, sysmon:13, sysmon:14, sysmon:15, sysmon:17, sysmon:18, sysmon:22, sysmon:23, sysmon:26, sysmon:29]
+  system: ["service control manager:7045"]

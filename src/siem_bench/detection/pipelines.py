@@ -1,9 +1,11 @@
 """Rule conversion for the four alert sets (DESIGN.md §6.4).
 
 * ``native``: the rule with pySigma's Windows pipelines, evaluated on G0
-  field names. Two variants: Sysmon (``pySigma-pipeline-sysmon`` +
+  field names. Variants: Sysmon (``pySigma-pipeline-sysmon`` +
   ``windows_logsource_pipeline``) and Windows Security audit
-  (``windows_audit_pipeline`` + ``windows_logsource_pipeline``). A rule
+  (``windows_audit_pipeline`` + ``windows_logsource_pipeline``), and (v0.3)
+  ``windows_logsource_pipeline`` alone for PowerShell script blocks and the
+  System log. A rule
   fires on a record when any variant whose log sources it covers fires.
 * ``gold*``: the *same native conversion*, evaluated on the gold OCSF
   record through a field table built from the G1 spec of the record's
@@ -58,6 +60,8 @@ class Variant:
 NATIVE_VARIANTS = (
     Variant("sysmon", lambda: sysmon_pipeline() + windows_logsource_pipeline(), SYSMON_CATEGORIES, frozenset({"sysmon"})),
     Variant("security", lambda: windows_audit_pipeline() + windows_logsource_pipeline(), AUDIT_CATEGORIES, frozenset({"security"})),
+    # v0.3: PowerShell script block logging and the System log (no field renaming, only the channel condition).
+    Variant("windows", windows_logsource_pipeline, frozenset({"ps_script", "ps_module"}), frozenset({"system"})),
 )
 
 # Fields that carry the log source / class restriction in OCSF output.
@@ -198,7 +202,7 @@ class G1Table:
         fallback: dict[str, list[tuple[str, str | None]]] = {}
         for r in spec.doc.rules:
             for i, src in enumerate(r.src):
-                (primary if i == 0 else fallback).setdefault(src, []).append((r.to, r.transform))
+                (primary if i == 0 else fallback).setdefault(src, []).append((r.to, r.transform or ("values" if r.values else None)))
         self._targets = {k: primary.get(k) or fallback.get(k, []) for k in set(primary) | set(fallback)}
         # every path G1 accepts for a source (main target and alternatives), for attribution
         self._accepted: dict[str, set[str]] = {}

@@ -12,8 +12,14 @@ A mapping document (YAML) looks like::
       - {src: EventData.Image, to: process.file.path}
       - {src: [EventData.UtcTime, System.TimeCreated], to: time, transform: epoch_ms}
       - {src: System.Level, to: severity_id, transform: win_level_severity_id, default: 1}
+      - {src: EventData.EventType, to: activity_id, values: {CreateKey: 1, DeleteKey: 4}}
 
-``src`` may be a list: the first non-empty source wins (fallback). The gold
+``src`` may be a list: the first non-empty source wins (fallback).
+``values`` is a lookup table applied to the (trimmed, case-insensitive)
+source value instead of a transform; ``"*"`` is the entry for any other
+value, and without it an unknown value leaves the target unset. A rule may
+set ``activity_id``; ``type_uid`` always follows the final ``activity_id``.
+The gold
 spec format (siem_bench.gold.spec) extends this with judgments, tiers and
 alternatives; rule-based mappers use the plain form.
 """
@@ -38,6 +44,12 @@ class MapRule:
     alt: tuple[str, ...] = ()
     tier: int = 3
     default: Any = None
+    values: tuple[tuple[str, Any], ...] = ()
+
+    def lookup(self, raw: Any) -> Any:
+        table = {k.lower(): v for k, v in self.values}
+        key = str(raw).strip().lower()
+        return copy.deepcopy(table.get(key, table.get("*")))
 
 
 @dataclass
@@ -96,6 +108,7 @@ def parse_rules(entries: list[dict[str, Any]] | None) -> list[MapRule]:
                 alt=_as_tuple(e.get("alt")),
                 tier=int(e.get("tier", 3)),
                 default=e.get("default"),
+                values=tuple((str(k), v) for k, v in (e.get("values") or {}).items()),
             )
         )
     return rules
@@ -144,7 +157,7 @@ def apply_doc(doc: MappingDoc, event: dict[str, Any]) -> tuple[dict[str, Any], l
             raw = get_field(event, src)
             if transforms.is_empty(raw):
                 continue
-            value = transforms.apply(rule.transform, raw)
+            value = rule.lookup(raw) if rule.values else transforms.apply(rule.transform, raw)
             if value is None:
                 continue
             set_path(out, rule.to, value)
@@ -158,6 +171,8 @@ def apply_doc(doc: MappingDoc, event: dict[str, Any]) -> tuple[dict[str, Any], l
     for path, value in sorted(doc.const_if_parent.items()):
         if has_object(out, path.rsplit(".", 1)[0]):
             set_path(out, path, copy.deepcopy(value))
+    if isinstance(out.get("activity_id"), int) and out["activity_id"] != doc.activity_id:
+        out["type_uid"] = doc.class_uid * 100 + out["activity_id"]
     return out, assignments
 
 

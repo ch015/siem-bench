@@ -13,7 +13,7 @@ from typing import Any
 from siem_bench import jsonutil
 from siem_bench.ocsf.schema import OcsfSchema
 
-PROMPT_VERSION = "v0.2-1"
+PROMPT_VERSION = "v0.3-1"  # v0.3: transform list gained split_ws, ip_unmap_v4
 
 DIRECT_SYSTEM = (
     "You convert one Windows event log record into one OCSF 1.10.0 event. "

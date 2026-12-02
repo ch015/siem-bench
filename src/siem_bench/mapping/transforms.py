@@ -94,6 +94,8 @@ def t_epoch_ms(v: Any) -> Any:
     if s is None:
         return None
     s = s.replace("Z", "+0000")
+    if s.upper().endswith(" UTC"):  # "2022-12-06 18:44:28.652617 UTC" (SnapAttack exports in Splunk attack_data)
+        s = s[:-4] + "+0000"
     # %f accepts at most 6 digits; EVTX SystemTime can carry 7 (100 ns).
     s = re.sub(r"(\.\d{6})\d+", r"\1", s)
     for fmt in _TS_FORMATS:
@@ -234,6 +236,24 @@ def t_reg_key_path(v: Any) -> Any:
     return t_win_dirname(v)
 
 
+def t_split_ws(v: Any) -> Any:
+    """Whitespace-separated list (e.g. 4672 ``PrivilegeList``) -> list of strings."""
+    s = t_str(v)
+    if s is None:
+        return None
+    parts = s.split()
+    return parts or None
+
+
+def t_ip_unmap_v4(v: Any) -> Any:
+    """IPv4-mapped IPv6 text (``::ffff:10.0.0.5``, as Kerberos events write it) -> ``10.0.0.5``."""
+    s = t_str(v)
+    if s is None:
+        return None
+    m = re.fullmatch(r"(?i)::ffff:(\d{1,3}(?:\.\d{1,3}){3})", s)
+    return m.group(1) if m else s
+
+
 TRANSFORMS: dict[str, Callable[[Any], Any]] = {
     "str": t_str,
     "int": t_int,
@@ -257,6 +277,8 @@ TRANSFORMS: dict[str, Callable[[Any], Any]] = {
     "direction_from_initiated": t_direction_from_initiated,
     "ip_version_id": t_ip_version_id,
     "reg_key_path": t_reg_key_path,
+    "split_ws": t_split_ws,
+    "ip_unmap_v4": t_ip_unmap_v4,
 }
 
 

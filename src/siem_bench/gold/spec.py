@@ -84,6 +84,10 @@ def load_spec(path: Path) -> GoldSpec:
         judgments.setdefault(e["src"], []).append(Judgment(e["src"], "unmapped", int(e.get("tier", 3))))
     for e in _entries(raw, "drop"):
         judgments.setdefault(e["src"], []).append(Judgment(e["src"], "drop", 3, e.get("reason")))
+    # ``override``: source fields whose shared (included) judgment does not hold for this
+    # type; their unmapped/drop judgments are removed and the type's own map rules count.
+    for src in raw.get("override") or []:
+        judgments[src] = [j for j in judgments.get(src, []) if j.kind == "map"]
     return GoldSpec(doc=doc, unscored=frozenset(raw.get("unscored") or []), judgments=judgments, path=path)
 
 
