@@ -48,6 +48,20 @@ The first release meant for use on your own logs. See README "내 데이터로 5
   fixtures regenerated.
 - Roadmap: v0.3 is the real-use release; the LLM mapper experiments move to v0.4.
 
+### Fixed (independent review before release)
+
+- Elastic documents whose ingest pipeline replaced `winlog.event_data` with ECS fields are skipped and counted
+  (`no_event_data`) instead of becoming near-empty "valid" records; types with no tier-1 field present show 0%.
+- Rules sharing a Sigma id are reported separately (`<id>@<path>`) with a warning instead of being merged.
+- `--per-file` output names can no longer collide (case, `/` vs `_`, non-ASCII); `--resume` checks the input's
+  label, size and mtime.
+- Non-log files found in a folder are skipped and counted; `.evtx.gz`, UTF-16 (BOM) text, truncated EVTX
+  (`evtx_truncated`), oversized and unclosed `<Event>` elements are handled.
+- `sigma-impact` exits 2 when it evaluated no rule or no record; reports name example records and, when no
+  single field explains a change, the fields that changed together.
+- Winlogbeat input: GUIDs lower-cased, Level from `log.level`, rendered token elevation text; file-system errors
+  exit 2; NOTICE lists the constraints/captions files; Markdown reports escape HTML.
+
 ### Not changed
 
 - The v0.1/v0.2 benchmark (G1 specs, Schema Validity without constraints, results). The G1 spec for

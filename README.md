@@ -20,6 +20,13 @@ siem-bench --version                                          # siem-bench 0.3.0
 
 clone한 저장소에서는 `uv tool install .`(또는 `uv tool install /path/to/siem-bench`)로 설치한다. 모든 명령에 `--help`가 있다.
 
+`uv tool install`은 `uv.lock`을 쓰지 않는다. 직접 의존성은 `pyproject.toml`에 버전이 고정돼 있지만, 그 하위 의존성은 설치할 때의 최신 버전이 된다. 하위 의존성까지 lock과 같게 설치하려면 clone한 저장소에서 다음처럼 lock을 제약 파일로 내보내 함께 준다(또는 컨테이너나 `uv sync --locked`를 쓴다).
+
+```bash
+uv export --frozen --no-dev --no-hashes --no-emit-project -o constraints.txt
+uv tool install --constraints constraints.txt .
+```
+
 ### 2. 로그를 OCSF로 바꾸기
 
 ```bash
@@ -33,7 +40,14 @@ open out/convert-report.html                           # Linux: xdg-open
 | 이벤트 XML | Splunk `XmlWinEventLog` 원시 이벤트(줄마다 `<Event>`), `wevtutil qe Security /f:xml` |
 | JSON Lines / JSON 배열 | Winlogbeat·Elastic Agent 문서(`winlog.event_data`), Elasticsearch `_search` 결과(`hits.hits[]._source`), Splunk 내보내기(`result._raw`에 XML 이벤트), NXLog `im_msvistalog` JSON, `evtx_dump -o jsonl` |
 
-`.gz`는 그대로 읽는다. 형식은 파일마다 자동 판별한다(`--format`으로 지정 가능). 읽을 수 없는 레코드는 건너뛰고 개수와 예를 보고서에 적는다.
+`.gz`(`.evtx.gz` 포함)와 BOM이 있는 UTF-16·UTF-8 텍스트(PowerShell 5.1의 `>` 리디렉션 결과)는 그대로 읽는다. 형식은 파일마다 자동 판별한다(`--format`으로 지정 가능). 건너뛰는 것은 개수와 예를 보고서에 적고, `--fail-on skipped`로 CI에서 잡을 수 있다.
+
+- 읽을 수 없는 레코드
+- 폴더 안에서 로그가 아닌 파일(`unrecognised_file`). 명령줄에 이름으로 준 파일이면 오류다
+- 헤더보다 짧은 잘린 EVTX(`evtx_truncated`)
+- 16 MB를 넘거나 닫히지 않은 `<Event>`(`xml_record_too_large`, `xml_unclosed_event`)
+
+**Elastic ingest 파이프라인이 ECS 필드로 옮기고 `winlog.event_data`를 지운 문서**(Elastic의 Sysmon·Security 통합)에는 이벤트 자체의 필드가 없다. 그래서 매핑이 있는 유형이면 거의 빈 레코드를 만드는 대신 건너뛰고 `no_event_data`로 센다. 원본 Winlogbeat 출력이나 `.evtx`를 쓰면 된다.
 
 출력(`--out-dir`):
 
@@ -57,7 +71,13 @@ open impact/sigma-impact.html
 | value | 변환기가 값을 바꿨다(형 변환, `-` → 빈 값, 경로 분리) | `GrantedAccess` `0x1410` → 정수 5136 |
 | pipeline | 공식 OCSF 파이프라인이 변환기와 다른 클래스·경로를 읽는다 | `ParentImage` → `process.parent_process`, `image_load` → Process Activity |
 
-출력은 `sigma-impact.html` / `.md` / `.json` / `.sarif`(SARIF 2.1.0: 바뀐 규칙마다 결과 하나)다. 단일 이벤트 규칙만 평가하고(상관·집계 규칙은 제외 목록에 적음), 로그 소스가 35개 유형 밖인 규칙은 범위 밖으로 센다. 레코드는 모두 메모리에 올린다([처리량과 크기](#처리량과-크기)).
+출력은 `sigma-impact.html` / `.md` / `.json` / `.sarif`(SARIF 2.1.0: 바뀐 규칙마다 결과 하나)다.
+
+- **평가 범위**: 단일 이벤트 규칙만 평가한다(상관·집계 규칙은 제외 목록에 적음). 로그 소스가 35개 유형 밖인 규칙은 범위 밖으로 센다.
+- **경보가 바뀐 규칙**: 해당 레코드 예(입력 파일:레코드 번호, EventRecordID)를 최대 5개 적는다. 단일 필드로 원인을 찾지 못하면 그 단계에서 함께 바뀐 필드를 `multiple: A + B`로 적는다.
+- **`id`가 같은 규칙**: 여러 개면 `<id>@<경로>`로 나눠 따로 세고 경고한다.
+- **평가가 없을 때**: 규칙이나 레코드를 하나도 평가하지 못하면 보고서를 쓰고 종료 코드 2로 끝난다. CI 게이트가 공짜로 통과하지 않게 하려는 것이다.
+- **메모리**: 레코드는 모두 메모리에 올린다([처리량과 크기](#처리량과-크기)).
 
 ### 로그나 규칙이 없을 때
 
@@ -68,7 +88,7 @@ curl -L -o sample.evtx "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTAC
 echo "897206ca4c3c427753fde880970048494cd5a99be9aaba6154b4e3ac499e24c9  sample.evtx" | shasum -a 256 -c -
 git clone --quiet --depth 1 --branch r2026-07-01 https://github.com/SigmaHQ/sigma.git sigma-rules
 siem-bench convert sample.evtx --out-dir out
-siem-bench sigma-impact --rules sigma-rules/rules/windows --logs sample.evtx --out-dir impact   # 약 1분: 규칙 2,403개 변환이 대부분
+siem-bench sigma-impact --rules sigma-rules/rules/windows --logs sample.evtx --out-dir impact   # 30초 안팎: 규칙 2,403개 변환이 대부분
 ```
 
 저장소를 clone했다면 합성 예제(`examples/logs/`, 값은 모두 지어낸 것)도 있다: `siem-bench convert examples/logs --out-dir out`.
@@ -79,7 +99,7 @@ siem-bench sigma-impact --rules sigma-rules/rules/windows --logs sample.evtx --o
 |---|---|
 | 0 | 성공 |
 | 1 | `--fail-on` 조건에 걸림 (`lint-specs`, `validate`는 검사 실패) |
-| 2 | 사용법·입력 오류(잘못된 옵션, 없는 파일, 읽을 수 없는 형식) |
+| 2 | 사용법·입력 오류(잘못된 옵션, 없는 파일, 읽을 수 없는 형식, 쓸 수 없는 출력 경로, `sigma-impact`가 아무 규칙이나 레코드도 평가하지 못함) |
 | 3 | 내부 오류(`SIEM_BENCH_DEBUG=1`이면 traceback) |
 
 ```bash
@@ -138,7 +158,7 @@ docker run --rm -v "$PWD/my-logs:/in:ro" -v "$PWD/out:/out" siem-bench:0.3.0 con
 - 35개 밖의 이벤트 유형(예: Security 4663, 5136, 5156, 4648, Sysmon 19~21 WMI, 24, 25, 27, 28): Base Event로만 나간다. 실제 EVTX-ATTACK-SAMPLES 레코드의 88%가 이런 유형이었다
 - Sysmon 5·6은 원본에 행위자(actor) 정보가 없어 OCSF 필수 속성 `actor`를 채우지 않는다(지어내지 않음). 이 레코드는 두 검증기 모두 무효로 판정한다
 - 상관·집계·`near` 규칙, 35개 유형 밖의 로그 소스(Sysmon WMI, 방화벽, 프록시 등)는 `sigma-impact`가 평가하지 않는다. Windows 이외 로그(Linux, CloudTrail)는 없다
-- Winlogbeat의 ECS 모듈이 `winlog.event_data`를 지우고 ECS 필드로만 남긴 문서는 그 필드를 읽지 못한다(ECS → 원본 이름 역매핑 없음). Splunk의 비XML `WinEventLog`(key=value 텍스트) 형식은 읽지 않는다
+- Elastic ingest 파이프라인이 `winlog.event_data`를 지우고 ECS 필드로만 남긴 문서는 변환하지 않는다. 건너뛰고 `no_event_data`로 센다(ECS → 원본 이름 역매핑 없음). Splunk의 비XML `WinEventLog`(key=value 텍스트) 형식은 읽지 않는다
 - `sigma-impact`는 모든 레코드를 메모리에 올린다. 수백만 건은 나눠서 돌려야 한다
 - 공식 OCSF 서버(ocsf-server 컨테이너) `/api/v2/validate`로 교차 검증하기: 안 됨(JSON Schema로만 함)
 - **실제 LLM 결과가 없다**(유료 API를 부르지 않았다). **사람이 검토한 정답이 없다**(silver). Gained 경보의 원인 판정은 양식만 있다
