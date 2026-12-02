@@ -14,8 +14,9 @@ T4 ScriptBlockText          same (Script Activity, type_uid 100901).
 T5 7045 ImagePath           same (Windows Service Activity, type_uid 20100401).
 T6 4625 Status              the OCSF pipeline adds type_uid = 3002001, which is not an OCSF
                             class/activity -> lost, conversion flagged "invalid type_uid".
-T7 ParentImage + Image      the pipeline reads process.parent_process.file.path; the converter
-                            writes actor.process.file.path (G1's choice) -> lost.
+T7 ParentImage + Image      the pipeline reads process.parent_process.file.path; the converter writes
+                            the parent to actor.process (G1's choice) and, as a declared converter
+                            deviation, also to process.parent_process -> same.
 T10 dns_query QueryName       the pipeline selects DNS Activity by class_name; the converter writes the
                             caption siblings (class_name ...) -> same.
 T11 image_load ImageLoaded   the pipeline expects class_name "Process Activity" with module.file.path;
@@ -63,11 +64,11 @@ def test_hand_computed_results(report):
     assert rep["rules_input"]["files"] == 11
     assert rep["rules_input"]["excluded"] == {"correlation": 1, "out_of_scope_logsource": 1}
     assert s["rules_evaluated"] == 9
-    assert s["alerts"]["native"] == 9 and s["alerts"]["ocsf"] == 5
-    assert (s["lost"], s["gained"]) == (4, 0)
+    assert s["alerts"]["native"] == 9 and s["alerts"]["ocsf"] == 6
+    assert (s["lost"], s["gained"]) == (3, 0)
     r = _by_title(rep)
     assert {k: r[k]["result"] for k in ("T1", "T2", "T3", "T4", "T5", "T6", "T7", "T10", "T11")} == {
-        "T1": "lost (all)", "T2": "same", "T3": "same", "T4": "same", "T5": "same", "T6": "lost (all)", "T7": "lost (all)",
+        "T1": "lost (all)", "T2": "same", "T3": "same", "T4": "same", "T5": "same", "T6": "lost (all)", "T7": "same",
         "T10": "same", "T11": "lost (all)"}
     assert "logsource:class_name=Process Activity (record Module Activity)" in r["T11"]["causes"]["pipeline_lost"]
     assert r["T1"]["causes"] == {"value_lost": {"EventData.GrantedAccess (value_changed)": 1}}
@@ -75,7 +76,7 @@ def test_hand_computed_results(report):
     assert r["T2"]["causes"]["pipeline_gained"] == {"alerts": 1}
     assert r["T6"]["ocsf_conversion"] == "invalid type_uid [3002001]"
     assert "logsource:type_uid=3002001 (gold 300201)" in r["T6"]["causes"]["pipeline_lost"]
-    assert r["T7"]["causes"]["pipeline_lost"] == {"g1_alt_not_populated:ParentImage pipeline=process.parent_process.file.path": 1}
+    assert r["T7"]["causes"] == {}
     assert s["steps"]["schema"]["lost"] == 1 and s["steps"]["value"]["lost"] == 1
     assert rep["logs_input"]["records_without_mapping"] == {"sysmon:4": 1}
 
@@ -83,13 +84,13 @@ def test_hand_computed_results(report):
 def test_reports_and_sarif(report):
     rep, out = report
     md = (out / "sigma-impact.md").read_text()
-    assert "Rules whose alerts change (4)" in md
+    assert "Rules whose alerts change (3)" in md
     assert "<script" not in (out / "sigma-impact.html").read_text()
     sarif = json.loads((out / "sigma-impact.sarif").read_text())
     assert sarif["version"] == "2.1.0"
     results = sarif["runs"][0]["results"]
     assert {x["ruleId"] for x in results} == {"5e1a0001-0000-4000-8000-000000000001", "5e1a0001-0000-4000-8000-000000000006",
-                                              "5e1a0001-0000-4000-8000-000000000007", "5e1a0001-0000-4000-8000-000000000011"}
+                                              "5e1a0001-0000-4000-8000-000000000011"}
     assert all(x["level"] == "warning" for x in results)
     assert results[0]["locations"][0]["physicalLocation"]["artifactLocation"]["uriBaseId"] == "RULES"
 

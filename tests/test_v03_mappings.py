@@ -47,7 +47,7 @@ def test_g1_types_in_the_mapping_set_follow_the_benchmark_specs():
             if src not in devs:
                 assert [j.kind for j in js] == [j.kind for j in c.judgments[src]], (p.name, src)
         assert g.doc.const == c.doc.const and g.doc.class_uid == c.doc.class_uid
-    assert deviating == ["security-4624.yaml"]
+    assert deviating == ["security-4624.yaml", "security-4688.yaml", "sysmon-1.yaml"]
 
 
 def test_mapping_set_lints_clean(schema):
