@@ -3,6 +3,12 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      real_use:
+        description: "Also run the real-use verification on public data (downloads ~600 MB; about 1-2 hours)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -41,3 +47,21 @@ jobs:
           siem-bench sigma-impact --rules tests/fixtures/v03-rules --logs examples/logs/synthetic-windows.xml --out-dir out/impact
           cat out/convert/convert-report.md out/impact/sigma-impact.md
 
+  real-use:
+    # Heavy, network-dependent: manual only (Actions tab -> ci -> Run workflow -> real_use).
+    if: github.event_name == 'workflow_dispatch' && inputs.real_use
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
+        with:
+          version: "0.12.19"
+      - run: uv sync --locked
+      - name: Real-use verification (EVTX-ATTACK-SAMPLES, Splunk attack_data, SigmaHQ; SHA-256 pinned)
+        run: scripts/real_use.sh "$RUNNER_TEMP/real-use"
+      - name: Summaries (reports stay on the runner; no converted records are published)
+        run: |
+          for d in convert-evtx convert-attack-data impact-evtx impact-attack-data throughput-xml throughput-evtx; do
+            echo "== $d"; head -n 40 "$RUNNER_TEMP/real-use/$d"/*.md 2>/dev/null || true
+          done

@@ -1,0 +1,879 @@
+# Splunk attack_data: XmlWinEventLog datasets (Sysmon/Security/System/PowerShell) of the technique folders listed in
+# scripts/build_realuse_registries.py, at the pinned commit. sha256/size are the Git LFS pointer's oid/size.
+id: splunk-attack-data
+repo: splunk/attack_data
+commit: 282ddc739c551822584515f10fc7849d1f736bba
+base_url: https://media.githubusercontent.com/media/splunk/attack_data/282ddc739c551822584515f10fc7849d1f736bba/
+format: xml
+license_note: 'Apache-2.0. Not redistributed: `siem-bench fetch` downloads the Git LFS objects and checks SHA-256.'
+files:
+- id: T1003.001/atomic_red_team/windows-sysmon_creddump
+  path: datasets/attack_techniques/T1003.001/atomic_red_team/windows-sysmon_creddump.log
+  sha256: a37b69dce32eaff6b5c1fdb4bb9cbea6dec78a4fbd22cd41362ab0e377f075ef
+  size: 65428
+  metadata: T1003.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1003.001/atomic_red_team/procdump_windows-security
+  path: datasets/attack_techniques/T1003.001/atomic_red_team/procdump_windows-security.log
+  sha256: 86be8a91228678b0639f5cc192722b40acb81f06eb998bbc34916cf08f436abd
+  size: 14595
+  metadata: T1003.001 XmlWinEventLog:Security
+- id: T1003.001/atomic_red_team/createdump_windows-sysmon
+  path: datasets/attack_techniques/T1003.001/atomic_red_team/createdump_windows-sysmon.log
+  sha256: b898327b2b446ba63c13934d50c899eb4b2ee2c722a7c6c4a1dae6c515720001
+  size: 10636
+  metadata: T1003.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1003.001/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1003.001/atomic_red_team/windows-sysmon.log
+  sha256: a1905850598f1e943708c3329190e29c6cb046389c1575cb2afd6369b5f269f1
+  size: 14235927
+  metadata: T1003.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1003.001/snapattack/snapattack
+  path: datasets/attack_techniques/T1003.001/snapattack/snapattack.log
+  sha256: c22994ec5fa481609dfbb3403dc51d803cb1f0665d3aab29da8f5e8a9766f4af
+  size: 58587
+  metadata: T1003.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1003.002/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1003.002/atomic_red_team/windows-sysmon.log
+  sha256: ae66c083bde9f793ebaa7f15807a99645b15d6f958894349e5026ced597665ea
+  size: 12789744
+  metadata: T1003.002 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1003.002/detect_copy_of_shadowcopy_with_script_block_logging/windows-xml
+  path: datasets/attack_techniques/T1003.002/detect_copy_of_shadowcopy_with_script_block_logging/windows-xml.log
+  sha256: 69d5c0a665e22718503ada2cf7e9294dbeb3c7b1ac3f7c451a3109da4cdb7fe4
+  size: 34152
+  metadata: T1003.002 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1003.002/serioussam/windows-xml
+  path: datasets/attack_techniques/T1003.002/serioussam/windows-xml.log
+  sha256: 5fee45165d56b7dc3d5c3f809b940b9a7daf29e71c71119fc2cc7b6f56518ea4
+  size: 2347
+  metadata: T1003.002 XmlWinEventLog:Security
+- id: T1003.002/snapattack/snapattack
+  path: datasets/attack_techniques/T1003.002/snapattack/snapattack.log
+  sha256: f19d2035e279d3a5faaf7ac2a18f71d296f965cbe6389f8a905806ba50565b02
+  size: 7063
+  metadata: T1003.002 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1003.003/atomic_red_team/4688_windows-security
+  path: datasets/attack_techniques/T1003.003/atomic_red_team/4688_windows-security.log
+  sha256: 81e1d4e381f4dc38b97c48f9fa5b0ab0b098810c321b7d4599029a9f22530259
+  size: 11176
+  metadata: T1003.003 XmlWinEventLog:Security
+- id: T1003.003/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1003.003/atomic_red_team/windows-sysmon.log
+  sha256: ee1c7cd9fa20013c82da17f8cb1998197c117ab4c209ab56203290bc90739fda
+  size: 12883992
+  metadata: T1003.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1003.003/snapattack/snapattack
+  path: datasets/attack_techniques/T1003.003/snapattack/snapattack.log
+  sha256: 50290b7f98c2059cb340a40c02fddc932a9815a1be32eef9074e839ae595ef4f
+  size: 7772
+  metadata: T1003.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1021.002/atomic_red_team/smbexec_windows-sysmon
+  path: datasets/attack_techniques/T1021.002/atomic_red_team/smbexec_windows-sysmon.log
+  sha256: 2d29d8d01bb1d328a65e39963bd8c1945be271d40d9a2ca0507b8fc20bfd98cd
+  size: 5577
+  metadata: T1021.002 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1021.002/atomic_red_team/windows-security-xml
+  path: datasets/attack_techniques/T1021.002/atomic_red_team/windows-security-xml.log
+  sha256: 0b840eb0315fcbfd330af2dcd30bf616c67c816ba8a7d12d23135c24f28b1014
+  size: 72912
+  metadata: T1021.002 XmlWinEventLog:Security
+- id: T1021.002/atomic_red_team/wmiexec_windows-sysmon
+  path: datasets/attack_techniques/T1021.002/atomic_red_team/wmiexec_windows-sysmon.log
+  sha256: 09584b182588aaba8b5cabe6330d71decf7d0f6b3c8e541e9f606616d1d90817
+  size: 19764
+  metadata: T1021.002 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1021.002/atomic_red_team/4688_smbexec_windows-security
+  path: datasets/attack_techniques/T1021.002/atomic_red_team/4688_smbexec_windows-security.log
+  sha256: 7955b3f4120d70399726ad877fa9612009a539eb09c4eb490009658ef86657f1
+  size: 1497
+  metadata: T1021.002 XmlWinEventLog:Security
+- id: T1021.002/atomic_red_team/firewall-powershell
+  path: datasets/attack_techniques/T1021.002/atomic_red_team/firewall-powershell.log
+  sha256: cea2e6d637f4eeb36db72ed387f0e900ddbb5e5e8c2605b9ef949d3bc4f4a774
+  size: 2394
+  metadata: T1021.002 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1021.002/atomic_red_team/4688_wmiexec_windows-security
+  path: datasets/attack_techniques/T1021.002/atomic_red_team/4688_wmiexec_windows-security.log
+  sha256: 43ef3b4cdf39ed51b5dadbc9e79d65cf2f64d6df20b28a0be612530afb9d1b61
+  size: 9869
+  metadata: T1021.002 XmlWinEventLog:Security
+- id: T1021.002/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1021.002/atomic_red_team/windows-sysmon.log
+  sha256: 39685d672931f6da05918b8bbdd7f359c90feb73d6b02eb26a331aa60512f5d0
+  size: 21361
+  metadata: T1021.002 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1021.002/executable_in_share/windows_security_xml
+  path: datasets/attack_techniques/T1021.002/executable_in_share/windows_security_xml.log
+  sha256: a8cd46c28a06cf75085e6173482973e27125266bdd252b51987ce12a0214742b
+  size: 2278
+  metadata: T1021.002 XmlWinEventLog:Security
+- id: T1021.002/impacket_smbexec/windows_security_xml
+  path: datasets/attack_techniques/T1021.002/impacket_smbexec/windows_security_xml.log
+  sha256: 06b7b40323fab113527c77006629a59d6d9092f5871411b1c5d5ee9296456e14
+  size: 3000
+  metadata: T1021.002 XmlWinEventLog:Security
+- id: T1021.002/impacket_wmiexec/windows_security_xml
+  path: datasets/attack_techniques/T1021.002/impacket_wmiexec/windows_security_xml.log
+  sha256: 353cf1d3cd134016227fbd33360860d1bca162e8560cee2fe3b992f0353cce92
+  size: 7016
+  metadata: T1021.002 XmlWinEventLog:Security
+- id: T1021.002/snapattack/snapattack
+  path: datasets/attack_techniques/T1021.002/snapattack/snapattack.log
+  sha256: 0186bcb28c10436a6207d024c5b0ac9f47dc847a198fcdfdee321e8e23b82cf5
+  size: 4514
+  metadata: T1021.002 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/asyncrat_highest_priv_schtasks/sysmon
+  path: datasets/attack_techniques/T1053.005/asyncrat_highest_priv_schtasks/sysmon.log
+  sha256: 068cba2851e13e3708d353247c37891e2cdc5b78bc94f5d7099ada494ae644d9
+  size: 16999744
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/atomic_red_team/4698_windows-security
+  path: datasets/attack_techniques/T1053.005/atomic_red_team/4698_windows-security.log
+  sha256: caecdaf2af3ae17bb835f63f7bee7c7e6269f00d17aa6fe5423aaf8d0abb9c0a
+  size: 46373
+  metadata: T1053.005 XmlWinEventLog:Security
+- id: T1053.005/atomic_red_team/4698_shell_windows-security
+  path: datasets/attack_techniques/T1053.005/atomic_red_team/4698_shell_windows-security.log
+  sha256: a3ad53ea74a834f1fc90f4844766c0be5ecd688e7768f4b4b5af25eb65a0ecff
+  size: 9685
+  metadata: T1053.005 XmlWinEventLog:Security
+- id: T1053.005/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1053.005/atomic_red_team/windows-sysmon.log
+  sha256: d346ab6c75b3151217dfc2c4c166c951fc16d68c31b7d5a8f3e577d9545ff9f0
+  size: 11410982
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/lateral_movement/windows-sysmon
+  path: datasets/attack_techniques/T1053.005/lateral_movement/windows-sysmon.log
+  sha256: b2fba83212dba31492fe34b90786e9019437ab25da78e22bc9688021c5e36825
+  size: 6297522
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/lateral_movement/windows-security-task
+  path: datasets/attack_techniques/T1053.005/lateral_movement/windows-security-task.log
+  sha256: fdfe5a2436d1ed610384101a4b1291509f66d5130b4e6bc0f459f202e3a2831a
+  size: 3595
+  metadata: T1053.005 XmlWinEventLog:Security
+- id: T1053.005/lateral_movement_lolbas/windows-sysmon
+  path: datasets/attack_techniques/T1053.005/lateral_movement_lolbas/windows-sysmon.log
+  sha256: 722963980c277664e31993c1b4c4007906a014a9a718dd21cce04cf19e2ef799
+  size: 5583791
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/scheduled_task_on_console/scheduled_task_on_console
+  path: datasets/attack_techniques/T1053.005/scheduled_task_on_console/scheduled_task_on_console.log
+  sha256: ddae693ab57a5a81cc71a6161c88f3729e90d6da42a9109a68b780fdb230bd81
+  size: 3176
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/schtask_shutdown/windows-sysmon
+  path: datasets/attack_techniques/T1053.005/schtask_shutdown/windows-sysmon.log
+  sha256: cafa411c6706fab418e8f26735a96298de18bc7d041d8702a8c2ad0c819eb98e
+  size: 15400399
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/schtask_system/windows-sysmon
+  path: datasets/attack_techniques/T1053.005/schtask_system/windows-sysmon.log
+  sha256: 598b761436a1a39b1561c3f0ce59cd8b0439601f4137c73aaf32a4f9bc35077e
+  size: 2142
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/schtasks/windows-sysmon
+  path: datasets/attack_techniques/T1053.005/schtasks/windows-sysmon.log
+  sha256: 2af70b9815a95c0be345a10e7c833cbcd5c4dd6919040d7652396b008475acba
+  size: 626881
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/svchost_lolbas_execution_process_spawn/windows-xml
+  path: datasets/attack_techniques/T1053.005/svchost_lolbas_execution_process_spawn/windows-xml.log
+  sha256: 44d9f8b1c6d7e29221c87bfbc57e72a585d5a04f1d3686d6c012dfb9e587a342
+  size: 1045277
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/taskschedule/sd_delete_windows-sysmon
+  path: datasets/attack_techniques/T1053.005/taskschedule/sd_delete_windows-sysmon.log
+  sha256: dc674b9030db4675edb2c205c71e8366850e7c7dc8ab3d94de1001a2c35a691f
+  size: 376865
+  metadata: T1053.005 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1053.005/winevent_scheduled_task_created_to_spawn_shell/windows-xml
+  path: datasets/attack_techniques/T1053.005/winevent_scheduled_task_created_to_spawn_shell/windows-xml.log
+  sha256: a6c0a6f8cfffd860b8c3d41ff37f9b6d926ecd6a00ea1f77358569d39943384e
+  size: 2829
+  metadata: T1053.005 XmlWinEventLog:Security
+- id: T1053.005/winevent_scheduled_task_with_suspect_name/windows-xml
+  path: datasets/attack_techniques/T1053.005/winevent_scheduled_task_with_suspect_name/windows-xml.log
+  sha256: 4af0e2d1b8dfae2e6e7cd18dcb85db50a028effc8d46f9fe3cfc21b633b2e6c0
+  size: 3373
+  metadata: T1053.005 XmlWinEventLog:Security
+- id: T1055/cobalt_strike/windows-sysmon_searchprotocolhost
+  path: datasets/attack_techniques/T1055/cobalt_strike/windows-sysmon_searchprotocolhost.log
+  sha256: 261129b0b1fc5237b6ac63b163ffd3e3674ce3dcdcfbc8fa6a3fe1116a239cc4
+  size: 1489733
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1055/cobalt_strike/windows-sysmon_dllhost
+  path: datasets/attack_techniques/T1055/cobalt_strike/windows-sysmon_dllhost.log
+  sha256: 5403695c743517b297d5efcec9c609c1a77bb8ac12632df549f0b7bffd2c4959
+  size: 9896197
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1055/msra/msra-windows-sysmon
+  path: datasets/attack_techniques/T1055/msra/msra-windows-sysmon.log
+  sha256: 814f426f84e7a0f193d68828189e4d1691feed2005a4d70cc7b86ec2847cbe15
+  size: 15812
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1055/msra/raw-msra-windows-sysmon
+  path: datasets/attack_techniques/T1055/msra/raw-msra-windows-sysmon.log
+  sha256: 498b7f8a9cf2934ddb66e3ebe6d98dfef7a4e044b8a5e8cfc4ece761cba1c806
+  size: 5554384
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1055/named_pipes/windows-sysmon
+  path: datasets/attack_techniques/T1055/named_pipes/windows-sysmon.log
+  sha256: 9c0237a14a9ee61476a5eaca97c406b0c249698bfef2049234609559d02de8c1
+  size: 39508
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1055/sliver/notepad_windows-sysmon
+  path: datasets/attack_techniques/T1055/sliver/notepad_windows-sysmon.log
+  sha256: fbe287c3ddfef130124e7565bb00baa79872b4c420e692d902510211994468ee
+  size: 53340
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1055/sliver/sliver_windows-system
+  path: datasets/attack_techniques/T1055/sliver/sliver_windows-system.log
+  sha256: 980b20185c9227ef910aaabe435b0ac9e2e6102b3a8cb40c07180fbdca385191
+  size: 1886
+  metadata: T1055 XmlWinEventLog:System
+- id: T1055/sliver/T1055_windows-sysmon
+  path: datasets/attack_techniques/T1055/sliver/T1055_windows-sysmon.log
+  sha256: 1d689c147913ff7f81668a72d37de72c4448ddb3e9a675adaa766cdd1a7fbd6c
+  size: 8310
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1055/snapattack/snapattack
+  path: datasets/attack_techniques/T1055/snapattack/snapattack.log
+  sha256: 7603987a40563049d740b06f169b4f2dd9f1d9258abd445136ba1751a83cce98
+  size: 11610
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1055/trickbot_inf/windows-sysmon
+  path: datasets/attack_techniques/T1055/trickbot_inf/windows-sysmon.log
+  sha256: 2de2f8e7685c98f215c90f137b7a8279ce50b986a5aedc654c88853ec4d17b12
+  size: 29704
+  metadata: T1055 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/asyncrat_crypto_pwh_namespace/windows-powershell-xml
+  path: datasets/attack_techniques/T1059.001/asyncrat_crypto_pwh_namespace/windows-powershell-xml.log
+  sha256: 7616cda17c5804f4bcd2e780db02bcdd7491a7ff9fb5c751f649201fcc56ae31
+  size: 2224
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/atomic_red_team/captcha_windows-sysmon
+  path: datasets/attack_techniques/T1059.001/atomic_red_team/captcha_windows-sysmon.log
+  sha256: 2349326b9042ba212dc16a4764a2cd1fbfa318a792c5591594b77bbfd20ddc9e
+  size: 2153
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/atomic_red_team/get_ciminstance_windows-powershell
+  path: datasets/attack_techniques/T1059.001/atomic_red_team/get_ciminstance_windows-powershell.log
+  sha256: 3fd8f82c45ba84705a26a4490510ae8972ad4c9b8e96e30dfee0211cd4c88c90
+  size: 5946
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/atomic_red_team/start_stop_service_windows-powershell
+  path: datasets/attack_techniques/T1059.001/atomic_red_team/start_stop_service_windows-powershell.log
+  sha256: 1c8afc387daee51d92e5477a71e083af7aee474c30dd31725131362261c23520
+  size: 27260
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/atomic_red_team/windows-security-2
+  path: datasets/attack_techniques/T1059.001/atomic_red_team/windows-security-2.log
+  sha256: 3223e7385a0325fc0a50d3103c1cc690aa57a4d04ec19a0259054af32d13448c
+  size: 1384
+  metadata: T1059.001 XmlWinEventLog:Security
+- id: T1059.001/atomic_red_team/4104-psremoting-windows-powershell
+  path: datasets/attack_techniques/T1059.001/atomic_red_team/4104-psremoting-windows-powershell.log
+  sha256: 23c1d16765c25038d76b718b978fca80c850078cc40a71856d7e4a337b21ad7d
+  size: 41228
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/atomic_red_team/win32_scheduledjob_windows-powershell
+  path: datasets/attack_techniques/T1059.001/atomic_red_team/win32_scheduledjob_windows-powershell.log
+  sha256: a1ec87412118b5e48d32eadb5c7a66809e431917f76192b3867735951f5df7c7
+  size: 21142
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/atomic_red_team/enableat_windows-sysmon
+  path: datasets/attack_techniques/T1059.001/atomic_red_team/enableat_windows-sysmon.log
+  sha256: 277289fa911c6c7999f338f735c29a9811d03249e8d9584ec722af85aa051ded
+  size: 2285
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/atomic_red_team/windows-sysmon.log
+  sha256: 8f71b2a0ef81892551cd6a9ad115b8ec5c42d9f2071547b064c496511898c4e9
+  size: 38928903
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/encoded_powershell/explorer_spawns_windows-sysmon
+  path: datasets/attack_techniques/T1059.001/encoded_powershell/explorer_spawns_windows-sysmon.log
+  sha256: 9200692ad74037b5234fe6f7da733d3e416b0ea8bb7f6d8ebb5bd16fc39b8b22
+  size: 13142
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/encoded_powershell/padded_windows-sysmon
+  path: datasets/attack_techniques/T1059.001/encoded_powershell/padded_windows-sysmon.log
+  sha256: 0324ee4e5f2cb4c761e10862808c37a046097a2ad800d034490e3980c3e86dec
+  size: 11135
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/encoded_powershell/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/encoded_powershell/windows-sysmon.log
+  sha256: b9c8438a0d8cd62714a38ed093fc583c3318d1cac768c6513ad40a3b8203fd05
+  size: 2012605
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/encoded_powershell/windows-security
+  path: datasets/attack_techniques/T1059.001/encoded_powershell/windows-security.log
+  sha256: 9f4cc04679371d7e7699a85bb812adae3e2f000def8ac73213b868845e389371
+  size: 1409
+  metadata: T1059.001 XmlWinEventLog:Security
+- id: T1059.001/exchange/windows-powershell
+  path: datasets/attack_techniques/T1059.001/exchange/windows-powershell.log
+  sha256: 9a7aac39a9182db8bb70a95541a3aaf7b6cfdb7168ed47de4e185ae6f3c8e8fb
+  size: 12381
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/hidden_powershell/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/hidden_powershell/windows-sysmon.log
+  sha256: bac9c10fe7ae07c2ede09014c44f92df074055d9764a92cde4161c0c8e19ef96
+  size: 32626602
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/import_applocker_policy/windows-powershell-xml2
+  path: datasets/attack_techniques/T1059.001/import_applocker_policy/windows-powershell-xml2.log
+  sha256: 74a0d3fb973083f0e94622051e5a5e27bcd3bb25989a751ca9e1ba17ae8a42db
+  size: 1849
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/malicious_cmd_line_samples/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/malicious_cmd_line_samples/windows-sysmon.log
+  sha256: 64ab32d34f2e6aef53f80ae092a6caf9e3f737e362c522b9c1791e91b7defab4
+  size: 32017
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/msix_powershell/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/msix_powershell/windows-sysmon.log
+  sha256: 3f349b90eead3e2eda89bcc776b5f250f1ece2bd1a2c9d128ca79ad087d72e93
+  size: 7346
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/obfuscated_powershell/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/obfuscated_powershell/windows-sysmon.log
+  sha256: 70d3c6982eb05a2897b9e4adcba25da2a5f1fbfbf07eca373cf4ca0c063f56a3
+  size: 54722634
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/powershell_browser_cache_access/windows-powershell
+  path: datasets/attack_techniques/T1059.001/powershell_browser_cache_access/windows-powershell.log
+  sha256: 5fb8370d5cf210037a875e170dbeb20980ee983c2b97a77016431351fc923a45
+  size: 8819
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/powershell_execution_policy/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/powershell_execution_policy/windows-sysmon.log
+  sha256: 7854054b5fa788e7c430b7045ddbebb09be43300d2b0b2478cb893e70aaaca41
+  size: 14601853
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/powershell_github/powershell_githu_download
+  path: datasets/attack_techniques/T1059.001/powershell_github/powershell_githu_download.log
+  sha256: e861bbf5c84d6cfb35ffefa1b67b9d627f92d7c9c54f8febb685691b8f176f51
+  size: 5178
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/powershell_remotesigned/windows-powershell-xml
+  path: datasets/attack_techniques/T1059.001/powershell_remotesigned/windows-powershell-xml.log
+  sha256: 91c6880f060c56a02d3333801d9cf54034de683b1d4c6a173b2f58449362b889
+  size: 3329275
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/powershell_remotesigned/remotesigned_sysmon
+  path: datasets/attack_techniques/T1059.001/powershell_remotesigned/remotesigned_sysmon.log
+  sha256: a47baee10e74c0f675a26a9f3153a35109938a6570b9b75cb5047be03eea78c5
+  size: 2017
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/powershell_remotesigned/windows-powershell-remote-xml
+  path: datasets/attack_techniques/T1059.001/powershell_remotesigned/windows-powershell-remote-xml.log
+  sha256: 98cb1b14a2c3d5cd8dde1d432f93a38e50b6eef6410b023c0436cf74bcae4569
+  size: 1804
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/powershell_script_block_logging/windows-powershell-xml
+  path: datasets/attack_techniques/T1059.001/powershell_script_block_logging/windows-powershell-xml.log
+  sha256: 4dcc608c6f827d40fd1be046334c12e8b6ec2c0363b6cb0b69fefcef7c295b03
+  size: 5021
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/powershell_script_block_logging/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/powershell_script_block_logging/windows-sysmon.log
+  sha256: 04daf83b69e4b798e21f74fde0dc68d9de1732f139ce4a4463fcaa36d4995589
+  size: 18183460
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/powershell_script_block_logging/credaccess-powershell
+  path: datasets/attack_techniques/T1059.001/powershell_script_block_logging/credaccess-powershell.log
+  sha256: f53dbb9fa07332bec97a5d4151d9cb177d1b6dfec836a552d7575fd9a9f8d6ed
+  size: 13282
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/powershell_testing/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/powershell_testing/windows-sysmon.log
+  sha256: fa2961e63bef58669c7a634b1466bfa540fc836730cffb2959bf6fc56ad01eb4
+  size: 13630939
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/powershell_xml_requests/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/powershell_xml_requests/windows-sysmon.log
+  sha256: c9c7f3a36611ed52e40b4f29440a45a07f1aac601a340f5ee4bf07fe5afa97b8
+  size: 10784074
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/sharphound/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/sharphound/windows-sysmon.log
+  sha256: 29f4f1a561c219f2fe98db0e1269417a7632804c1431a9f1fadfccfba4f170c0
+  size: 14699348
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/snapattack/snapattack
+  path: datasets/attack_techniques/T1059.001/snapattack/snapattack.log
+  sha256: d3ee5b250253d5991ed16f94033eb2f591abb8894dc9b5c43325dcbb85286560
+  size: 136925
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/soaphound/sysmon_soaphound
+  path: datasets/attack_techniques/T1059.001/soaphound/sysmon_soaphound.log
+  sha256: 99d01ead83b5a6d435c25fc101a1886a698ca0880c8da769d6914bbd23a475cc
+  size: 118213
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/threat_allow_switch/threat_allow_salat
+  path: datasets/attack_techniques/T1059.001/threat_allow_switch/threat_allow_salat.log
+  sha256: c59e0199afa92b0713de08136b927e800ae59db2edccab3ddc0e5dc3ef2a1543
+  size: 5046
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/trickbot_cmd_powershell/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/trickbot_cmd_powershell/windows-sysmon.log
+  sha256: 7ba1d02c6b44d877cfef9f4c690515ae04edb2347581ea93bb9657cb864aeec7
+  size: 46116
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/unmanaged_powershell_execution/windows-sysmon
+  path: datasets/attack_techniques/T1059.001/unmanaged_powershell_execution/windows-sysmon.log
+  sha256: e7905b25fc39c794cf37e7c6ddfab273dc3f4ce61786556f9e61bd0bcc57300a
+  size: 89107
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1059.001/vip_env_var_execution/env_vip_pwh_intl
+  path: datasets/attack_techniques/T1059.001/vip_env_var_execution/env_vip_pwh_intl.log
+  sha256: 753422f11067b2d865601462f1eb2609c8e33e09e3f4fe1eecc5d67ff964948a
+  size: 22781
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1059.001/vip_injection_pwh/pwh_net_inline
+  path: datasets/attack_techniques/T1059.001/vip_injection_pwh/pwh_net_inline.log
+  sha256: c38d09675a3a9459d85d71bebecec9461d7dfc800144e624c71cb052a9d5e067
+  size: 8227
+  metadata: T1059.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1070.001/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1070.001/atomic_red_team/windows-sysmon.log
+  sha256: 58a5e3465bdced284a1c0b625063c539be77beca8f9921e29238bbdc4d26de11
+  size: 11267266
+  metadata: T1070.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1070.001/suspicious_kerberos_service_ticket_request/windows-xml
+  path: datasets/attack_techniques/T1070.001/suspicious_kerberos_service_ticket_request/windows-xml.log
+  sha256: b5accc7e16fb3cda3fe214b45a801420d897b4568298e34adc51e6d7490c0012
+  size: 1106
+  metadata: T1070.001 XmlWinEventLog:Security
+- id: T1070.001/windows_event_log_cleared/windows-system
+  path: datasets/attack_techniques/T1070.001/windows_event_log_cleared/windows-system.log
+  sha256: 5e5298e558860f09a89cf1a503e34d3412f2e4a6dbeb312ec44282f383d96e6f
+  size: 878
+  metadata: T1070.001 XmlWinEventLog:System
+- id: T1070.001/windows_event_log_cleared/windows-security
+  path: datasets/attack_techniques/T1070.001/windows_event_log_cleared/windows-security.log
+  sha256: fd483a9c03b1cf5b10b4cc8b1500abd782da334647e93db61edee7f7040dce87
+  size: 878
+  metadata: T1070.001 XmlWinEventLog:Security
+- id: T1070.001/windows_pwh_log_cleared/wevtutil_clear_log
+  path: datasets/attack_techniques/T1070.001/windows_pwh_log_cleared/wevtutil_clear_log.log
+  sha256: f84a71b701ac5474554b961a28161f0d0a744a1665800f587a081cdfa702dbcb
+  size: 29947
+  metadata: T1070.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1098/account_manipulation/xml-windows-security
+  path: datasets/attack_techniques/T1098/account_manipulation/xml-windows-security.log
+  sha256: d989f2eea18d026813b3123a57cd625d3066fdd5b9f2ed0c93dfc596dc4f1fa1
+  size: 508813
+  metadata: T1098 XmlWinEventLog:Security
+- id: T1098/dnsadmins_member_added/windows-security
+  path: datasets/attack_techniques/T1098/dnsadmins_member_added/windows-security.log
+  sha256: 557bdeb5618fafe895da44d24660fabc321d87b467404061267e9a6c05bbcab0
+  size: 340655
+  metadata: T1098 XmlWinEventLog:System
+- id: T1098/dsrm_account/windows-security-xml
+  path: datasets/attack_techniques/T1098/dsrm_account/windows-security-xml.log
+  sha256: f36e860cf37a665368d08d70a5d5b6875a6945a882e32d01754b088765fd598a
+  size: 2185
+  metadata: T1098 XmlWinEventLog:Security
+- id: T1098/dsrm_account/windows-sysmon
+  path: datasets/attack_techniques/T1098/dsrm_account/windows-sysmon.log
+  sha256: fd1b721d76d5a0d718f08554ccaa162a01acca882c30cef0bf60b1576dcf7378
+  size: 1055
+  metadata: T1098 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1098/service_principal_name_added/windows-security
+  path: datasets/attack_techniques/T1098/service_principal_name_added/windows-security.log
+  sha256: e4bb944fefe4df3227e273737b96a4ec45a9b14a7ee1d3a2aca0bc8b7297e7a7
+  size: 3134
+  metadata: T1098 XmlWinEventLog:Security
+- id: T1098/short_lived_service_principal_name/windows-security
+  path: datasets/attack_techniques/T1098/short_lived_service_principal_name/windows-security.log
+  sha256: 494b482227c4d0b48604b9d8937e55d0f9a8c53366fbecaa9bbe9d01258059f2
+  size: 6268
+  metadata: T1098 XmlWinEventLog:Security
+- id: T1098/windows_multiple_accounts_deleted/windows_multiple_accounts_deleted
+  path: datasets/attack_techniques/T1098/windows_multiple_accounts_deleted/windows_multiple_accounts_deleted.log
+  sha256: 7180c0d418b45de55690b28747e81947a4818a6aff145a92c27a2404e57f08c2
+  size: 251210
+  metadata: T1098 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1098/windows_multiple_accounts_disabled/windows_multiple_accounts_disabled
+  path: datasets/attack_techniques/T1098/windows_multiple_accounts_disabled/windows_multiple_accounts_disabled.log
+  sha256: eddefa56f1de429f432930595cec8b3babcecc4524d52d49329027f979e2b546
+  size: 435536
+  metadata: T1098 XmlWinEventLog:Security
+- id: T1098/windows_multiple_passwords_changed/windows_multiple_passwords_changed
+  path: datasets/attack_techniques/T1098/windows_multiple_passwords_changed/windows_multiple_passwords_changed.log
+  sha256: 2855dedf40a5c1c7af7e228db7b2201f5ccf2e567a769af9b012388bf0169b45
+  size: 687099
+  metadata: T1098 XmlWinEventLog:Security
+- id: T1110.001/rdp_brute_sysmon/sysmon
+  path: datasets/attack_techniques/T1110.001/rdp_brute_sysmon/sysmon.log
+  sha256: b015189928b8b892dfd7b3cb7e7314015bdfb8cc06019a59f68f3e46ca359b96
+  size: 32475
+  metadata: T1110.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1110.003/purplesharp_disabled_users_kerberos_xml/windows-security
+  path: datasets/attack_techniques/T1110.003/purplesharp_disabled_users_kerberos_xml/windows-security.log
+  sha256: 8c23ac6554c0f02775b9ac46647bd58e42b15dc60123aac192b14d1e4268272d
+  size: 190306
+  metadata: T1110.003 XmlWinEventLog:Security
+- id: T1110.003/purplesharp_explicit_credential_spray_xml/windows-security
+  path: datasets/attack_techniques/T1110.003/purplesharp_explicit_credential_spray_xml/windows-security.log
+  sha256: 5569e9be2a25a2780a3bbc2eefefa63956304a6ed0ce3cb333f4ea78d123fe3a
+  size: 179782
+  metadata: T1110.003 XmlWinEventLog:Security
+- id: T1110.003/purplesharp_invalid_users_kerberos_xml/windows-security
+  path: datasets/attack_techniques/T1110.003/purplesharp_invalid_users_kerberos_xml/windows-security.log
+  sha256: 5fdf6d4ff1d9495d7b99621de2ac537d4e07d6000d6c24a6b82878ce75085360
+  size: 190256
+  metadata: T1110.003 XmlWinEventLog:Security
+- id: T1110.003/purplesharp_invalid_users_ntlm_xml/windows-security
+  path: datasets/attack_techniques/T1110.003/purplesharp_invalid_users_ntlm_xml/windows-security.log
+  sha256: 5c7354784cef32c1ffcd6f5a56919741e35f03d361404ea275ab79b2db5576d1
+  size: 173185
+  metadata: T1110.003 XmlWinEventLog:Security
+- id: T1110.003/purplesharp_multiple_users_from_process_xml/windows-security
+  path: datasets/attack_techniques/T1110.003/purplesharp_multiple_users_from_process_xml/windows-security.log
+  sha256: b9886899bdceb4c3c99aa19eeb23ef00da7df93013e9526815d40bdd1c2c81c1
+  size: 311246
+  metadata: T1110.003 XmlWinEventLog:Security
+- id: T1110.003/purplesharp_remote_spray_xml/windows-security
+  path: datasets/attack_techniques/T1110.003/purplesharp_remote_spray_xml/windows-security.log
+  sha256: 92ab741ca691f9b7308cc684864bee0b0bff1bb1e01440c4ab874a3afa3f4307
+  size: 292831
+  metadata: T1110.003 XmlWinEventLog:Security
+- id: T1110.003/purplesharp_valid_users_kerberos_xml/windows-security
+  path: datasets/attack_techniques/T1110.003/purplesharp_valid_users_kerberos_xml/windows-security.log
+  sha256: f786402e2336f80ef4202129ccc5809b8fdf6372301e647b48d2c69faeb55a96
+  size: 195548
+  metadata: T1110.003 XmlWinEventLog:Security
+- id: T1110.003/purplesharp_valid_users_ntlm_xml/windows-security
+  path: datasets/attack_techniques/T1110.003/purplesharp_valid_users_ntlm_xml/windows-security.log
+  sha256: e3d316fde69dc39af7cd391f9141329a2693d531facbba30a564683cbc8d941a
+  size: 172183
+  metadata: T1110.003 XmlWinEventLog:Security
+- id: T1136.001/atomic_red_team/windows-xml
+  path: datasets/attack_techniques/T1136.001/atomic_red_team/windows-xml.log
+  sha256: 769a8b8a0d08f62b1465b1cf6bf455908fce3c6f43110563a6870171ddab2a07
+  size: 6561
+  metadata: T1136.001 XmlWinEventLog:Security
+- id: T1136.001/atomic_red_team/windows-sysmon-esxadmins
+  path: datasets/attack_techniques/T1136.001/atomic_red_team/windows-sysmon-esxadmins.log
+  sha256: 04db89547e200b0ff007641941fc5290dbd880562c834f5e470594e532edee60
+  size: 7992
+  metadata: T1136.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1136.001/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1136.001/atomic_red_team/windows-sysmon.log
+  sha256: 334fff113e8d15026a7a1a0d3343643ce7e8a73552b1f33ee476eaa7826cbe42
+  size: 11560462
+  metadata: T1136.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1136.001/atomic_red_team/windows-powershell-esxadmins
+  path: datasets/attack_techniques/T1136.001/atomic_red_team/windows-powershell-esxadmins.log
+  sha256: e1b77b283b038e7aa7933dbc6ed77871d1a599ca71e611553ac20fe75c3fccbe
+  size: 5635
+  metadata: T1136.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1136.001/atomic_red_team/xml-windows-security
+  path: datasets/attack_techniques/T1136.001/atomic_red_team/xml-windows-security.log
+  sha256: 9eaa564e74abbc6b5ac38d4d0a209f1240cd910e223d5f35010ae68e6355fd73
+  size: 2857
+  metadata: T1136.001 XmlWinEventLog:Security
+- id: T1136.001/atomic_red_team/windows-security-esxadmins
+  path: datasets/attack_techniques/T1136.001/atomic_red_team/windows-security-esxadmins.log
+  sha256: c7bde8b973fa27199ece3f04bbf6f99a26e317c77c36cd1249af3cdbe6cae767
+  size: 10519
+  metadata: T1136.001 XmlWinEventLog:Security
+- id: T1218.011/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1218.011/atomic_red_team/windows-sysmon.log
+  sha256: 0805f7d8a89371dee4f75c001ef11574c2d759d91626c1625bca7c9174cfe29f
+  size: 23784139
+  metadata: T1218.011 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1218.011/atomic_red_team/ordinal_windows-sysmon
+  path: datasets/attack_techniques/T1218.011/atomic_red_team/ordinal_windows-sysmon.log
+  sha256: 441b465a0e8fb2c2989b11a37aed0485c17dbc75db54eae46fd54f16e4590450
+  size: 21974
+  metadata: T1218.011 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1218.011/random_dll_extension/random_dll_rundll32
+  path: datasets/attack_techniques/T1218.011/random_dll_extension/random_dll_rundll32.log
+  sha256: fcab984bb700abbd3fd27a150cbd70b907f608ea177c3487cb04796946f2e614
+  size: 8253
+  metadata: T1218.011 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1218.011/rundll32_dll_in_temp/rundll32_tmp
+  path: datasets/attack_techniques/T1218.011/rundll32_dll_in_temp/rundll32_tmp.log
+  sha256: 5ac4747551f733d673cd6828a55732b7b542d3552698325cbdac2df2a69aa62f
+  size: 4057
+  metadata: T1218.011 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1218.011/rundll32_random_dll_ext/rundll32_random_ext
+  path: datasets/attack_techniques/T1218.011/rundll32_random_dll_ext/rundll32_random_ext.log
+  sha256: 35ff5c023ba0d709145e91fb3623b3563e094fa065c3e5b181b11a0504212d45
+  size: 5620
+  metadata: T1218.011 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1218.011/snapattack/snapattack
+  path: datasets/attack_techniques/T1218.011/snapattack/snapattack.log
+  sha256: b863e5f3e63c90061ad8c74d4a6c009cc203bf227b70711a00d634484f4ad5df
+  size: 9450
+  metadata: T1218.011 XmlWinEventLog:Security
+- id: T1218.011/update_per_user_system/rundll32_updateperusersystem
+  path: datasets/attack_techniques/T1218.011/update_per_user_system/rundll32_updateperusersystem.log
+  sha256: 458df92c3189c54c80d656600bd3a9a9892b585a77f4abbba0d13bf321d4e024
+  size: 3370
+  metadata: T1218.011 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1543.003/atomic_red_team/4688-remcom-windows-security
+  path: datasets/attack_techniques/T1543.003/atomic_red_team/4688-remcom-windows-security.log
+  sha256: 895713978ccfe5d1b07d0516d7bba8f2adf18a0983404cadf140f792781418a1
+  size: 62385
+  metadata: T1543.003 XmlWinEventLog:Security
+- id: T1543.003/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1543.003/atomic_red_team/windows-sysmon.log
+  sha256: 2e6ea9e053a84f4d32b37f462a40a39f1a90c2049adaf684b0660ee6e9f32d7a
+  size: 11281916
+  metadata: T1543.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1543.003/atomic_red_team/4688-remote-service-create-windows-security
+  path: datasets/attack_techniques/T1543.003/atomic_red_team/4688-remote-service-create-windows-security.log
+  sha256: 5bba8a901c6e7d6121e929d0669b747dd345c51b09ac3a35fb6105205b074243
+  size: 2846
+  metadata: T1543.003 XmlWinEventLog:Security
+- id: T1543.003/atomic_red_team/remcom_windows-system
+  path: datasets/attack_techniques/T1543.003/atomic_red_team/remcom_windows-system.log
+  sha256: e7e1c732c173d6d3dbb114d2c2bb5fba2d336f9dd83b7bcacfcbc191183c4717
+  size: 1870
+  metadata: T1543.003 XmlWinEventLog:System
+- id: T1543.003/atomic_red_team/remote_service_create_windows-sysmon
+  path: datasets/attack_techniques/T1543.003/atomic_red_team/remote_service_create_windows-sysmon.log
+  sha256: 2dd1965c9bc9390fabace178135420380be76452a3785661e5f7fbbb04bb2370
+  size: 4174
+  metadata: T1543.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1543.003/lateral_movement/windows-sysmon
+  path: datasets/attack_techniques/T1543.003/lateral_movement/windows-sysmon.log
+  sha256: 8fbc5cc13241b190d25e9978d36be23b56a2e44fd8c6da0caf49546a1e32dd74
+  size: 5502210
+  metadata: T1543.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1543.003/lateral_movement_lolbas/windows-sysmon
+  path: datasets/attack_techniques/T1543.003/lateral_movement_lolbas/windows-sysmon.log
+  sha256: 559002df46a8ba3a5f5d7855a44a9414718b2465e0d7609a6f733fc317c74645
+  size: 6466903
+  metadata: T1543.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1543.003/lateral_movement_powershell/windows-sysmon
+  path: datasets/attack_techniques/T1543.003/lateral_movement_powershell/windows-sysmon.log
+  sha256: e500ce256523846fbe81bbc74e43214c14acdccbc51f89c162362aedf3b0a27f
+  size: 5304151
+  metadata: T1543.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1543.003/services_lolbas_execution/4688_xml_windows_security
+  path: datasets/attack_techniques/T1543.003/services_lolbas_execution/4688_xml_windows_security.log
+  sha256: dad07c208742ffd84a56e165a1f63533070d702e95dae5c724f301d2db41ed9b
+  size: 2631
+  metadata: T1543.003 XmlWinEventLog:Security
+- id: T1543.003/snapattack/snapattack
+  path: datasets/attack_techniques/T1543.003/snapattack/snapattack.log
+  sha256: 481008b95fe0f46a54feacde59504d0830e92be68654ce9ef01c3f9850e5a391
+  size: 9977
+  metadata: T1543.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1543.003/windows_krbrelayup_service_creation/windows-xml
+  path: datasets/attack_techniques/T1543.003/windows_krbrelayup_service_creation/windows-xml.log
+  sha256: 9e13bad9bf4516f4b96f4db6c97d7eb5a2f3581686f126028ac3cc6fa7f792d1
+  size: 2781
+  metadata: T1543.003 XmlWinEventLog:System
+- id: T1547.001/atomic_red_team/bootexecute-windows-sysmon
+  path: datasets/attack_techniques/T1547.001/atomic_red_team/bootexecute-windows-sysmon.log
+  sha256: 250282b2b0ccfe81a2d40f2fd21ccdaeba15d1b17f46ba102f9fd67f61d6b284
+  size: 21929
+  metadata: T1547.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1547.001/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1547.001/atomic_red_team/windows-sysmon.log
+  sha256: 11d8c6f7ca60994936ae9332ea67e5c220027ae1addad48203df6bdde9d46f5d
+  size: 11357100
+  metadata: T1547.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1547.001/snapattack/snapattack
+  path: datasets/attack_techniques/T1547.001/snapattack/snapattack.log
+  sha256: 1ca1e343e12e99abb1381e180cc0b191dc53ef37786973b2fa4b65bcb893fa84
+  size: 1384
+  metadata: T1547.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1547.001/windows_self_persistence/windows_self_persistence
+  path: datasets/attack_techniques/T1547.001/windows_self_persistence/windows_self_persistence.log
+  sha256: f676658cdb74526aaa20e110c80032d403c78b5935ed5ef069b0c12eff80fe48
+  size: 1164
+  metadata: T1547.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1558.003/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1558.003/atomic_red_team/windows-sysmon.log
+  sha256: e3a1a1d540d28e4e8d5e59d0e3c505d1904ec44067127fd6bcfa963d20fab704
+  size: 18090394
+  metadata: T1558.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1558.003/atomic_red_team/windows-sysmon_setspn
+  path: datasets/attack_techniques/T1558.003/atomic_red_team/windows-sysmon_setspn.log
+  sha256: bfb8c159969b27160534564e99642c737dcf9839bd4e303c37edbc7ff8a102bd
+  size: 1435463
+  metadata: T1558.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1558.003/kerberoasting_spn_request_with_rc4_encryption/windows-xml
+  path: datasets/attack_techniques/T1558.003/kerberoasting_spn_request_with_rc4_encryption/windows-xml.log
+  sha256: fd4d9e35bd90964710a2f67bd90476ac69301310256bb319b16662aa04821d79
+  size: 1127
+  metadata: T1558.003 XmlWinEventLog:Security
+- id: T1558.003/powerview-2/windows-powershell
+  path: datasets/attack_techniques/T1558.003/powerview-2/windows-powershell.log
+  sha256: 48013dfc78fc0a1eedca923d43747ea85f9969e496704a1e040a157e21c870bc
+  size: 1821
+  metadata: T1558.003 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1558.003/powerview/windows-powershell-xml
+  path: datasets/attack_techniques/T1558.003/powerview/windows-powershell-xml.log
+  sha256: 40f5f2255332640239fb6731ffe516c232d150919c153bab7215c819b0efb5f2
+  size: 4634
+  metadata: T1558.003 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1558.003/rubeus/windows-sysmon
+  path: datasets/attack_techniques/T1558.003/rubeus/windows-sysmon.log
+  sha256: dcae856a516c000816cc825d35286105bd6b842df51eb87056c83a2abe76b811
+  size: 22377812
+  metadata: T1558.003 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1558.003/unusual_number_of_kerberos_service_tickets_requested/windows-xml
+  path: datasets/attack_techniques/T1558.003/unusual_number_of_kerberos_service_tickets_requested/windows-xml.log
+  sha256: e3e40630126969786c1a4c9cfcfea91773c5a4e3feb89cea28ac29fa6ef4117e
+  size: 174355
+  metadata: T1558.003 XmlWinEventLog:Security
+- id: T1562.001/atomic_red_team/hvci_windows-sysmon
+  path: datasets/attack_techniques/T1562.001/atomic_red_team/hvci_windows-sysmon.log
+  sha256: c7f4485d1cc21f919d6aa985ccdbc36d8553b20c9cf34c4a19e9dba46395ee1c
+  size: 19322
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/atomic_red_team/windows-sysmon_raccine
+  path: datasets/attack_techniques/T1562.001/atomic_red_team/windows-sysmon_raccine.log
+  sha256: f6e66def655541bb6f82d14a2fa1a0769e5ee653b2fefbab2f94c73879d7fbc8
+  size: 3079745
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1562.001/atomic_red_team/windows-sysmon.log
+  sha256: 696e1d2800d215e13c8f1ea5252cf2c2118e1018c1cacda82c041fdbeeac403d
+  size: 14504430
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/atomic_red_team/Disable-WindowsOptionalFeature-powershell
+  path: datasets/attack_techniques/T1562.001/atomic_red_team/Disable-WindowsOptionalFeature-powershell.log
+  sha256: 3668bda1646f096275387ebdfa7872cdc03acac9dd0d01721e47ac4368f24e34
+  size: 21280
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1562.001/atomic_red_team/windows-sysmon_dism
+  path: datasets/attack_techniques/T1562.001/atomic_red_team/windows-sysmon_dism.log
+  sha256: c4c136f7115500f6303f1ed7ef2b7dd9170f523f7e84cde91c70d4f804ecddb0
+  size: 996035
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/defender_exclusion_sysmon/sysmon
+  path: datasets/attack_techniques/T1562.001/defender_exclusion_sysmon/sysmon.log
+  sha256: 9898052d0f26516f344af733a7f58bcfe863848cdf1195549d94737c350bcd28
+  size: 11241416
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/delete_win_defender_context_menu/sysmon
+  path: datasets/attack_techniques/T1562.001/delete_win_defender_context_menu/sysmon.log
+  sha256: e83ff83620cd67fec440e040d6b1a21198e8a455be04080e542f0765a00de310
+  size: 3020318
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/disable-windows-security-defender-features/windefender-bypas-2-sysmon
+  path: datasets/attack_techniques/T1562.001/disable-windows-security-defender-features/windefender-bypas-2-sysmon.log
+  sha256: 18281db53af013649ebf55d7a600be05b20c3cbedb21d72ae91902d21c6cbac8
+  size: 44393
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/disable_defender_asr_or_threats/disable_defender_asr_or_threats
+  path: datasets/attack_techniques/T1562.001/disable_defender_asr_or_threats/disable_defender_asr_or_threats.log
+  sha256: ba24768e57d593f7fb188ddbd9612a54709e72562d084f60f50359497ba04ab3
+  size: 10743
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/disable_defender_logging/sysmon
+  path: datasets/attack_techniques/T1562.001/disable_defender_logging/sysmon.log
+  sha256: 5a4b56945aa8474bb3b9ce30b22469a77f821a24c040447c0f1b557051a0c64b
+  size: 3064595
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/disable_gpo/windows-security-xml
+  path: datasets/attack_techniques/T1562.001/disable_gpo/windows-security-xml.log
+  sha256: 920ab550d523392a45f675b35e9a8745c2390eab517e46a886d5dbabacf7c4ed
+  size: 1036
+  metadata: T1562.001 XmlWinEventLog:Security
+- id: T1562.001/hotkey_disabled_hidden_user/windows-sysmon
+  path: datasets/attack_techniques/T1562.001/hotkey_disabled_hidden_user/windows-sysmon.log
+  sha256: 28efd456106f6bd080835507f43d3808e045193d16992b19c22364b166fc69ff
+  size: 10576705
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/mpcmdrun_remove/mpcmdrun_remove
+  path: datasets/attack_techniques/T1562.001/mpcmdrun_remove/mpcmdrun_remove.log
+  sha256: 0f531ac45216cb4e996f2359f64050edd3bd67f4fc58b9b65d8efd9b8645fc33
+  size: 5439
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/powershell_windows_defender_exclusion_commands/windows-xml
+  path: datasets/attack_techniques/T1562.001/powershell_windows_defender_exclusion_commands/windows-xml.log
+  sha256: 5588af068a93d3d28e75834bd792c60da031db84498a4c3d067d457a6f3c2b8b
+  size: 958
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-PowerShell/Operational
+- id: T1562.001/pwh_defender_disabling/windows-sysmon
+  path: datasets/attack_techniques/T1562.001/pwh_defender_disabling/windows-sysmon.log
+  sha256: 8ab3d091f0a6fa2c6bff98af1ae1f6b523c9f450666a64bf0185c37d76480981
+  size: 42122
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/sc_service_start_disabled/windows-sysmon
+  path: datasets/attack_techniques/T1562.001/sc_service_start_disabled/windows-sysmon.log
+  sha256: 83ae68da1c0adccd5f8b9e8170aef56c815e3a36747b583be13cb93b4f28a38e
+  size: 4982097
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/snapattack/snapattack
+  path: datasets/attack_techniques/T1562.001/snapattack/snapattack.log
+  sha256: bc19e0c681cb39944eaa8bc9466514bfb63c3f9bfb5961a13bbc25d37396d7d6
+  size: 1215
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/taskkill/taskkill_im
+  path: datasets/attack_techniques/T1562.001/taskkill/taskkill_im.log
+  sha256: 47f313998031e200dd6780a9bb9a91718fbb08ff78657e631eab4863a0ee31bf
+  size: 1962
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/taskkill_browser/braodo_taskkill
+  path: datasets/attack_techniques/T1562.001/taskkill_browser/braodo_taskkill.log
+  sha256: 7dc469cf85d0d9c79b5bc34d87f16553b8e1ae74ea66e097d5d701abaf6ae85b
+  size: 110045
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/unload_sysmon/windows-sysmon
+  path: datasets/attack_techniques/T1562.001/unload_sysmon/windows-sysmon.log
+  sha256: 99ebf6dab3ce8d632929c39b92758c97c279003dada3600769f6bfb2700ed64e
+  size: 4685
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/win_app_defender_disabling/windows-xml
+  path: datasets/attack_techniques/T1562.001/win_app_defender_disabling/windows-xml.log
+  sha256: cfacbb447566204fd06e97745c7d994e1323cda27af99734b071ef0e61d900f5
+  size: 680777
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/win_app_defender_disabling/windows-sysmon
+  path: datasets/attack_techniques/T1562.001/win_app_defender_disabling/windows-sysmon.log
+  sha256: 8886e363b137555f5a0403783106e656b77e328fab2e503a645015f5e1cc3756
+  size: 20091826
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/win_defend_service_stop/windows-sysmon
+  path: datasets/attack_techniques/T1562.001/win_defend_service_stop/windows-sysmon.log
+  sha256: f9dc84160d71a405117cbf792cb724bfe2779d1e0406e9be387ba591ceaacd71
+  size: 13833365
+  metadata: T1562.001 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1562.001/windows_excessive_disabled_services_event/windows-xml
+  path: datasets/attack_techniques/T1562.001/windows_excessive_disabled_services_event/windows-xml.log
+  sha256: 9cc9905769ac08975f4f9276161049bd44be029ede598b04ea74503e04a82906
+  size: 46060
+  metadata: T1562.001 XmlWinEventLog:System
+- id: T1569.002/atomic_red_team/windows-sysmon
+  path: datasets/attack_techniques/T1569.002/atomic_red_team/windows-sysmon.log
+  sha256: 6864968926d7ef6b7fb97d6a5d8ee3478ca4c880d3f048a919f5a16d9e5d4982
+  size: 13756037
+  metadata: T1569.002 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1569.002/malicious_powershell_executed_as_a_service/windows-xml
+  path: datasets/attack_techniques/T1569.002/malicious_powershell_executed_as_a_service/windows-xml.log
+  sha256: 17ecd8e5711484349afaa259d7b1167a360370dd9c417c3fb52d1dbf1ab792c3
+  size: 2801
+  metadata: T1569.002 XmlWinEventLog:System
+- id: T1569.002/remcom/4688_remcom_windows-security
+  path: datasets/attack_techniques/T1569.002/remcom/4688_remcom_windows-security.log
+  sha256: 2811f674e503b48107fff94f6c51bd4cf4d885bd8aa1b2b44bdf0425d1a57e24
+  size: 10322
+  metadata: T1569.002 XmlWinEventLog:Security
+- id: T1569.002/remcom/remcom_windows-sysmon
+  path: datasets/attack_techniques/T1569.002/remcom/remcom_windows-sysmon.log
+  sha256: 111cefde6d681ec4b881ec42873bd79e8473676f0934859b220109806d44ecfb
+  size: 23294
+  metadata: T1569.002 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1569.002/scmanager_sddl_tamper/scmanager_sddl_tamper_sysmon
+  path: datasets/attack_techniques/T1569.002/scmanager_sddl_tamper/scmanager_sddl_tamper_sysmon.log
+  sha256: 1de36fdd7b94b387f3bda47a6df391550e440f195cc61c905167d70e9172855c
+  size: 2000
+  metadata: T1569.002 XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+- id: T1569.002/windows_service_created_with_suspicious_service_path/windows-xml
+  path: datasets/attack_techniques/T1569.002/windows_service_created_with_suspicious_service_path/windows-xml.log
+  sha256: e53292f778590f2661d8b6874e89590d02587ff14ca632e04a236259e38a679b
+  size: 1816
+  metadata: T1569.002 XmlWinEventLog:System

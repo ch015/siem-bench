@@ -16,4 +16,7 @@ def test_ci_uses_no_secrets_and_keeps_live_llm_off(root):
     assert "secrets." not in text
     assert 'SIEM_BENCH_LLM_LIVE: "0"' in text
     assert "ANTHROPIC_API_KEY" not in text
-    assert "fetch" not in text  # no network data steps in CI
+    # v0.3: network data steps only in the manual real-use job, never on push / pull_request
+    default_job, _, real_use = text.partition("\n  real-use:\n")
+    assert "fetch" not in default_job and "real_use.sh" not in default_job
+    assert "if: github.event_name == 'workflow_dispatch' && inputs.real_use" in real_use

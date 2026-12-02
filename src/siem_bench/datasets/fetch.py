@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import tempfile
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -30,7 +31,7 @@ def fetch_file(registry: Registry, f: DatasetFile, data_dir: Path, *, base_url: 
     if dest.exists() and jsonutil.sha256_file(dest) == f.sha256:
         return FetchResult(f.id, dest, "cached")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    url = (base_url or registry.base_url) + f.path
+    url = (base_url or registry.base_url) + urllib.parse.quote(f.path)  # paths may hold spaces (EVTX-ATTACK-SAMPLES)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     fd, tmp = tempfile.mkstemp(dir=dest.parent, suffix=".part")
     try:
