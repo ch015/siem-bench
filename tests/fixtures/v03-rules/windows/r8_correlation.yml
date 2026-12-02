@@ -1,0 +1,8 @@
+title: T8 correlation (not a single-event rule)
+id: 5e1a0001-0000-4000-8000-000000000008
+correlation:
+  type: event_count
+  rules: [5e1a0001-0000-4000-8000-000000000006]
+  group-by: [IpAddress]
+  timespan: 5m
+  condition: {gte: 10}

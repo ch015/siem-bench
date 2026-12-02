@@ -1,0 +1,8 @@
+title: T5 Service installed with COMSPEC in the image path
+id: 5e1a0001-0000-4000-8000-000000000005
+status: test
+logsource: {product: windows, service: system}
+detection:
+  sel: {Provider_Name: 'Service Control Manager', EventID: 7045, ImagePath|contains: '%COMSPEC%'}
+  condition: sel
+level: high

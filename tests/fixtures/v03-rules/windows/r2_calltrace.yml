@@ -1,0 +1,8 @@
+title: T2 LSASS access with dbghelp in the call trace
+id: 5e1a0001-0000-4000-8000-000000000002
+status: test
+logsource: {product: windows, category: process_access}
+detection:
+  sel: {TargetImage|endswith: '\lsass.exe', CallTrace|contains: 'dbghelp.dll'}
+  condition: sel
+level: high

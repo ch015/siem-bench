@@ -1,0 +1,8 @@
+title: T4 PowerShell script downloads a string
+id: 5e1a0001-0000-4000-8000-000000000004
+status: test
+logsource: {product: windows, category: ps_script}
+detection:
+  sel: {ScriptBlockText|contains: 'DownloadString'}
+  condition: sel
+level: medium

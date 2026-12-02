@@ -1,0 +1,8 @@
+title: T7 cmd.exe started by PowerShell
+id: 5e1a0001-0000-4000-8000-000000000007
+status: test
+logsource: {product: windows, category: process_creation}
+detection:
+  sel: {ParentImage|endswith: '\powershell.exe', Image|endswith: '\cmd.exe'}
+  condition: sel
+level: low

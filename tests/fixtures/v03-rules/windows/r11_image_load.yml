@@ -1,0 +1,8 @@
+title: T11 DLL loaded from C:\Users\Public
+id: 5e1a0001-0000-4000-8000-000000000011
+status: test
+logsource: {product: windows, category: image_load}
+detection:
+  sel: {ImageLoaded|startswith: 'C:\Users\Public\'}
+  condition: sel
+level: medium

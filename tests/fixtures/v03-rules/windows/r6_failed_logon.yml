@@ -1,0 +1,8 @@
+title: T6 Failed logon with bad password status
+id: 5e1a0001-0000-4000-8000-000000000006
+status: test
+logsource: {product: windows, service: security}
+detection:
+  sel: {EventID: 4625, Status: '0xc000006d'}
+  condition: sel
+level: low

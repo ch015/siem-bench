@@ -1,0 +1,8 @@
+title: T1 LSASS access with GrantedAccess 0x1410
+id: 5e1a0001-0000-4000-8000-000000000001
+status: test
+logsource: {product: windows, category: process_access}
+detection:
+  sel: {TargetImage|endswith: '\lsass.exe', GrantedAccess: '0x1410'}
+  condition: sel
+level: high

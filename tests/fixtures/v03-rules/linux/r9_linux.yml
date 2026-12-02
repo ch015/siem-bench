@@ -1,0 +1,8 @@
+title: T9 Linux rule (out of scope)
+id: 5e1a0001-0000-4000-8000-000000000009
+status: test
+logsource: {product: linux, category: process_creation}
+detection:
+  sel: {Image|endswith: '/bash'}
+  condition: sel
+level: low

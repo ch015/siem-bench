@@ -1,0 +1,8 @@
+title: T10 DNS query for an .invalid name
+id: 5e1a0001-0000-4000-8000-000000000010
+status: test
+logsource: {product: windows, category: dns_query}
+detection:
+  sel: {QueryName|endswith: '.invalid'}
+  condition: sel
+level: low

@@ -1,0 +1,8 @@
+title: T3 cmd.exe running whoami
+id: 5e1a0001-0000-4000-8000-000000000003
+status: stable
+logsource: {product: windows, category: process_creation}
+detection:
+  sel: {Image|endswith: '\cmd.exe', CommandLine|contains: 'whoami'}
+  condition: sel
+level: medium

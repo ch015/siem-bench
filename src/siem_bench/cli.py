@@ -282,6 +282,23 @@ def cmd_convert(args: argparse.Namespace) -> int:
     return report["exit"]["code"]
 
 
+def cmd_sigma_impact(args: argparse.Namespace) -> int:
+    from siem_bench.detection import user_impact as ui
+
+    fail_on = _fail_on(args.fail_on, ui.FAIL_ON)
+    opts = ui.ImpactOptions(rules_dir=Path(args.rules), logs=args.logs, out_dir=Path(args.out_dir), fmt=args.format,
+                            statuses=args.status.split(",") if args.status else None, max_events=args.max_events)
+    report = ui.run_sigma_impact(opts)
+    code = ui.exit_code(report, fail_on)
+    ui.write_reports(Path(args.out_dir), report, Path(args.rules), with_sarif=not args.no_sarif)
+    sm = report["summary"]
+    print(f"{sm['rules_evaluated']} rules on {report['logs_input']['records_evaluated']} records "
+          f"({report['timing']['total_s']}s): native {sm['alerts']['native']} alerts, OCSF {sm['alerts']['ocsf']} alerts, "
+          f"lost {sm['lost']} ({sm['rules_with_lost']} rules), gained {sm['gained']} ({sm['rules_with_gained']} rules)")
+    print(f"report: {Path(args.out_dir) / 'sigma-impact.html'} (.md, .json{'' if args.no_sarif else ', .sarif'})")
+    return code
+
+
 def cmd_tiers(args: argparse.Namespace) -> int:
     from siem_bench.detection import rules as rules_mod
     from siem_bench.detection import tiers
@@ -313,9 +330,9 @@ def cmd_tiers(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="siem-bench",
-        description="Convert Windows logs to OCSF 1.10; "
+        description="Convert Windows logs to OCSF 1.10 and measure what the conversion does to your Sigma rules; "
         "also the OCSF normalization benchmark (see README).",
-        epilog="Exit codes: 0 success; 1 a --fail-on condition was met (convert) or a check failed "
+        epilog="Exit codes: 0 success; 1 a --fail-on condition was met (convert, sigma-impact) or a check failed "
         "(lint-specs, validate); 2 usage or input error (bad option, missing or unreadable file); 3 internal error.",
     )
     p.add_argument("--version", action="version", version=f"siem-bench {__version__}")
@@ -344,6 +361,23 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--fail-on", help="exit 1 if any of: invalid (schema check failed), skipped (unreadable records), unsupported (records without a mapping); comma-separated")
     sp.add_argument("--quiet", action="store_true", help="no progress lines")
     sp.set_defaults(func=cmd_convert)
+
+    sp = sub.add_parser(
+        "sigma-impact",
+        help="compare what your Sigma rules fire on, original fields vs the OCSF conversion, with causes",
+        description="Evaluate a folder of Sigma rules on your logs twice: on the original Windows fields (pySigma Windows "
+        "pipelines) and on the OCSF conversion (pySigma-pipeline-ocsf), and explain each lost or gained alert as a schema, "
+        "value or pipeline difference. Single-event rules only; all records are held in memory.",
+    )
+    sp.add_argument("--rules", required=True, help="folder of Sigma rules (.yml/.yaml, searched recursively)")
+    sp.add_argument("--logs", required=True, nargs="+", help="log files or directories (same formats as convert)")
+    sp.add_argument("--out-dir", default="siem-bench-impact", help="output directory (default: %(default)s)")
+    sp.add_argument("--format", default="auto", choices=["auto", "evtx", "xml", "json"])
+    sp.add_argument("--status", help="only rules with these statuses, comma-separated (default: all)")
+    sp.add_argument("--max-events", type=int, help="evaluate at most N records with a mapping")
+    sp.add_argument("--fail-on", help="exit 1 if any of: lost, gained, changed, not-converted; comma-separated")
+    sp.add_argument("--no-sarif", action="store_true", help="do not write sigma-impact.sarif")
+    sp.set_defaults(func=cmd_sigma_impact)
 
     sp = sub.add_parser("tiers", help="compute tier-1 fields (fields Sigma rules read) per event type",
                         description="Count, per event type, which source fields single-event Sigma rules read.")

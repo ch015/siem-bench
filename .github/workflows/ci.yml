@@ -33,3 +33,11 @@ jobs:
           uv run --python ${{ matrix.python }} siem-bench crosscheck-sqlite --experiment experiments/sample.yaml --out results/crosscheck.json
           uv run --python ${{ matrix.python }} siem-bench run experiments/sample.yaml --out results/sample
           cat results/sample/report.md
+      - name: Tool install and user commands on synthetic logs (offline)
+        run: |
+          uv tool install --python ${{ matrix.python }} .
+          siem-bench --version
+          siem-bench convert examples/logs --out-dir out/convert --validate both --fail-on skipped
+          siem-bench sigma-impact --rules tests/fixtures/v03-rules --logs examples/logs/synthetic-windows.xml --out-dir out/impact
+          cat out/convert/convert-report.md out/impact/sigma-impact.md
+
