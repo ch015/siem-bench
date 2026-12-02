@@ -1,0 +1,833 @@
+{
+ "classes": {
+  "airborne_broadcast_activity": {
+   "at_least_one": [
+    "aircraft",
+    "unmanned_aerial_system",
+    "unmanned_system_operating_area"
+   ]
+  },
+  "application_lifecycle": {
+   "at_least_one": [
+    "app",
+    "application"
+   ]
+  },
+  "application_security_posture_finding": {
+   "at_least_one": [
+    "application",
+    "compliance",
+    "remediation",
+    "vulnerabilities"
+   ]
+  },
+  "authentication": {
+   "at_least_one": [
+    "service",
+    "dst_endpoint"
+   ]
+  },
+  "authorize_session": {
+   "at_least_one": [
+    "privileges",
+    "groups",
+    "iam_roles"
+   ]
+  },
+  "cloud_resources_inventory_info": {
+   "at_least_one": [
+    "cloud",
+    "container",
+    "database",
+    "databucket",
+    "idp",
+    "resources",
+    "table"
+   ]
+  },
+  "datastore_activity": {
+   "at_least_one": [
+    "database",
+    "databucket",
+    "table"
+   ]
+  },
+  "dhcp_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "dns_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "dns_zone_transfer_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "drone_flights_activity": {
+   "at_least_one": [
+    "src_endpoint",
+    "unmanned_aerial_system",
+    "unmanned_system_operator",
+    "unmanned_system_operating_area"
+   ]
+  },
+  "event_log_actvity": {
+   "at_least_one": [
+    "file",
+    "log_name",
+    "log_provider",
+    "log_type",
+    "log_type_id"
+   ]
+  },
+  "ftp_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "http_activity": {
+   "at_least_one": [
+    "http_request",
+    "http_response"
+   ]
+  },
+  "iam_analysis_finding": {
+   "at_least_one": [
+    "access_analysis_result",
+    "applications",
+    "identity_activity_metrics",
+    "permission_analysis_results"
+   ]
+  },
+  "incident_finding": {
+   "at_least_one": [
+    "assignee",
+    "assignee_group"
+   ]
+  },
+  "network_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "network_file_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "ntp_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "patch_state": {
+   "at_least_one": [
+    "device.os.sp_name",
+    "device.os.sp_ver",
+    "device.os.version"
+   ]
+  },
+  "rdp_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "smb_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "ssh_activity": {
+   "at_least_one": [
+    "dst_endpoint",
+    "src_endpoint"
+   ]
+  },
+  "tunnel_activity": {
+   "at_least_one": [
+    "connection_info",
+    "session",
+    "src_endpoint",
+    "traffic",
+    "tunnel_interface",
+    "tunnel_type_id"
+   ]
+  }
+ },
+ "export_sha256": "f991e01fcfd7d6ca73b4b8e31ba23abc7813bf749b277592c80aeeef83225f4d",
+ "objects": {
+  "account": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "actor": {
+   "at_least_one": [
+    "process",
+    "user",
+    "iam_role",
+    "invoked_by",
+    "session",
+    "application",
+    "app_name",
+    "app_uid"
+   ]
+  },
+  "agent": {
+   "at_least_one": [
+    "uid",
+    "name"
+   ]
+  },
+  "ai_agent": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "ai_capability": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "ai_model": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "aircraft": {
+   "at_least_one": [
+    "name",
+    "serial_number",
+    "uid",
+    "uid_alt"
+   ]
+  },
+  "analytic": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "application": {
+   "at_least_one": [
+    "uid",
+    "name"
+   ]
+  },
+  "assessment": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "attack": {
+   "at_least_one": [
+    "tactic",
+    "technique",
+    "sub_technique"
+   ]
+  },
+  "attestation": {
+   "at_least_one": [
+    "fingerprint",
+    "signatures"
+   ]
+  },
+  "autonomous_system": {
+   "at_least_one": [
+    "number",
+    "name"
+   ]
+  },
+  "container": {
+   "at_least_one": [
+    "uid",
+    "name"
+   ]
+  },
+  "d3f_tactic": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "d3f_technique": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "d3fend": {
+   "at_least_one": [
+    "d3f_tactic",
+    "d3f_technique"
+   ]
+  },
+  "data_classification": {
+   "at_least_one": [
+    "category_id",
+    "confidentiality_id"
+   ]
+  },
+  "data_security": {
+   "at_least_one": [
+    "data_lifecycle_state_id",
+    "detection_pattern",
+    "detection_system_id",
+    "policy"
+   ]
+  },
+  "database": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "databucket": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "device": {
+   "at_least_one": [
+    "ip",
+    "mac",
+    "uid",
+    "name",
+    "hostname",
+    "instance_uid",
+    "interface_uid",
+    "interface_name"
+   ]
+  },
+  "download_info": {
+   "at_least_one": [
+    "src_endpoint",
+    "src_url",
+    "type_id"
+   ]
+  },
+  "edge": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "email": {
+   "at_least_one": [
+    "from",
+    "to"
+   ]
+  },
+  "endpoint": {
+   "at_least_one": [
+    "ip",
+    "mac",
+    "uid",
+    "name",
+    "hostname",
+    "instance_uid",
+    "interface_uid",
+    "interface_name"
+   ]
+  },
+  "endpoint_connection": {
+   "at_least_one": [
+    "network_endpoint",
+    "code"
+   ]
+  },
+  "evidences": {
+   "at_least_one": [
+    "actor",
+    "ai_agent",
+    "api",
+    "connection_info",
+    "data",
+    "database",
+    "databucket",
+    "device",
+    "dst_endpoint",
+    "email",
+    "file",
+    "process",
+    "query",
+    "src_endpoint",
+    "url",
+    "user",
+    "job",
+    "script",
+    "reg_key",
+    "reg_value",
+    "win_service"
+   ]
+  },
+  "extension": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "feature": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "firewall_rule": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "firewall_rule_evaluation": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "function_invocation": {
+   "at_least_one": [
+    "parameters",
+    "return_value",
+    "error"
+   ]
+  },
+  "graph": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "group": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "iam_role": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "idp": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "job": {
+   "at_least_one": [
+    "name",
+    "type_id"
+   ]
+  },
+  "kb_article": {
+   "at_least_one": [
+    "uid",
+    "src_url"
+   ]
+  },
+  "key_value_object": {
+   "at_least_one": [
+    "value",
+    "values"
+   ]
+  },
+  "load_balancer": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "location": {
+   "at_least_one": [
+    "city",
+    "country",
+    "physical_site",
+    "postal_code",
+    "region"
+   ]
+  },
+  "logger": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "malware": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "malware_scan_info": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "managed_entity": {
+   "at_least_one": [
+    "name",
+    "uid",
+    "device",
+    "group",
+    "org",
+    "policy",
+    "user"
+   ]
+  },
+  "message_context": {
+   "at_least_one": [
+    "application",
+    "service"
+   ]
+  },
+  "mitigation": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "module": {
+   "at_least_one": [
+    "load_type_id",
+    "function_name"
+   ]
+  },
+  "network_endpoint": {
+   "at_least_one": [
+    "ip",
+    "mac",
+    "uid",
+    "name",
+    "hostname",
+    "svc_name",
+    "instance_uid",
+    "interface_uid",
+    "interface_name",
+    "domain"
+   ]
+  },
+  "network_interface": {
+   "at_least_one": [
+    "ip",
+    "mac",
+    "name",
+    "hostname",
+    "uid"
+   ]
+  },
+  "network_proxy": {
+   "at_least_one": [
+    "ip",
+    "mac",
+    "uid",
+    "name",
+    "hostname",
+    "svc_name",
+    "instance_uid",
+    "interface_uid",
+    "interface_name",
+    "domain"
+   ]
+  },
+  "occurrence_details": {
+   "at_least_one": [
+    "cell_name",
+    "column_name",
+    "column_number",
+    "end_line",
+    "json_path",
+    "page_number",
+    "record_index_in_array",
+    "row_number",
+    "start_line"
+   ]
+  },
+  "organization": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "parameter": {
+   "at_least_one": [
+    "name",
+    "pre_value",
+    "post_value"
+   ]
+  },
+  "peripheral_device": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "physical_site": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "policy": {
+   "at_least_one": [
+    "name",
+    "type",
+    "uid"
+   ]
+  },
+  "process": {
+   "at_least_one": [
+    "pid",
+    "uid",
+    "cpid"
+   ]
+  },
+  "process_entity": {
+   "at_least_one": [
+    "cmd_line",
+    "name",
+    "path",
+    "pid",
+    "uid",
+    "cpid"
+   ]
+  },
+  "product": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "query_evidence": {
+   "just_one": [
+    "connection_info",
+    "file",
+    "folder",
+    "group",
+    "job",
+    "kernel",
+    "module",
+    "network_interfaces",
+    "peripheral_device",
+    "process",
+    "reg_key",
+    "reg_value",
+    "service",
+    "session",
+    "startup_item",
+    "user"
+   ]
+  },
+  "query_info": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "reporter": {
+   "at_least_one": [
+    "hostname",
+    "ip",
+    "name",
+    "uid"
+   ]
+  },
+  "resource_details": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "rule": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "scan": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "sensor_info": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "service": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "site_zone": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "startup_item": {
+   "just_one": [
+    "driver",
+    "job",
+    "process",
+    "win_service"
+   ]
+  },
+  "sub_technique": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "table": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "tactic": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "technique": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "ticket": {
+   "at_least_one": [
+    "src_url",
+    "uid"
+   ]
+  },
+  "timespan": {
+   "at_least_one": [
+    "duration",
+    "duration_days",
+    "duration_hours",
+    "duration_mins",
+    "duration_months",
+    "duration_secs",
+    "duration_weeks",
+    "duration_years",
+    "end_time",
+    "start_time"
+   ]
+  },
+  "trait": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "transformation_info": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "tsig": {
+   "at_least_one": [
+    "algorithm",
+    "key_name",
+    "error_id"
+   ]
+  },
+  "unmanned_aerial_system": {
+   "at_least_one": [
+    "name",
+    "serial_number",
+    "uid",
+    "uid_alt"
+   ]
+  },
+  "unmanned_system_operating_area": {
+   "at_least_one": [
+    "city",
+    "country",
+    "physical_site",
+    "postal_code",
+    "region"
+   ]
+  },
+  "url": {
+   "at_least_one": [
+    "url_string",
+    "path"
+   ]
+  },
+  "user": {
+   "at_least_one": [
+    "account",
+    "name",
+    "uid"
+   ]
+  },
+  "vulnerability": {
+   "just_one": [
+    "advisory",
+    "cve",
+    "cwe"
+   ]
+  },
+  "web_resource": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "wifi": {
+   "at_least_one": [
+    "ssid",
+    "bssid"
+   ]
+  },
+  "win/win_resource": {
+   "at_least_one": [
+    "name",
+    "uid"
+   ]
+  },
+  "win/win_service": {
+   "at_least_one": [
+    "cmd_line",
+    "service_category_id",
+    "service_dependencies",
+    "service_error_control_id",
+    "service_start_name",
+    "service_start_type_id",
+    "service_type_id"
+   ]
+  }
+ },
+ "ocsf_version": "1.10.0",
+ "source": "https://schema.ocsf.io/1.10.0/export/schema?extensions=win&profiles=host"
+}

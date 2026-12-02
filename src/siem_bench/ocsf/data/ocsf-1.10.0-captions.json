@@ -1,0 +1,3416 @@
+{
+ "classes": {
+  "0": {
+   "activity_name": {
+    "0": "Unknown",
+    "99": "Other"
+   },
+   "category_name": "Uncategorized",
+   "class_name": "Base Event",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "0": "Base Event: Unknown",
+    "99": "Base Event: Other"
+   }
+  },
+  "1001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "10": "Encrypt",
+    "11": "Decrypt",
+    "12": "Mount",
+    "13": "Unmount",
+    "14": "Open",
+    "2": "Read",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "Set Attributes",
+    "7": "Set Security",
+    "8": "Get Attributes",
+    "9": "Get Security",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "File System Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100100": "File System Activity: Unknown",
+    "100101": "File System Activity: Create",
+    "100102": "File System Activity: Read",
+    "100103": "File System Activity: Update",
+    "100104": "File System Activity: Delete",
+    "100105": "File System Activity: Rename",
+    "100106": "File System Activity: Set Attributes",
+    "100107": "File System Activity: Set Security",
+    "100108": "File System Activity: Get Attributes",
+    "100109": "File System Activity: Get Security",
+    "100110": "File System Activity: Encrypt",
+    "100111": "File System Activity: Decrypt",
+    "100112": "File System Activity: Mount",
+    "100113": "File System Activity: Unmount",
+    "100114": "File System Activity: Open",
+    "100199": "File System Activity: Other"
+   }
+  },
+  "1002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Load",
+    "2": "Unload",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Kernel Extension Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100200": "Kernel Extension Activity: Unknown",
+    "100201": "Kernel Extension Activity: Load",
+    "100202": "Kernel Extension Activity: Unload",
+    "100299": "Kernel Extension Activity: Other"
+   }
+  },
+  "1003": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Read",
+    "3": "Delete",
+    "4": "Invoke",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Kernel Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100300": "Kernel Activity: Unknown",
+    "100301": "Kernel Activity: Create",
+    "100302": "Kernel Activity: Read",
+    "100303": "Kernel Activity: Delete",
+    "100304": "Kernel Activity: Invoke",
+    "100399": "Kernel Activity: Other"
+   }
+  },
+  "1004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Allocate Page",
+    "2": "Modify Page",
+    "3": "Delete Page",
+    "4": "Buffer Overflow",
+    "5": "Disable DEP",
+    "6": "Enable DEP",
+    "7": "Read",
+    "8": "Write",
+    "9": "Map View",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Memory Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100400": "Memory Activity: Unknown",
+    "100401": "Memory Activity: Allocate Page",
+    "100402": "Memory Activity: Modify Page",
+    "100403": "Memory Activity: Delete Page",
+    "100404": "Memory Activity: Buffer Overflow",
+    "100405": "Memory Activity: Disable DEP",
+    "100406": "Memory Activity: Enable DEP",
+    "100407": "Memory Activity: Read",
+    "100408": "Memory Activity: Write",
+    "100409": "Memory Activity: Map View",
+    "100499": "Memory Activity: Other"
+   }
+  },
+  "1005": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Load",
+    "2": "Unload",
+    "3": "Invoke",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Module Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100500": "Module Activity: Unknown",
+    "100501": "Module Activity: Load",
+    "100502": "Module Activity: Unload",
+    "100503": "Module Activity: Invoke",
+    "100599": "Module Activity: Other"
+   }
+  },
+  "1006": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Delete",
+    "4": "Enable",
+    "5": "Disable",
+    "6": "Start",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Scheduled Job Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100600": "Scheduled Job Activity: Unknown",
+    "100601": "Scheduled Job Activity: Create",
+    "100602": "Scheduled Job Activity: Update",
+    "100603": "Scheduled Job Activity: Delete",
+    "100604": "Scheduled Job Activity: Enable",
+    "100605": "Scheduled Job Activity: Disable",
+    "100606": "Scheduled Job Activity: Start",
+    "100699": "Scheduled Job Activity: Other"
+   }
+  },
+  "1007": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Launch",
+    "2": "Terminate",
+    "3": "Open",
+    "4": "Inject",
+    "5": "Set User ID",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Process Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100700": "Process Activity: Unknown",
+    "100701": "Process Activity: Launch",
+    "100702": "Process Activity: Terminate",
+    "100703": "Process Activity: Open",
+    "100704": "Process Activity: Inject",
+    "100705": "Process Activity: Set User ID",
+    "100799": "Process Activity: Other"
+   }
+  },
+  "1008": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Clear",
+    "10": "Disable",
+    "2": "Delete",
+    "3": "Export",
+    "4": "Archive",
+    "5": "Rotate",
+    "6": "Start",
+    "7": "Stop",
+    "8": "Restart",
+    "9": "Enable",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Event Log Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100800": "Event Log Activity: Unknown",
+    "100801": "Event Log Activity: Clear",
+    "100802": "Event Log Activity: Delete",
+    "100803": "Event Log Activity: Export",
+    "100804": "Event Log Activity: Archive",
+    "100805": "Event Log Activity: Rotate",
+    "100806": "Event Log Activity: Start",
+    "100807": "Event Log Activity: Stop",
+    "100808": "Event Log Activity: Restart",
+    "100809": "Event Log Activity: Enable",
+    "100810": "Event Log Activity: Disable",
+    "100899": "Event Log Activity: Other"
+   }
+  },
+  "1009": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Execute",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Script Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "100900": "Script Activity: Unknown",
+    "100901": "Script Activity: Execute",
+    "100999": "Script Activity: Other"
+   }
+  },
+  "1010": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Connect",
+    "2": "Disconnect",
+    "3": "Enable",
+    "4": "Disable",
+    "5": "Eject",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Peripheral Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "101000": "Peripheral Activity: Unknown",
+    "101001": "Peripheral Activity: Connect",
+    "101002": "Peripheral Activity: Disconnect",
+    "101003": "Peripheral Activity: Enable",
+    "101004": "Peripheral Activity: Disable",
+    "101005": "Peripheral Activity: Eject",
+    "101099": "Peripheral Activity: Other"
+   }
+  },
+  "1011": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Power On",
+    "2": "Power Off",
+    "3": "Sleep",
+    "4": "Hibernate",
+    "5": "Reboot",
+    "6": "Wake",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Device Power State Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "101100": "Device Power State Activity: Unknown",
+    "101101": "Device Power State Activity: Power On",
+    "101102": "Device Power State Activity: Power Off",
+    "101103": "Device Power State Activity: Sleep",
+    "101104": "Device Power State Activity: Hibernate",
+    "101105": "Device Power State Activity: Reboot",
+    "101106": "Device Power State Activity: Wake",
+    "101199": "Device Power State Activity: Other"
+   }
+  },
+  "1012": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Read",
+    "2": "Write",
+    "3": "Clear",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Clipboard Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "101200": "Clipboard Activity: Unknown",
+    "101201": "Clipboard Activity: Read",
+    "101202": "Clipboard Activity: Write",
+    "101203": "Clipboard Activity: Clear",
+    "101299": "Clipboard Activity: Other"
+   }
+  },
+  "2001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "99": "Other"
+   },
+   "category_name": "Findings",
+   "class_name": "Security Finding",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "200100": "Security Finding: Unknown",
+    "200101": "Security Finding: Create",
+    "200102": "Security Finding: Update",
+    "200103": "Security Finding: Close",
+    "200199": "Security Finding: Other"
+   }
+  },
+  "2002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "99": "Other"
+   },
+   "category_name": "Findings",
+   "class_name": "Vulnerability Finding",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "New",
+    "2": "In Progress",
+    "3": "Suppressed",
+    "4": "Resolved",
+    "5": "Archived",
+    "6": "Deleted",
+    "99": "Other"
+   },
+   "type_name": {
+    "200200": "Vulnerability Finding: Unknown",
+    "200201": "Vulnerability Finding: Create",
+    "200202": "Vulnerability Finding: Update",
+    "200203": "Vulnerability Finding: Close",
+    "200299": "Vulnerability Finding: Other"
+   }
+  },
+  "2003": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "99": "Other"
+   },
+   "category_name": "Findings",
+   "class_name": "Compliance Finding",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "New",
+    "2": "In Progress",
+    "3": "Suppressed",
+    "4": "Resolved",
+    "5": "Archived",
+    "6": "Deleted",
+    "99": "Other"
+   },
+   "type_name": {
+    "200300": "Compliance Finding: Unknown",
+    "200301": "Compliance Finding: Create",
+    "200302": "Compliance Finding: Update",
+    "200303": "Compliance Finding: Close",
+    "200399": "Compliance Finding: Other"
+   }
+  },
+  "2004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "99": "Other"
+   },
+   "category_name": "Findings",
+   "class_name": "Detection Finding",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "New",
+    "2": "In Progress",
+    "3": "Suppressed",
+    "4": "Resolved",
+    "5": "Archived",
+    "6": "Deleted",
+    "99": "Other"
+   },
+   "type_name": {
+    "200400": "Detection Finding: Unknown",
+    "200401": "Detection Finding: Create",
+    "200402": "Detection Finding: Update",
+    "200403": "Detection Finding: Close",
+    "200499": "Detection Finding: Other"
+   }
+  },
+  "2005": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "99": "Other"
+   },
+   "category_name": "Findings",
+   "class_name": "Incident Finding",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "New",
+    "2": "In Progress",
+    "3": "On Hold",
+    "4": "Resolved",
+    "5": "Closed",
+    "99": "Other"
+   },
+   "type_name": {
+    "200500": "Incident Finding: Unknown",
+    "200501": "Incident Finding: Create",
+    "200502": "Incident Finding: Update",
+    "200503": "Incident Finding: Close",
+    "200599": "Incident Finding: Other"
+   }
+  },
+  "2006": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "4": "Suppressed",
+    "99": "Other"
+   },
+   "category_name": "Findings",
+   "class_name": "Data Security Finding",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "New",
+    "2": "In Progress",
+    "3": "Suppressed",
+    "4": "Resolved",
+    "5": "Archived",
+    "6": "Deleted",
+    "99": "Other"
+   },
+   "type_name": {
+    "200600": "Data Security Finding: Unknown",
+    "200601": "Data Security Finding: Create",
+    "200602": "Data Security Finding: Update",
+    "200603": "Data Security Finding: Close",
+    "200604": "Data Security Finding: Suppressed",
+    "200699": "Data Security Finding: Other"
+   }
+  },
+  "2007": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "99": "Other"
+   },
+   "category_name": "Findings",
+   "class_name": "Application Security Posture Finding",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "New",
+    "2": "In Progress",
+    "3": "Suppressed",
+    "4": "Resolved",
+    "5": "Archived",
+    "6": "Deleted",
+    "99": "Other"
+   },
+   "type_name": {
+    "200700": "Application Security Posture Finding: Unknown",
+    "200701": "Application Security Posture Finding: Create",
+    "200702": "Application Security Posture Finding: Update",
+    "200703": "Application Security Posture Finding: Close",
+    "200799": "Application Security Posture Finding: Other"
+   }
+  },
+  "2008": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Update",
+    "3": "Close",
+    "99": "Other"
+   },
+   "category_name": "Findings",
+   "class_name": "IAM Analysis Finding",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "New",
+    "2": "In Progress",
+    "3": "Suppressed",
+    "4": "Resolved",
+    "5": "Archived",
+    "6": "Deleted",
+    "99": "Other"
+   },
+   "type_name": {
+    "200800": "IAM Analysis Finding: Unknown",
+    "200801": "IAM Analysis Finding: Create",
+    "200802": "IAM Analysis Finding: Update",
+    "200803": "IAM Analysis Finding: Close",
+    "200899": "IAM Analysis Finding: Other"
+   }
+  },
+  "201001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Read",
+    "3": "Modify",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "Set Security",
+    "7": "Restore",
+    "8": "Import",
+    "9": "Export",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Registry Key Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "20100100": "Registry Key Activity: Unknown",
+    "20100101": "Registry Key Activity: Create",
+    "20100102": "Registry Key Activity: Read",
+    "20100103": "Registry Key Activity: Modify",
+    "20100104": "Registry Key Activity: Delete",
+    "20100105": "Registry Key Activity: Rename",
+    "20100106": "Registry Key Activity: Set Security",
+    "20100107": "Registry Key Activity: Restore",
+    "20100108": "Registry Key Activity: Import",
+    "20100109": "Registry Key Activity: Export",
+    "20100199": "Registry Key Activity: Other"
+   }
+  },
+  "201002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Get",
+    "2": "Set",
+    "3": "Modify",
+    "4": "Delete",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Registry Value Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "20100200": "Registry Value Activity: Unknown",
+    "20100201": "Registry Value Activity: Get",
+    "20100202": "Registry Value Activity: Set",
+    "20100203": "Registry Value Activity: Modify",
+    "20100204": "Registry Value Activity: Delete",
+    "20100299": "Registry Value Activity: Other"
+   }
+  },
+  "201003": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Access",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Windows Resource Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "20100300": "Windows Resource Activity: Unknown",
+    "20100301": "Windows Resource Activity: Access",
+    "20100399": "Windows Resource Activity: Other"
+   }
+  },
+  "201004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Reconfigure",
+    "3": "Start",
+    "4": "Stop",
+    "5": "Pause",
+    "6": "Continue",
+    "7": "Delete",
+    "99": "Other"
+   },
+   "category_name": "System Activity",
+   "class_name": "Windows Service Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "20100400": "Windows Service Activity: Unknown",
+    "20100401": "Windows Service Activity: Create",
+    "20100402": "Windows Service Activity: Reconfigure",
+    "20100403": "Windows Service Activity: Start",
+    "20100404": "Windows Service Activity: Stop",
+    "20100405": "Windows Service Activity: Pause",
+    "20100406": "Windows Service Activity: Continue",
+    "20100407": "Windows Service Activity: Delete",
+    "20100499": "Windows Service Activity: Other"
+   }
+  },
+  "205004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Registry Key Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "20500400": "Registry Key Query: Unknown",
+    "20500401": "Registry Key Query: Query",
+    "20500499": "Registry Key Query: Other"
+   }
+  },
+  "205005": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Registry Value Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "20500500": "Registry Value Query: Unknown",
+    "20500501": "Registry Value Query: Query",
+    "20500599": "Registry Value Query: Other"
+   }
+  },
+  "205019": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Prefetch Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "20501900": "Prefetch Query: Unknown",
+    "20501901": "Prefetch Query: Query",
+    "20501999": "Prefetch Query: Other"
+   }
+  },
+  "3001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "10": "MFA Factor Enable",
+    "11": "MFA Factor Disable",
+    "12": "Unlock",
+    "2": "Enable",
+    "3": "Password Change",
+    "4": "Password Reset",
+    "5": "Disable",
+    "6": "Delete",
+    "7": "Attach Policy",
+    "8": "Detach Policy",
+    "9": "Lock",
+    "99": "Other"
+   },
+   "category_name": "Identity & Access Management",
+   "class_name": "Account Change",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "300100": "Account Change: Unknown",
+    "300101": "Account Change: Create",
+    "300102": "Account Change: Enable",
+    "300103": "Account Change: Password Change",
+    "300104": "Account Change: Password Reset",
+    "300105": "Account Change: Disable",
+    "300106": "Account Change: Delete",
+    "300107": "Account Change: Attach Policy",
+    "300108": "Account Change: Detach Policy",
+    "300109": "Account Change: Lock",
+    "300110": "Account Change: MFA Factor Enable",
+    "300111": "Account Change: MFA Factor Disable",
+    "300112": "Account Change: Unlock",
+    "300199": "Account Change: Other"
+   }
+  },
+  "3002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Logon",
+    "2": "Logoff",
+    "3": "Authentication Ticket",
+    "4": "Service Ticket Request",
+    "5": "Service Ticket Renew",
+    "6": "Preauth",
+    "7": "Account Switch",
+    "99": "Other"
+   },
+   "category_name": "Identity & Access Management",
+   "class_name": "Authentication",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "300200": "Authentication: Unknown",
+    "300201": "Authentication: Logon",
+    "300202": "Authentication: Logoff",
+    "300203": "Authentication: Authentication Ticket",
+    "300204": "Authentication: Service Ticket Request",
+    "300205": "Authentication: Service Ticket Renew",
+    "300206": "Authentication: Preauth",
+    "300207": "Authentication: Account Switch",
+    "300299": "Authentication: Other"
+   }
+  },
+  "3003": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Assign Privileges",
+    "2": "Assign Groups",
+    "3": "Assign Roles",
+    "99": "Other"
+   },
+   "category_name": "Identity & Access Management",
+   "class_name": "Authorize Session",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "300300": "Authorize Session: Unknown",
+    "300301": "Authorize Session: Assign Privileges",
+    "300302": "Authorize Session: Assign Groups",
+    "300303": "Authorize Session: Assign Roles",
+    "300399": "Authorize Session: Other"
+   }
+  },
+  "3004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "10": "Activate",
+    "11": "Deactivate",
+    "12": "Suspend",
+    "13": "Resume",
+    "2": "Read",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Move",
+    "6": "Enroll",
+    "7": "Unenroll",
+    "8": "Enable",
+    "9": "Disable",
+    "99": "Other"
+   },
+   "category_name": "Identity & Access Management",
+   "class_name": "Entity Management",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "300400": "Entity Management: Unknown",
+    "300401": "Entity Management: Create",
+    "300402": "Entity Management: Read",
+    "300403": "Entity Management: Update",
+    "300404": "Entity Management: Delete",
+    "300405": "Entity Management: Move",
+    "300406": "Entity Management: Enroll",
+    "300407": "Entity Management: Unenroll",
+    "300408": "Entity Management: Enable",
+    "300409": "Entity Management: Disable",
+    "300410": "Entity Management: Activate",
+    "300411": "Entity Management: Deactivate",
+    "300412": "Entity Management: Suspend",
+    "300413": "Entity Management: Resume",
+    "300499": "Entity Management: Other"
+   }
+  },
+  "3005": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Assign Privileges",
+    "2": "Revoke Privileges",
+    "3": "Assign Role",
+    "4": "Remove Role",
+    "99": "Other"
+   },
+   "category_name": "Identity & Access Management",
+   "class_name": "User Access Management",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "300500": "User Access Management: Unknown",
+    "300501": "User Access Management: Assign Privileges",
+    "300502": "User Access Management: Revoke Privileges",
+    "300503": "User Access Management: Assign Role",
+    "300504": "User Access Management: Remove Role",
+    "300599": "User Access Management: Other"
+   }
+  },
+  "3006": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Assign Privileges",
+    "10": "Attach Policies",
+    "11": "Detach Policies",
+    "12": "Assign Roles",
+    "13": "Remove Roles",
+    "2": "Revoke Privileges",
+    "3": "Add User",
+    "4": "Remove User",
+    "5": "Delete",
+    "6": "Create",
+    "7": "Add Subgroup",
+    "8": "Remove Subgroup",
+    "9": "Update",
+    "99": "Other"
+   },
+   "category_name": "Identity & Access Management",
+   "class_name": "Group Management",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "300600": "Group Management: Unknown",
+    "300601": "Group Management: Assign Privileges",
+    "300602": "Group Management: Revoke Privileges",
+    "300603": "Group Management: Add User",
+    "300604": "Group Management: Remove User",
+    "300605": "Group Management: Delete",
+    "300606": "Group Management: Create",
+    "300607": "Group Management: Add Subgroup",
+    "300608": "Group Management: Remove Subgroup",
+    "300609": "Group Management: Update",
+    "300610": "Group Management: Attach Policies",
+    "300611": "Group Management: Detach Policies",
+    "300612": "Group Management: Assign Roles",
+    "300613": "Group Management: Remove Roles",
+    "300699": "Group Management: Other"
+   }
+  },
+  "3007": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "10": "Attach Policies",
+    "11": "Detach Policies",
+    "12": "Enable MFA Factors",
+    "13": "Disable MFA Factors",
+    "14": "Assign Privileges",
+    "15": "Remove Privileges",
+    "16": "Assign Roles",
+    "17": "Remove Roles",
+    "18": "Add Programmatic Credentials",
+    "19": "Remove Programmatic Credentials",
+    "2": "Update",
+    "3": "Delete",
+    "4": "Enable",
+    "5": "Disable",
+    "6": "Lock",
+    "7": "Unlock",
+    "8": "Password Change",
+    "9": "Password Reset",
+    "99": "Other"
+   },
+   "category_name": "Identity & Access Management",
+   "class_name": "User Management",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "300700": "User Management: Unknown",
+    "300701": "User Management: Create",
+    "300702": "User Management: Update",
+    "300703": "User Management: Delete",
+    "300704": "User Management: Enable",
+    "300705": "User Management: Disable",
+    "300706": "User Management: Lock",
+    "300707": "User Management: Unlock",
+    "300708": "User Management: Password Change",
+    "300709": "User Management: Password Reset",
+    "300710": "User Management: Attach Policies",
+    "300711": "User Management: Detach Policies",
+    "300712": "User Management: Enable MFA Factors",
+    "300713": "User Management: Disable MFA Factors",
+    "300714": "User Management: Assign Privileges",
+    "300715": "User Management: Remove Privileges",
+    "300716": "User Management: Assign Roles",
+    "300717": "User Management: Remove Roles",
+    "300718": "User Management: Add Programmatic Credentials",
+    "300719": "User Management: Remove Programmatic Credentials",
+    "300799": "User Management: Other"
+   }
+  },
+  "3008": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "10": "Add Programmatic Credentials",
+    "11": "Remove Programmatic Credentials",
+    "2": "Update",
+    "3": "Delete",
+    "4": "Assign Privileges",
+    "5": "Remove Privileges",
+    "6": "Assign Resources",
+    "7": "Remove Resources",
+    "8": "Attach Policies",
+    "9": "Detach Policies",
+    "99": "Other"
+   },
+   "category_name": "Identity & Access Management",
+   "class_name": "Role Management",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "300800": "Role Management: Unknown",
+    "300801": "Role Management: Create",
+    "300802": "Role Management: Update",
+    "300803": "Role Management: Delete",
+    "300804": "Role Management: Assign Privileges",
+    "300805": "Role Management: Remove Privileges",
+    "300806": "Role Management: Assign Resources",
+    "300807": "Role Management: Remove Resources",
+    "300808": "Role Management: Attach Policies",
+    "300809": "Role Management: Detach Policies",
+    "300810": "Role Management: Add Programmatic Credentials",
+    "300811": "Role Management: Remove Programmatic Credentials",
+    "300899": "Role Management: Other"
+   }
+  },
+  "4001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Open",
+    "2": "Close",
+    "3": "Reset",
+    "4": "Fail",
+    "5": "Refuse",
+    "6": "Traffic",
+    "7": "Listen",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "Network Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400100": "Network Activity: Unknown",
+    "400101": "Network Activity: Open",
+    "400102": "Network Activity: Close",
+    "400103": "Network Activity: Reset",
+    "400104": "Network Activity: Fail",
+    "400105": "Network Activity: Refuse",
+    "400106": "Network Activity: Traffic",
+    "400107": "Network Activity: Listen",
+    "400199": "Network Activity: Other"
+   }
+  },
+  "4002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Connect",
+    "10": "ACL",
+    "11": "Baseline Control",
+    "12": "Bind",
+    "13": "Check In",
+    "14": "Check Out",
+    "15": "Copy",
+    "16": "Label",
+    "17": "Link",
+    "18": "Lock",
+    "19": "Merge",
+    "2": "Delete",
+    "20": "Make Activity",
+    "21": "Make Calendar",
+    "22": "Make Collection",
+    "23": "Make Redirect Reference",
+    "24": "Make Workspace",
+    "25": "Move",
+    "26": "Order Patch",
+    "27": "PRI",
+    "28": "Property Find",
+    "29": "Property Patch",
+    "3": "Get",
+    "30": "Query",
+    "31": "Rebind",
+    "32": "Report",
+    "33": "Search",
+    "34": "Unbind",
+    "35": "Un-Check Out",
+    "36": "Unlink",
+    "37": "Unlock",
+    "38": "Update",
+    "39": "Update Redirect Reference",
+    "4": "Head",
+    "40": "Version Control",
+    "5": "Options",
+    "6": "Post",
+    "7": "Put",
+    "8": "Trace",
+    "9": "Patch",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "HTTP Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400200": "HTTP Activity: Unknown",
+    "400201": "HTTP Activity: Connect",
+    "400202": "HTTP Activity: Delete",
+    "400203": "HTTP Activity: Get",
+    "400204": "HTTP Activity: Head",
+    "400205": "HTTP Activity: Options",
+    "400206": "HTTP Activity: Post",
+    "400207": "HTTP Activity: Put",
+    "400208": "HTTP Activity: Trace",
+    "400209": "HTTP Activity: Patch",
+    "400210": "HTTP Activity: ACL",
+    "400211": "HTTP Activity: Baseline Control",
+    "400212": "HTTP Activity: Bind",
+    "400213": "HTTP Activity: Check In",
+    "400214": "HTTP Activity: Check Out",
+    "400215": "HTTP Activity: Copy",
+    "400216": "HTTP Activity: Label",
+    "400217": "HTTP Activity: Link",
+    "400218": "HTTP Activity: Lock",
+    "400219": "HTTP Activity: Merge",
+    "400220": "HTTP Activity: Make Activity",
+    "400221": "HTTP Activity: Make Calendar",
+    "400222": "HTTP Activity: Make Collection",
+    "400223": "HTTP Activity: Make Redirect Reference",
+    "400224": "HTTP Activity: Make Workspace",
+    "400225": "HTTP Activity: Move",
+    "400226": "HTTP Activity: Order Patch",
+    "400227": "HTTP Activity: PRI",
+    "400228": "HTTP Activity: Property Find",
+    "400229": "HTTP Activity: Property Patch",
+    "400230": "HTTP Activity: Query",
+    "400231": "HTTP Activity: Rebind",
+    "400232": "HTTP Activity: Report",
+    "400233": "HTTP Activity: Search",
+    "400234": "HTTP Activity: Unbind",
+    "400235": "HTTP Activity: Un-Check Out",
+    "400236": "HTTP Activity: Unlink",
+    "400237": "HTTP Activity: Unlock",
+    "400238": "HTTP Activity: Update",
+    "400239": "HTTP Activity: Update Redirect Reference",
+    "400240": "HTTP Activity: Version Control",
+    "400299": "HTTP Activity: Other"
+   }
+  },
+  "4003": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "2": "Response",
+    "6": "Traffic",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "DNS Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400300": "DNS Activity: Unknown",
+    "400301": "DNS Activity: Query",
+    "400302": "DNS Activity: Response",
+    "400306": "DNS Activity: Traffic",
+    "400399": "DNS Activity: Other"
+   }
+  },
+  "4004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Discover",
+    "2": "Offer",
+    "3": "Request",
+    "4": "Decline",
+    "5": "Ack",
+    "6": "Nak",
+    "7": "Release",
+    "8": "Inform",
+    "9": "Expire",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "DHCP Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400400": "DHCP Activity: Unknown",
+    "400401": "DHCP Activity: Discover",
+    "400402": "DHCP Activity: Offer",
+    "400403": "DHCP Activity: Request",
+    "400404": "DHCP Activity: Decline",
+    "400405": "DHCP Activity: Ack",
+    "400406": "DHCP Activity: Nak",
+    "400407": "DHCP Activity: Release",
+    "400408": "DHCP Activity: Inform",
+    "400409": "DHCP Activity: Expire",
+    "400499": "DHCP Activity: Other"
+   }
+  },
+  "4005": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Initial Request",
+    "2": "Initial Response",
+    "3": "Connect Request",
+    "4": "Connect Response",
+    "5": "TLS Handshake",
+    "6": "Traffic",
+    "7": "Disconnect",
+    "8": "Reconnect",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "RDP Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400500": "RDP Activity: Unknown",
+    "400501": "RDP Activity: Initial Request",
+    "400502": "RDP Activity: Initial Response",
+    "400503": "RDP Activity: Connect Request",
+    "400504": "RDP Activity: Connect Response",
+    "400505": "RDP Activity: TLS Handshake",
+    "400506": "RDP Activity: Traffic",
+    "400507": "RDP Activity: Disconnect",
+    "400508": "RDP Activity: Reconnect",
+    "400599": "RDP Activity: Other"
+   }
+  },
+  "4006": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "File Supersede",
+    "2": "File Open",
+    "3": "File Create",
+    "4": "File Open If",
+    "5": "File Overwrite",
+    "6": "File Overwrite If",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "SMB Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400600": "SMB Activity: Unknown",
+    "400601": "SMB Activity: File Supersede",
+    "400602": "SMB Activity: File Open",
+    "400603": "SMB Activity: File Create",
+    "400604": "SMB Activity: File Open If",
+    "400605": "SMB Activity: File Overwrite",
+    "400606": "SMB Activity: File Overwrite If",
+    "400699": "SMB Activity: Other"
+   }
+  },
+  "4007": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Open",
+    "2": "Close",
+    "3": "Reset",
+    "4": "Fail",
+    "5": "Refuse",
+    "6": "Traffic",
+    "7": "Listen",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "SSH Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400700": "SSH Activity: Unknown",
+    "400701": "SSH Activity: Open",
+    "400702": "SSH Activity: Close",
+    "400703": "SSH Activity: Reset",
+    "400704": "SSH Activity: Fail",
+    "400705": "SSH Activity: Refuse",
+    "400706": "SSH Activity: Traffic",
+    "400707": "SSH Activity: Listen",
+    "400799": "SSH Activity: Other"
+   }
+  },
+  "4008": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Put",
+    "2": "Get",
+    "3": "Poll",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "List",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "FTP Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400800": "FTP Activity: Unknown",
+    "400801": "FTP Activity: Put",
+    "400802": "FTP Activity: Get",
+    "400803": "FTP Activity: Poll",
+    "400804": "FTP Activity: Delete",
+    "400805": "FTP Activity: Rename",
+    "400806": "FTP Activity: List",
+    "400899": "FTP Activity: Other"
+   }
+  },
+  "4009": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Send",
+    "2": "Receive",
+    "3": "Scan",
+    "4": "Trace",
+    "5": "MTA Relay",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "Email Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "400900": "Email Activity: Unknown",
+    "400901": "Email Activity: Send",
+    "400902": "Email Activity: Receive",
+    "400903": "Email Activity: Scan",
+    "400904": "Email Activity: Trace",
+    "400905": "Email Activity: MTA Relay",
+    "400999": "Email Activity: Other"
+   }
+  },
+  "4010": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Upload",
+    "10": "Lock",
+    "11": "Unlock",
+    "12": "Share",
+    "13": "Unshare",
+    "14": "Open",
+    "15": "Sync",
+    "16": "Unsync",
+    "2": "Download",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "Copy",
+    "7": "Move",
+    "8": "Restore",
+    "9": "Preview",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "Network File Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "401000": "Network File Activity: Unknown",
+    "401001": "Network File Activity: Upload",
+    "401002": "Network File Activity: Download",
+    "401003": "Network File Activity: Update",
+    "401004": "Network File Activity: Delete",
+    "401005": "Network File Activity: Rename",
+    "401006": "Network File Activity: Copy",
+    "401007": "Network File Activity: Move",
+    "401008": "Network File Activity: Restore",
+    "401009": "Network File Activity: Preview",
+    "401010": "Network File Activity: Lock",
+    "401011": "Network File Activity: Unlock",
+    "401012": "Network File Activity: Share",
+    "401013": "Network File Activity: Unshare",
+    "401014": "Network File Activity: Open",
+    "401015": "Network File Activity: Sync",
+    "401016": "Network File Activity: Unsync",
+    "401099": "Network File Activity: Other"
+   }
+  },
+  "4011": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Send",
+    "2": "Receive",
+    "3": "Scan",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "Email File Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "401100": "Email File Activity: Unknown",
+    "401101": "Email File Activity: Send",
+    "401102": "Email File Activity: Receive",
+    "401103": "Email File Activity: Scan",
+    "401199": "Email File Activity: Other"
+   }
+  },
+  "4012": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Send",
+    "2": "Receive",
+    "3": "Scan",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "Email URL Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "401200": "Email URL Activity: Unknown",
+    "401201": "Email URL Activity: Send",
+    "401202": "Email URL Activity: Receive",
+    "401203": "Email URL Activity: Scan",
+    "401299": "Email URL Activity: Other"
+   }
+  },
+  "4013": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Symmetric Active Exchange",
+    "2": "Symmetric Passive Response",
+    "3": "Client Synchronization",
+    "4": "Server Response",
+    "5": "Broadcast",
+    "6": "Control",
+    "7": "Private Use Case",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "NTP Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "401300": "NTP Activity: Unknown",
+    "401301": "NTP Activity: Symmetric Active Exchange",
+    "401302": "NTP Activity: Symmetric Passive Response",
+    "401303": "NTP Activity: Client Synchronization",
+    "401304": "NTP Activity: Server Response",
+    "401305": "NTP Activity: Broadcast",
+    "401306": "NTP Activity: Control",
+    "401307": "NTP Activity: Private Use Case",
+    "401399": "NTP Activity: Other"
+   }
+  },
+  "4014": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Open",
+    "2": "Close",
+    "3": "Renew",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "Tunnel Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "401400": "Tunnel Activity: Unknown",
+    "401401": "Tunnel Activity: Open",
+    "401402": "Tunnel Activity: Close",
+    "401403": "Tunnel Activity: Renew",
+    "401499": "Tunnel Activity: Other"
+   }
+  },
+  "4015": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Transfer Request",
+    "2": "Transfer Response",
+    "3": "Notify",
+    "4": "Transfer",
+    "99": "Other"
+   },
+   "category_name": "Network Activity",
+   "class_name": "DNS Zone Transfer Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "401500": "DNS Zone Transfer Activity: Unknown",
+    "401501": "DNS Zone Transfer Activity: Transfer Request",
+    "401502": "DNS Zone Transfer Activity: Transfer Response",
+    "401503": "DNS Zone Transfer Activity: Notify",
+    "401504": "DNS Zone Transfer Activity: Transfer",
+    "401599": "DNS Zone Transfer Activity: Other"
+   }
+  },
+  "5001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Log",
+    "2": "Collect",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Device Inventory Info",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "500100": "Device Inventory Info: Unknown",
+    "500101": "Device Inventory Info: Log",
+    "500102": "Device Inventory Info: Collect",
+    "500199": "Device Inventory Info: Other"
+   }
+  },
+  "5002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Log",
+    "2": "Collect",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Device Config State",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "500200": "Device Config State: Unknown",
+    "500201": "Device Config State: Log",
+    "500202": "Device Config State: Collect",
+    "500299": "Device Config State: Other"
+   }
+  },
+  "5003": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Log",
+    "2": "Collect",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "User Inventory Info",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "500300": "User Inventory Info: Unknown",
+    "500301": "User Inventory Info: Log",
+    "500302": "User Inventory Info: Collect",
+    "500399": "User Inventory Info: Other"
+   }
+  },
+  "5004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Log",
+    "2": "Collect",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Operating System Patch State",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "500400": "Operating System Patch State: Unknown",
+    "500401": "Operating System Patch State: Log",
+    "500402": "Operating System Patch State: Collect",
+    "500499": "Operating System Patch State: Other"
+   }
+  },
+  "5006": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Kernel Object Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "500600": "Kernel Object Query: Unknown",
+    "500601": "Kernel Object Query: Query",
+    "500699": "Kernel Object Query: Other"
+   }
+  },
+  "5007": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "File Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "500700": "File Query: Unknown",
+    "500701": "File Query: Query",
+    "500799": "File Query: Other"
+   }
+  },
+  "5008": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Folder Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "500800": "Folder Query: Unknown",
+    "500801": "Folder Query: Query",
+    "500899": "Folder Query: Other"
+   }
+  },
+  "5009": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Admin Group Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "500900": "Admin Group Query: Unknown",
+    "500901": "Admin Group Query: Query",
+    "500999": "Admin Group Query: Other"
+   }
+  },
+  "5010": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Job Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501000": "Job Query: Unknown",
+    "501001": "Job Query: Query",
+    "501099": "Job Query: Other"
+   }
+  },
+  "5011": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Module Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501100": "Module Query: Unknown",
+    "501101": "Module Query: Query",
+    "501199": "Module Query: Other"
+   }
+  },
+  "5012": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Network Connection Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501200": "Network Connection Query: Unknown",
+    "501201": "Network Connection Query: Query",
+    "501299": "Network Connection Query: Other"
+   }
+  },
+  "5013": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Networks Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501300": "Networks Query: Unknown",
+    "501301": "Networks Query: Query",
+    "501399": "Networks Query: Other"
+   }
+  },
+  "5014": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Peripheral Device Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501400": "Peripheral Device Query: Unknown",
+    "501401": "Peripheral Device Query: Query",
+    "501499": "Peripheral Device Query: Other"
+   }
+  },
+  "5015": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Process Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501500": "Process Query: Unknown",
+    "501501": "Process Query: Query",
+    "501599": "Process Query: Other"
+   }
+  },
+  "5016": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Service Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501600": "Service Query: Unknown",
+    "501601": "Service Query: Query",
+    "501699": "Service Query: Other"
+   }
+  },
+  "5017": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "User Session Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501700": "User Session Query: Unknown",
+    "501701": "User Session Query: Query",
+    "501799": "User Session Query: Other"
+   }
+  },
+  "5018": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "User Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501800": "User Query: Unknown",
+    "501801": "User Query: Query",
+    "501899": "User Query: Other"
+   }
+  },
+  "5019": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Log",
+    "2": "Collect",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Device Config State Change",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "501900": "Device Config State Change: Unknown",
+    "501901": "Device Config State Change: Log",
+    "501902": "Device Config State Change: Collect",
+    "501999": "Device Config State Change: Other"
+   }
+  },
+  "5020": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Log",
+    "2": "Collect",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Software Inventory Info",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "502000": "Software Inventory Info: Unknown",
+    "502001": "Software Inventory Info: Log",
+    "502002": "Software Inventory Info: Collect",
+    "502099": "Software Inventory Info: Other"
+   }
+  },
+  "5021": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Log",
+    "2": "Collect",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "OSINT Inventory Info",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "502100": "OSINT Inventory Info: Unknown",
+    "502101": "OSINT Inventory Info: Log",
+    "502102": "OSINT Inventory Info: Collect",
+    "502199": "OSINT Inventory Info: Other"
+   }
+  },
+  "5022": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Startup Item Query",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "502200": "Startup Item Query: Unknown",
+    "502201": "Startup Item Query: Query",
+    "502299": "Startup Item Query: Other"
+   }
+  },
+  "5023": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Log",
+    "2": "Collect",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Cloud Resources Inventory Info",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "502300": "Cloud Resources Inventory Info: Unknown",
+    "502301": "Cloud Resources Inventory Info: Log",
+    "502302": "Cloud Resources Inventory Info: Collect",
+    "502399": "Cloud Resources Inventory Info: Other"
+   }
+  },
+  "5040": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Query",
+    "99": "Other"
+   },
+   "category_name": "Discovery",
+   "class_name": "Live Evidence Info",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "504000": "Live Evidence Info: Unknown",
+    "504001": "Live Evidence Info: Query",
+    "504099": "Live Evidence Info: Other"
+   }
+  },
+  "6001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Read",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Search",
+    "6": "Import",
+    "7": "Export",
+    "8": "Share",
+    "99": "Other"
+   },
+   "category_name": "Application Activity",
+   "class_name": "Web Resources Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "600100": "Web Resources Activity: Unknown",
+    "600101": "Web Resources Activity: Create",
+    "600102": "Web Resources Activity: Read",
+    "600103": "Web Resources Activity: Update",
+    "600104": "Web Resources Activity: Delete",
+    "600105": "Web Resources Activity: Search",
+    "600106": "Web Resources Activity: Import",
+    "600107": "Web Resources Activity: Export",
+    "600108": "Web Resources Activity: Share",
+    "600199": "Web Resources Activity: Other"
+   }
+  },
+  "6002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Install",
+    "2": "Remove",
+    "3": "Start",
+    "4": "Stop",
+    "5": "Restart",
+    "6": "Enable",
+    "7": "Disable",
+    "8": "Update",
+    "99": "Other"
+   },
+   "category_name": "Application Activity",
+   "class_name": "Application Lifecycle",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "600200": "Application Lifecycle: Unknown",
+    "600201": "Application Lifecycle: Install",
+    "600202": "Application Lifecycle: Remove",
+    "600203": "Application Lifecycle: Start",
+    "600204": "Application Lifecycle: Stop",
+    "600205": "Application Lifecycle: Restart",
+    "600206": "Application Lifecycle: Enable",
+    "600207": "Application Lifecycle: Disable",
+    "600208": "Application Lifecycle: Update",
+    "600299": "Application Lifecycle: Other"
+   }
+  },
+  "6003": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Create",
+    "2": "Read",
+    "3": "Update",
+    "4": "Delete",
+    "5": "List",
+    "99": "Other"
+   },
+   "category_name": "Application Activity",
+   "class_name": "API Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "600300": "API Activity: Unknown",
+    "600301": "API Activity: Create",
+    "600302": "API Activity: Read",
+    "600303": "API Activity: Update",
+    "600304": "API Activity: Delete",
+    "600305": "API Activity: List",
+    "600399": "API Activity: Other"
+   }
+  },
+  "6004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Access Grant",
+    "2": "Access Deny",
+    "3": "Access Revoke",
+    "4": "Access Error",
+    "99": "Other"
+   },
+   "category_name": "Application Activity",
+   "class_name": "Web Resource Access Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "600400": "Web Resource Access Activity: Unknown",
+    "600401": "Web Resource Access Activity: Access Grant",
+    "600402": "Web Resource Access Activity: Access Deny",
+    "600403": "Web Resource Access Activity: Access Revoke",
+    "600404": "Web Resource Access Activity: Access Error",
+    "600499": "Web Resource Access Activity: Other"
+   }
+  },
+  "6005": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Read",
+    "10": "Decrypt",
+    "2": "Update",
+    "3": "Connect",
+    "4": "Query",
+    "5": "Write",
+    "6": "Create",
+    "7": "Delete",
+    "8": "List",
+    "9": "Encrypt",
+    "99": "Other"
+   },
+   "category_name": "Application Activity",
+   "class_name": "Datastore Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "600500": "Datastore Activity: Unknown",
+    "600501": "Datastore Activity: Read",
+    "600502": "Datastore Activity: Update",
+    "600503": "Datastore Activity: Connect",
+    "600504": "Datastore Activity: Query",
+    "600505": "Datastore Activity: Write",
+    "600506": "Datastore Activity: Create",
+    "600507": "Datastore Activity: Delete",
+    "600508": "Datastore Activity: List",
+    "600509": "Datastore Activity: Encrypt",
+    "600510": "Datastore Activity: Decrypt",
+    "600599": "Datastore Activity: Other"
+   }
+  },
+  "6006": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Upload",
+    "10": "Lock",
+    "11": "Unlock",
+    "12": "Share",
+    "13": "Unshare",
+    "14": "Open",
+    "15": "Sync",
+    "16": "Unsync",
+    "17": "Access Check",
+    "2": "Download",
+    "3": "Update",
+    "4": "Delete",
+    "5": "Rename",
+    "6": "Copy",
+    "7": "Move",
+    "8": "Restore",
+    "9": "Preview",
+    "99": "Other"
+   },
+   "category_name": "Application Activity",
+   "class_name": "File Hosting Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "600600": "File Hosting Activity: Unknown",
+    "600601": "File Hosting Activity: Upload",
+    "600602": "File Hosting Activity: Download",
+    "600603": "File Hosting Activity: Update",
+    "600604": "File Hosting Activity: Delete",
+    "600605": "File Hosting Activity: Rename",
+    "600606": "File Hosting Activity: Copy",
+    "600607": "File Hosting Activity: Move",
+    "600608": "File Hosting Activity: Restore",
+    "600609": "File Hosting Activity: Preview",
+    "600610": "File Hosting Activity: Lock",
+    "600611": "File Hosting Activity: Unlock",
+    "600612": "File Hosting Activity: Share",
+    "600613": "File Hosting Activity: Unshare",
+    "600614": "File Hosting Activity: Open",
+    "600615": "File Hosting Activity: Sync",
+    "600616": "File Hosting Activity: Unsync",
+    "600617": "File Hosting Activity: Access Check",
+    "600699": "File Hosting Activity: Other"
+   }
+  },
+  "6007": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Started",
+    "10": "Delayed",
+    "2": "Completed",
+    "3": "Cancelled",
+    "4": "Duration Violation",
+    "5": "Pause Violation",
+    "6": "Error",
+    "7": "Paused",
+    "8": "Resumed",
+    "9": "Restarted",
+    "99": "Other"
+   },
+   "category_name": "Application Activity",
+   "class_name": "Scan Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "600700": "Scan Activity: Unknown",
+    "600701": "Scan Activity: Started",
+    "600702": "Scan Activity: Completed",
+    "600703": "Scan Activity: Cancelled",
+    "600704": "Scan Activity: Duration Violation",
+    "600705": "Scan Activity: Pause Violation",
+    "600706": "Scan Activity: Error",
+    "600707": "Scan Activity: Paused",
+    "600708": "Scan Activity: Resumed",
+    "600709": "Scan Activity: Restarted",
+    "600710": "Scan Activity: Delayed",
+    "600799": "Scan Activity: Other"
+   }
+  },
+  "6008": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "General Error",
+    "2": "Translation Error",
+    "99": "Other"
+   },
+   "category_name": "Application Activity",
+   "class_name": "Application Error",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "600800": "Application Error: Unknown",
+    "600801": "Application Error: General Error",
+    "600802": "Application Error: Translation Error",
+    "600899": "Application Error: Other"
+   }
+  },
+  "7001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Isolate",
+    "2": "Evict",
+    "3": "Restore",
+    "4": "Harden",
+    "5": "Detect",
+    "6": "Deceive",
+    "99": "Other"
+   },
+   "category_name": "Remediation",
+   "class_name": "Remediation Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "3": "Does Not Exist",
+    "4": "Partial",
+    "5": "Unsupported",
+    "6": "Error",
+    "99": "Other"
+   },
+   "type_name": {
+    "700100": "Remediation Activity: Unknown",
+    "700101": "Remediation Activity: Isolate",
+    "700102": "Remediation Activity: Evict",
+    "700103": "Remediation Activity: Restore",
+    "700104": "Remediation Activity: Harden",
+    "700105": "Remediation Activity: Detect",
+    "700106": "Remediation Activity: Deceive",
+    "700199": "Remediation Activity: Other"
+   }
+  },
+  "7002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Isolate",
+    "2": "Evict",
+    "3": "Restore",
+    "4": "Harden",
+    "5": "Detect",
+    "6": "Deceive",
+    "99": "Other"
+   },
+   "category_name": "Remediation",
+   "class_name": "File Remediation Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "3": "Does Not Exist",
+    "4": "Partial",
+    "5": "Unsupported",
+    "6": "Error",
+    "99": "Other"
+   },
+   "type_name": {
+    "700200": "File Remediation Activity: Unknown",
+    "700201": "File Remediation Activity: Isolate",
+    "700202": "File Remediation Activity: Evict",
+    "700203": "File Remediation Activity: Restore",
+    "700204": "File Remediation Activity: Harden",
+    "700205": "File Remediation Activity: Detect",
+    "700206": "File Remediation Activity: Deceive",
+    "700299": "File Remediation Activity: Other"
+   }
+  },
+  "7003": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Isolate",
+    "2": "Evict",
+    "3": "Restore",
+    "4": "Harden",
+    "5": "Detect",
+    "6": "Deceive",
+    "99": "Other"
+   },
+   "category_name": "Remediation",
+   "class_name": "Process Remediation Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "3": "Does Not Exist",
+    "4": "Partial",
+    "5": "Unsupported",
+    "6": "Error",
+    "99": "Other"
+   },
+   "type_name": {
+    "700300": "Process Remediation Activity: Unknown",
+    "700301": "Process Remediation Activity: Isolate",
+    "700302": "Process Remediation Activity: Evict",
+    "700303": "Process Remediation Activity: Restore",
+    "700304": "Process Remediation Activity: Harden",
+    "700305": "Process Remediation Activity: Detect",
+    "700306": "Process Remediation Activity: Deceive",
+    "700399": "Process Remediation Activity: Other"
+   }
+  },
+  "7004": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Isolate",
+    "2": "Evict",
+    "3": "Restore",
+    "4": "Harden",
+    "5": "Detect",
+    "6": "Deceive",
+    "99": "Other"
+   },
+   "category_name": "Remediation",
+   "class_name": "Network Remediation Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "3": "Does Not Exist",
+    "4": "Partial",
+    "5": "Unsupported",
+    "6": "Error",
+    "99": "Other"
+   },
+   "type_name": {
+    "700400": "Network Remediation Activity: Unknown",
+    "700401": "Network Remediation Activity: Isolate",
+    "700402": "Network Remediation Activity: Evict",
+    "700403": "Network Remediation Activity: Restore",
+    "700404": "Network Remediation Activity: Harden",
+    "700405": "Network Remediation Activity: Detect",
+    "700406": "Network Remediation Activity: Deceive",
+    "700499": "Network Remediation Activity: Other"
+   }
+  },
+  "8001": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Capture",
+    "2": "Record",
+    "99": "Other"
+   },
+   "category_name": "Unmanned Systems",
+   "class_name": "Drone Flights Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Undeclared",
+    "2": "Ground",
+    "3": "Airborne",
+    "4": "Emergency",
+    "5": "Remote ID System Failure",
+    "6": "Reserved",
+    "99": "Other"
+   },
+   "type_name": {
+    "800100": "Drone Flights Activity: Unknown",
+    "800101": "Drone Flights Activity: Capture",
+    "800102": "Drone Flights Activity: Record",
+    "800199": "Drone Flights Activity: Other"
+   }
+  },
+  "8002": {
+   "activity_name": {
+    "0": "Unknown",
+    "1": "Capture",
+    "2": "Record",
+    "99": "Other"
+   },
+   "category_name": "Unmanned Systems",
+   "class_name": "Airborne Broadcast Activity",
+   "severity": {
+    "0": "Unknown",
+    "1": "Informational",
+    "2": "Low",
+    "3": "Medium",
+    "4": "High",
+    "5": "Critical",
+    "6": "Fatal",
+    "99": "Other"
+   },
+   "status": {
+    "0": "Unknown",
+    "1": "Success",
+    "2": "Failure",
+    "99": "Other"
+   },
+   "type_name": {
+    "800200": "Airborne Broadcast Activity: Unknown",
+    "800201": "Airborne Broadcast Activity: Capture",
+    "800202": "Airborne Broadcast Activity: Record",
+    "800299": "Airborne Broadcast Activity: Other"
+   }
+  }
+ },
+ "export_sha256": "f991e01fcfd7d6ca73b4b8e31ba23abc7813bf749b277592c80aeeef83225f4d",
+ "ocsf_version": "1.10.0",
+ "source": "https://schema.ocsf.io/1.10.0/export/schema?extensions=win&profiles=host"
+}
