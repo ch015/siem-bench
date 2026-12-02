@@ -1,3 +1,3 @@
-"""siem-bench: OCSF normalization benchmark (v0.1)."""
+"""siem-bench: Windows logs to OCSF, Sigma detection impact, and the OCSF normalization benchmark."""
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

@@ -34,6 +34,17 @@ Source repository: https://github.com/ocsf/ocsf-schema (release tag 1.10,
 commit 2d209039d9c476ab76e83fb58b6f99374d40a994).
 License: Apache License 2.0, see third_party/LICENSES/Apache-2.0.txt.
 
+OCSF JSON Schemas (included, v0.3)
+Files: src/siem_bench/data/ocsf-jsonschema-1.10.0/*.json
+
+Draft-07 JSON Schemas for the OCSF 1.10.0 event classes the converter
+emits, downloaded from the OCSF schema server
+  https://schema.ocsf.io/schema/1.10.0/classes/<class>?profiles=host&extensions=win
+by scripts/vendor_ocsf_jsonschema.py and re-serialized (sorted keys, no
+whitespace); URLs, retrieval date and SHA-256 of each response are in
+manifest.json in the same folder. Same upstream and license as above
+(Apache License 2.0).
+
 ------------------------------------------------------------------------
 2. Datasets (NOT included; downloaded by `siem-bench fetch`)
 ------------------------------------------------------------------------
@@ -44,6 +55,20 @@ OTRF Security-Datasets, https://github.com/OTRF/Security-Datasets
   file was GPL-3.0 until 2021-08-02. siem-bench therefore does not
   redistribute OTRF records or records derived from their values. Files are
   downloaded to data/ (git-ignored) and verified by SHA-256.
+
+EVTX-ATTACK-SAMPLES, https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+  Pinned commit 4ceed2f4706daf601c212a8f91c113dd85349a2c. GPL-3.0
+  (LICENSE.GPL). Used only for the v0.3 real-use runs: the .evtx files are
+  downloaded by `siem-bench fetch --registry specs/datasets/evtx-attack-samples.yaml`
+  to data/ (git-ignored) and verified by SHA-256; neither the files nor
+  records converted from them are committed. Documentation quotes counts
+  and field names only.
+
+Splunk attack_data, https://github.com/splunk/attack_data
+  Pinned commit 282ddc739c551822584515f10fc7849d1f736bba. Apache-2.0.
+  Windows event datasets (Git LFS objects) listed in
+  specs/datasets/splunk-attack-data.yaml are downloaded by `siem-bench fetch`
+  and verified against the SHA-256 of their LFS pointers. Not committed.
 
 SigmaHQ rules, https://github.com/SigmaHQ/sigma
   Release r2026-07-01, commit 552f3fee420ef232a8e5790c4fae591847e32347.
@@ -58,7 +83,10 @@ SigmaHQ rules, https://github.com/SigmaHQ/sigma
 ------------------------------------------------------------------------
 pySigma (LGPL-2.1), pySigma-pipeline-sysmon and pySigma-pipeline-windows
 (LGPL-2.1-only), pySigma-pipeline-ocsf (MIT; installed from commit
-3a84aec8723431341ab4d6f082e4fade33289960), and, in the dev group only,
+3a84aec8723431341ab4d6f082e4fade33289960), evtx 0.15.0 (Python bindings of
+the Rust evtx crate; MIT OR Apache-2.0), jsonschema 4.26.0 with attrs,
+referencing, rpds-py and jsonschema-specifications (all MIT), PyYAML (MIT),
+and, in the dev group only,
 pySigma-backend-sqlite (LGPL-3.0-only) and the anthropic SDK (Apache-2.0;
 also the optional `llm` extra). siem-bench
 uses them as unmodified, separately installed libraries.
@@ -71,8 +99,12 @@ for this project. They imitate the field layout of OTRF records but contain
 no values copied from any dataset. Host names use the reserved example.test
 domain and addresses come from documentation ranges (RFC 5737, RFC 3849).
 
-examples/sigma/*.yml are synthetic Sigma-format rules written for this
-project (not SigmaHQ rules).
+examples/sigma/*.yml and tests/fixtures/v03-rules/ are synthetic
+Sigma-format rules written for this project (not SigmaHQ rules).
+
+examples/logs/* are synthetic Windows events written by
+scripts/make_synthetic_windows_logs.py (host WS01.example.test, user alice,
+documentation address ranges). They are not real logs.
 
 examples/llm/*.jsonl are synthetic "recorded LLM responses" produced by
 scripts/make_mock_llm_fixtures.py from the rule-ref mapping with labelled

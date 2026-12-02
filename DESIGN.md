@@ -1,7 +1,7 @@
 # siem-bench 설계 문서 (DESIGN.md)
 
-- 상태: **r7, v0.2 구현됨(구현 검토 반영)**. 독립 검토를 반영한 개정판(r2), 미확인 항목 보강(r3), v0.1 구현(r4), v0.1 구현 검토 반영(r5)에 이어 v0.2(Sigma 탐지 영향)와 v0.3의 LLM 매퍼 기반(공급자 인터페이스, 오프라인 재생, opt-in 실호출)을 구현했고(r6), v0.2 구현 검토를 반영해 Δ_schema를 나누고 비용 상한을 보강했다(r7). v0.1은 **§16**, v0.2는 **§17**에 정리했다.
-- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3, r4, r5), 2026-11-30 (r6, r7)
+- 상태: **r8, v0.3 구현됨(실사용 도구)**. 독립 검토를 반영한 개정판(r2), 미확인 항목 보강(r3), v0.1 구현(r4), v0.1 구현 검토 반영(r5)에 이어 v0.2(Sigma 탐지 영향)와 LLM 매퍼 기반(공급자 인터페이스, 오프라인 재생, opt-in 실호출)을 구현했고(r6), v0.2 구현 검토를 반영해 Δ_schema를 나누고 비용 상한을 보강했다(r7). r8(v0.3)은 사용자가 자기 Windows 로그를 OCSF로 바꾸고(`convert`) 그 변환이 자기 Sigma 규칙에 주는 영향을 보는(`sigma-impact`) 실사용 경로를 더했다. 로드맵 번호는 한 칸씩 밀렸다(LLM 매퍼 실험은 v0.4). v0.1은 **§16**, v0.2는 **§17**, v0.3은 **§18**에 정리했다.
+- 작성일: 2026-11-29 (r1), 개정: 2026-11-29 (r2, r3, r4, r5), 2026-11-30 (r6, r7), 2026-12-02 (r8)
 - 라이선스: MIT (본 저장소의 코드와 문서. 외부 데이터와 규칙은 각자의 라이선스를 따른다. §4 참조)
 
 > **사실 확인 표기 규칙**
@@ -29,6 +29,7 @@
 15. [열린 질문](#15-열린-질문)
 16. [v0.1 구현 현황과 설계 차이](#16-v01-구현-현황과-설계-차이)
 17. [v0.2 구현 현황과 실측](#17-v02-구현-현황과-실측)
+18. [v0.3 실사용 도구: 구현과 실측](#18-v03-실사용-도구-구현과-실측)
 
 ---
 
@@ -311,7 +312,9 @@ G3 탐지 정답   (A_native 경보 집합 + 보조 레이블)
 | tier-2 | 조사(triage)에 흔히 쓰는 식별자, 시간, 주체/객체 필드(사람이 지정) | 2 |
 | tier-3 | 나머지 | 1 |
 
-tier-1은 규칙 집합에서 자동으로 계산한다. **v0.1 구현에서는 Sigma 규칙을 아직 쓰지 않으므로 G1 작성자가 tier를 손으로 매긴 잠정값**을 쓴다(§16). 따라서 v0.1의 Weighted Retention과 Critical Field Loss는 잠정 지표다. 가중치는 민감도 분석으로 보고한다(동일 가중 결과 병기). tier는 손실 가중치에만 쓰고, H3 판정에는 쓰지 않는다(§2.2).
+tier-1은 규칙 집합에서 자동으로 계산한다. **v0.1 구현에서는 Sigma 규칙을 아직 쓰지 않으므로 G1 작성자가 tier를 손으로 매긴 잠정값**을 쓴다(§16). 따라서 v0.1의 Weighted Retention과 Critical Field Loss는 잠정 지표다.
+
+**r8(v0.3) 구현**: `siem-bench tiers`(`detection/tiers.py`)가 규칙 집합에서 tier-1을 계산한다. 단일 이벤트 규칙마다 유형의 Provider에 맞는 native 파이프라인(Sysmon, Security 감사, Windows 로그 소스)으로 변환하고, 변환된 규칙이 읽는 필드(`EventID`, `Channel` 제외)를 범위(`siem_bench/data/sigma/logsources.yaml`) 안의 유형마다 센다. 서비스 규칙은 `EventID` 조건이 가리키는 유형에만 센다. 고정 SigmaHQ 릴리스로 계산한 결과(`siem_bench/data/tiers/sigmahq-r2026-07-01.json`, 31개 유형, 규칙 2,121개)는 `convert` 보고서의 "tier-1 매핑률"에 쓴다. **G1 명세의 tier는 바꾸지 않았다**(v0.1/v0.2 수치의 비교 가능성 유지). 손으로 매긴 tier와 비교하면 G1 6개 유형 모두에서 규칙이 읽는데 손 tier-1에 없는 필드가 있었다(예: 4624 `ImpersonationLevel`, `IpPort`, 4688 `ParentCommandLine` 등, §18.4). G1 tier를 자동값으로 바꾸는 일은 v0.5(정답 품질)로 넘긴다. 가중치는 민감도 분석으로 보고한다(동일 가중 결과 병기). tier는 손실 가중치에만 쓰고, H3 판정에는 쓰지 않는다(§2.2).
 
 ### 5.5 G3: 탐지 정답
 
@@ -593,6 +596,8 @@ siem-bench/
 
 v0.1에서 합성 레코드로 세 방법의 판정을 비교하고, 불일치는 원인을 기록한 뒤 기준 검증기를 정한다. **v0.1 구현은 방법 3(자체 검증기, `src/siem_bench/ocsf/validate.py`)만 있다.** 방법 1, 2와의 교차 검증은 v0.2로 미뤘다(§16).
 
+**r8(v0.3)**: 방법 2를 바꿔 구현했다. `ocsf-lib-py`로 컴파일하는 대신 OCSF 스키마 서버가 클래스마다 내주는 draft-07 JSON Schema(`/schema/1.10.0/classes/<class>?profiles=host&extensions=win`)를 고정했다(`siem_bench/data/ocsf-jsonschema-1.10.0/`, 응답 SHA-256과 받은 날짜를 manifest에 기록). `jsonschema`(Draft 7)로 검증한다(`ocsf/official.py`, `convert --validate official|both`, `validate --official`). 이 교차 검증으로 **자체 검증기가 클래스·객체 `constraints`(`at_least_one`, `just_one`)를 검사하지 않는다**는 것이 드러났다. 축소 스키마가 이를 지웠기 때문이다. 고정 export(SHA-256 `f991e01f…`)에서 제약만 뽑아 따로 고정하고(`ocsf/data/ocsf-1.10.0-constraints.json`, `scripts/vendor_ocsf_constraints.py`), `convert`는 제약까지 검사한다. **v0.1/v0.2의 Schema Validity 지표는 제약을 쓰지 않는다**(수치 비교 가능성). 실제 EVTX 37,364건에서 두 검증기의 레코드 단위 판정이 모두 일치했다(§18.3). 방법 1(ocsf-server 컨테이너)은 아직 없다.
+
 ## 9. 재현성
 
 ### 9.1 고정 대상
@@ -747,25 +752,33 @@ r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r
 - 레코드 단위 정답(dev) 공개 여부 결정.
 - **DoD**: 규칙별 Lost/Gained 목록과 원인(스키마/파이프라인/매퍼)이 보고서에 나온다.
 
-### v0.3: LLM 매퍼
+### v0.3: 실사용 도구 (r8 신설)
+> **상태(2026-12-02)**: 구현됨. 자세한 내용과 실측은 §18.
+- `convert`: EVTX(고정 파서), 이벤트 XML(Splunk XmlWinEventLog, wevtutil), JSON(evtx_dump, Winlogbeat/Elastic, Splunk 내보내기, NXLog) → OCSF 1.10 NDJSON, 스키마 검증(자체 + 공식 JSON Schema), 필드별 매핑률과 매핑 못한 필드 보고, 파일 단위 이어 가기.
+- 매핑 대상 유형 확대(6 → 35): Sysmon 1~3, 5~15, 17, 18, 22, 23, 26, 29, Security 4624, 4625, 4672, 4688, 4697, 4720, 4728, 4732, 4768, 4769, 4776, 5140, 5145, System 7045, PowerShell 4104.
+- `sigma-impact`: 사용자 규칙 폴더 × 사용자 로그에서 native ↔ OCSF 발화 차이와 원인(스키마/값/파이프라인).
+- tier-1 자동 계산(§5.4), Markdown·단일 HTML·JSON·SARIF 출력, 종료 코드 규약, `uv tool install`, 고정 digest 컨테이너.
+- **DoD**: 공개 데이터(EVTX-ATTACK-SAMPLES, Splunk attack_data)를 새 clone에서 README 명령대로 끝까지 돌려 결과를 얻는다.
+
+### v0.4: LLM 매퍼 (r8 전: v0.3)
 > **상태(2026-11-30)**: 공급자 인터페이스, 캐시/재생(replicate_id 포함 키), `llm-direct`·`llm-spec-author`(hint/no-hint), 호출·토큰·비용 상한, opt-in Anthropic 공급자를 v0.2에서 먼저 만들었다. **실제 모델로 실행한 결과는 없다**(유료 API를 부르지 않았다). 사전 등록, 파일럿, 외부 매퍼, 오픈 가중치 모델, k=3 반복은 안 됨. 자세한 내용은 §17.
 - **착수 전**: `docs/prereg.md` 동결(가설, 임계값, 비교 가족), 예산표 갱신(파일럿), `budget_usd` 설정, DSL 적합성 검증.
 - `llm-direct-*`(hint/no-hint), `llm-spec-author`, 외부 매퍼 1개 이상. 제공자 어댑터, 캐시(replicate_id), 비용과 지연 계측.
 - 상용 1~2개 + 오픈 가중치 1~2개, k=3 독립 반복. canary 탐침.
 - **DoD**: H1, H2a, H2b 판정표(신뢰구간 포함)와 캐시만으로 재채점하는 경로가 있다.
 
-### v0.4: 소스 확대와 정답 품질
+### v0.5: 소스 확대와 정답 품질 (r8 전: v0.4)
 - Linux(auditd/syslog), AWS CloudTrail 중 1~2개.
 - IAA 정식 연구(독립 주석자 2명, 필드 판정 단위 α). 독립 주석자의 test 유형 G1 재작성(순환성 점검).
 - `docs/annotation-guide.md` 공개.
 - **DoD**: 소스별 결과표와 IAA 수치가 공개된다.
 
-### v0.5: 일반화와 원인 분석
+### v0.6: 일반화와 원인 분석 (r8 전: v0.5)
 - held-out 분할 평가, 값 암기 민감도 실험, 컷오프 이후 데이터 평가(RQ5).
 - H3a, H3b 판정.
 - **DoD**: 오염 영향 추정치와 원인 필드 분포가 나온다.
 
-### v0.6~v0.9: 안정화
+### v0.7~v0.9: 안정화 (r8 전: v0.6~v0.9)
 - 매퍼 제출 형식(컨테이너 또는 패키지)과 비공개 분할 채점 절차 확정, 제출 가이드.
 - 보고서 HTML, 결과 비교 도구. 대용량 처리 개선(Rust 파서 선택 경로).
 - `docs/lab-safety.md`(격리 실험실, 스냅샷, 외부 통신 차단, 허가 범위) 작성 후 자체 데이터 생성 시험.
@@ -852,6 +865,20 @@ r2의 "v0.3 약 30,000~40,000"은 no-hint 조건을 빠뜨린 계산이었다. r
 | OCSF 파이프라인의 registry_set `Image` | `Image → reg_key.path`. Registry Value Activity(201002) 클래스에는 `reg_key` 속성이 없다(C1 스키마) | ✅ (코드와 스키마) |
 | anthropic Python SDK | 2.14.0, Apache-2.0, Python >= 3.10 | ✅ (PyPI JSON) |
 | Anthropic 단가 | 예시 opt-in 구성의 가격 값: Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 per 1M 토큰. Sonnet/Haiku는 §12.1(2026-11-29 공식 가격 페이지 조회)과 같다. Opus 5.5는 공식 페이지를 이번에 다시 열지 않았고, 도구에 내장된 가격표(2026-11-03 캐시)에서 가져왔다 | ⚠️ Opus 5.5 단가는 실호출 전에 공식 페이지로 다시 확인 |
+
+### 14.2 r8 추가 확인 (2026-12-02)
+
+| 항목 | 결과 | 방법 |
+|---|---|---|
+| EVTX-ATTACK-SAMPLES 라이선스 | ✅ GPL-3.0 (`LICENSE.GPL`), 기본 브랜치 `master`, 커밋 `4ceed2f4706d…`(2023-01-24) | GitHub API(`repos/…`, `git/trees`) |
+| EVTX-ATTACK-SAMPLES 파일 | ✅ `.evtx` 278개, 48,717,824바이트. 내려받은 파일마다 git blob id = 고정 트리 항목 | `scripts/build_realuse_registries.py` |
+| Splunk attack_data 라이선스 | ✅ Apache-2.0, 커밋 `282ddc739c55…`(2026-12-01). 데이터 파일은 Git LFS(포인터에 `oid sha256`, `size`) | GitHub API, 포인터 파일 |
+| `evtx` PyPI 0.15.0 | ✅ `Cargo.toml` `license = "MIT/Apache-2.0"`, 휠 메타데이터 MIT 분류자. cp310-abi3·cp314t 휠(macOS, manylinux, musllinux, Windows) | PyPI JSON, 저장소 `Cargo.toml` |
+| `jsonschema` 4.26.0과 의존성 | ✅ 모두 MIT(attrs, referencing, rpds-py, jsonschema-specifications) | 설치된 패키지 메타데이터 |
+| OCSF JSON Schema 엔드포인트 | ✅ `/schema/1.10.0/classes/<name>?profiles=host&extensions=win`는 draft-07 문서를 준다(`additionalProperties: false`, 제약은 `anyOf`). 매개변수 없이 받으면 다른 프로필의 속성까지 들어 있다. `/api/version`은 `1.10.0` | 직접 요청, 응답 비교 |
+| 고정 OCSF export의 제약 | ✅ 클래스 24개·객체 89개에 `at_least_one`/`just_one`. 축소 스키마에는 없었음 | export(SHA-256 `f991e01f…`) 파싱 |
+| `pySigma-pipeline-ocsf` @ `3a84aec8` 로그 소스 | ✅ `image_load`, `dns_query`, `registry_event`는 `class_name` 조건, 나머지 범주는 `type_uid`. 4624/4625는 `type_uid` 3002001(존재하지 않음) | 설치된 소스 `ocsf.py` |
+| pySigma-pipeline-sysmon 3.0.0 범주 → EventID | ✅ `registry_add` = 12 + `EventType: CreateKey`, `registry_delete` = 12 + `DeleteKey`/`DeleteValue`, `file_delete` = 23, `file_delete_detected` = 26 등 | 파이프라인 항목의 조건 출력 |
 
 ## 15. 열린 질문
 
@@ -1001,3 +1028,117 @@ v0.2 구현(2026-11-30)의 실제 범위와 실측이다. 설계와 다른 점�
 
 이번 작업에서 실제 LLM API 호출은 0건, 비용은 $0이다. opt-in 실호출은 `SIEM_BENCH_LLM_LIVE=1`, 매퍼별 호출 수·입력 토큰·출력 토큰·USD 상한과 단가, 실행 전체 USD 상한 `llm_max_usd_total`이 모두 있어야 시작된다. 상한을 넘을 수 있는 호출은 보내기 전에 거부되어 실행이 멈추고, 재시도를 포함한 모든 HTTP 시도가 상한에 들어가며, 상한은 캐시 파일에 기록된 이전 실행의 사용량부터 누적된다(r7, §12.1). 로컬 스텁 서버로만 확인했다. §12.1의 v0.3 추정($611)은 그대로이며 파일럿 측정 후 갱신한다.
 
+
+## 18. v0.3 실사용 도구: 구현과 실측
+
+r8에서 더한 실사용 경로의 설계와 실측이다. 연구 벤치마크(§16, §17)의 정의와 수치는 바꾸지 않았다.
+
+### 18.1 구현된 것
+
+- **입력(`inputs/windows.py`)**: 모든 리더가 G0(§5.0)를 낸다. 값은 문자열로 맞춘다(EVTX 파서의 정수 → 10진 문자열). 그래서 같은 이벤트를 `.evtx`, XML, `evtx_dump` JSON으로 읽으면 같은 G0가 된다(합성 예제로 테스트).
+  - **EVTX**: `evtx` 0.15.0(Rust `evtx` 크레이트 바인딩, MIT/Apache-2.0)의 JSON 출력을 읽는다.
+  - **이벤트 XML**: 문자열 스트림에서 `<Event …>…</Event>`를 잘라 `xml.etree`로 파싱한다. DTD·엔터티 선언은 거부한다.
+  - **JSON**: 레코드 모양으로 판별한다(`Event.System`, `winlog`, `_source`, `_raw`/`result._raw`, 평면 `EventID`). Winlogbeat의 렌더링된 `level`/`task`/`opcode`/`keywords`는 숫자 System 값이 아니므로 collector로 보낸다.
+  - **오류 처리**: 읽지 못한 레코드는 종류별로 세고 예를 남긴다. 파일을 열 수 없거나 형식을 알 수 없으면 종료 코드 2로 끝낸다.
+- **변환 매핑 집합(`data/mappings/windows/`)**: G1 명세 형식(§5.2)을 그대로 쓴다. v0.2의 6개 유형은 `specs/gold/dev`의 사본이다. 사본이 어긋나도 되는 곳은 `converter_deviations`에 적은 곳뿐이고, 테스트로 지킨다. 지금은 세 개다.
+  - 4624: OCSF 제약 때문(§18.3)
+  - Sysmon 1, 4688: 부모 프로세스를 `process.parent_process`에도 씀. 공식 파이프라인이 그 경로를 읽고, G1도 대안 경로로 허용한다. 실데이터에서 lost 161건이 이 차이 하나에서 나왔다 나머지 29개 유형은 v0.3에서 새로 썼고 tier가 없다. 엔진에 세 가지를 더했다.
+  - `values`(조회표) 규칙
+  - 원본 필드로 `activity_id`를 정하는 규칙(`type_uid`가 따라감)
+  - 공유 판정을 유형마다 바꾸는 `override`(4104, 7045의 `System.UserID`는 행위자)
+- **변환기(`convert/converter.py`)**:
+  - 매핑이 없는 유형은 Base Event(class 0)로 내고 모든 필드를 `unmapped`에 둔다.
+  - 매핑이 모르는 필드(`not_judged`)도 `unmapped`에 남긴다. 조용히 버리는 값은 없다. `drop` 판정만 버린다.
+  - OCSF 캡션 속성(`class_name`, `category_name`, `activity_name`, `type_name`, `severity`, `status`)을 고정 export의 enum 캡션으로 채운다(`ocsf/data/ocsf-1.10.0-captions.json`). OCSF에서 선택 속성이지만 `pySigma-pipeline-ocsf`가 일부 로그 소스(`image_load`, `dns_query`, `registry_event`)를 `class_name`으로 고르기 때문이다.
+  - 원본 필드 발생마다 상태를 센다: `mapped`(`unmapped` 밖의 OCSF 속성에 들어감), `unmapped`, `dropped`, `not_judged`, `map_failed`.
+- **보고서와 출력**: Markdown과 단일 HTML은 같은 블록 목록에서 만든다(`userreport.py`). HTML은 모든 값을 escape하고 스크립트가 없다. 그 밖에 JSON 보고서와 SARIF 2.1.0(`sigma-impact`)을 쓴다.
+- **종료 코드**: 0 성공, 1 `--fail-on` 조건, 2 사용법·입력 오류, 3 내부 오류.
+- **tier-1 자동 계산**: §5.4.
+- **공식 JSON Schema 교차 검증과 제약 검사**: §8.4.
+- **`sigma-impact`(`detection/user_impact.py`)**:
+  - §6.4의 집합 정의를 쓰되, 변환기가 G1 역할을 한다. 집합 이름은 native / repr(=gold\*repr) / converted(=gold\*) / ocsf(=gold)다.
+  - 매퍼 집합은 없다. lost = native \ ocsf, gained = ocsf \ native이고, 단계별(schema / value / pipeline) Lost·Gained와 원인을 규칙마다 적는다.
+  - 범위는 `data/sigma/logsources.yaml`(35개 유형)이다. native 변형에 `windows_logsource_pipeline` 단독(PowerShell 스크립트 블록, System 로그)을 더했다. v0.2 범위의 규칙에는 쓰이지 않으므로 v0.2 수치는 그대로다.
+  - Δ_pipeline 원인에 `logsource:class_name=…`을 더했다. 레코드에 `class_name`이 있을 때만 붙는다. G1 레코드에는 `class_name`이 없으므로 v0.2 수치는 그대로다.
+- **정확한 사전 필터(`impact.compute`)**:
+  - **native 쪽 집합**: native 변환 규칙에는 로그 소스 조건(EventID, Channel)이 들어 있다. 그래서 범위가 그 규칙에 준 유형의 레코드에서만 평가한다. 서비스 목록이 그 Provider의 모든 유형을 담는다는 전제는 테스트로 지킨다.
+  - **OCSF 쪽 집합**: 변환된 규칙의 루트에서 AND로만 닿는 `type_uid ==`·`class_name ==` 잎(와일드카드 없음)이 있으면, 그 값이 맞는 레코드에서만 평가한다.
+  - 두 필터 모두 결과를 바꾸지 않는다. 합성 데이터에서 필터 유무의 집합을 비교했고, **v0.2 실데이터 실행의 `detection.json`, `gold.jsonl`, 매퍼 출력, 검토 양식이 바이트 단위로 같았다**. 실행 시간은 12분 30초에서 7분 19초로 줄었다.
+- **실사용 검증 데이터 레지스트리**:
+  - EVTX-ATTACK-SAMPLES: 278개 전부를 받아 git blob 해시가 고정 커밋 트리와 같은지 확인하고 SHA-256을 기록했다.
+  - Splunk attack_data: 기법 폴더 18개에서 XmlWinEventLog(Sysmon/Security/System/PowerShell) 174개를 골랐다. LFS 포인터의 oid를 SHA-256으로 쓴다.
+  - 실행 스크립트 `scripts/real_use.sh`는 단계마다 완료 표시를 남겨 중단한 곳부터 이어 간다.
+
+### 18.2 매핑 결정 (요약)
+
+공식 OCSF Sigma 파이프라인과 다른 선택을 한 곳은 OCSF 1.10 스키마가 정한 자리를 따른 것이다. 그 결과 생기는 차이는 `sigma-impact`가 원인으로 보고한다.
+
+| 유형 | OCSF | 비고 |
+|---|---|---|
+| Sysmon 7 | Module Activity 1005 / Load | 공식 파이프라인은 Process Activity + `module.file.path`를 기대한다(→ pipeline 원인) |
+| Sysmon 8 | Process Activity / Inject(4) | 파이프라인과 같음(100704) |
+| Sysmon 10 | Process Activity / Open(3) | `GrantedAccess` → 정수 `actual_permissions`(OCSF 형). `CallTrace`는 `unmapped` |
+| Sysmon 12/14 | Registry Key Activity 201001 | 12는 `EventType`으로 activity를 정하고 `unmapped.EventType`에도 원래 값을 남긴다(Sigma `registry_add`/`delete`가 읽음) |
+| Sysmon 17/18 | File System Activity, `file.type_id` 6(Named Pipe) | 파이프라인은 `PipeName`을 OCSF 밖 필드로 둔다 |
+| Sysmon 22 | DNS Activity / Query | `QueryStatus` → `rcode_id`(0, 9003→NXDomain, 그 밖 Other) |
+| Security 4625/4776/4768/4769 | Authentication 3002 | 4625는 status Failure, 4768/4769는 Kerberos. `Status` 0x0이면 Success |
+| Security 4672 | Authorize Session / Assign Privileges | `PrivilegeList` → `privileges[]` |
+| Security 4720 / 4728·4732 | Account Change / Group Management(Add User) | |
+| Security 5140/5145 | SMB Activity 4006 | 5140은 Other(99), 5145는 File Open(2) |
+| Security 4697, System 7045 | Windows Service Activity 201004 / Create | |
+| PowerShell 4104 | Script Activity 1009 / Execute | `script.type_id` 2(PowerShell) |
+
+Sysmon 5·6은 원본에 행위자가 없어 OCSF 필수 `actor`를 비워 둔다(지어내지 않음). 두 검증기 모두 이 레코드를 무효로 판정한다.
+
+### 18.3 교차 검증에서 드러난 것과 처리
+
+1. 자체 검증기가 `constraints`를 검사하지 않았다(§8.4). 제약을 고정해 `convert`에서 검사하게 했다.
+2. 변환기 출력이 제약을 어겼다. 다음처럼 고쳤다.
+   - Module의 `load_type_id`(0=Unknown)
+   - 인증·SMB의 `dst_endpoint.hostname`(로그를 남긴 컴퓨터)
+   - DNS의 `src_endpoint.hostname`
+   - `logon_process`는 pid·uid가 없어 제약을 만족할 수 없다. 그래서 `LogonProcessName`을 `unmapped`로 옮겼다.
+3. **G1의 Security 4624 명세도 같은 두 제약을 어긴다.** v0.2 수치의 비교 가능성을 위해 G1은 고치지 않았다. 변환기 사본만 `converter_deviations`로 고쳤다. G1 수정은 v0.5(정답 품질)에서 한다.
+4. 고친 뒤 실제 EVTX 37,364건과 attack_data 320,165건에서 두 검증기의 레코드 단위 판정이 모두 일치했다(§18.4).
+
+### 18.4 실측 (공개 데이터)
+
+2026-12-02, 새 clone(코드 커밋 `22456b8`)에서 `scripts/real_use.sh`로 실행했다. 환경은 Apple M4 Pro, macOS 26.5, Python 3.12.13이다. 같은 기기에서 다른 작업이 함께 돌았다. 명령과 출력 발췌는 [docs/real-use.md](docs/real-use.md)에 있다.
+
+| | EVTX-ATTACK-SAMPLES | Splunk attack_data |
+|---|---|---|
+| 파일 / 레코드 / 읽기 실패 | 278 / 37,364 / 0 | 174 / 320,165 / 0 |
+| 매핑 있는 유형의 레코드 | 4,376 | 317,211 |
+| 자체 검증기 = 공식 JSON Schema (무효) | 54 = 54, 레코드 단위 전부 일치 | 268 = 268, 레코드 단위 전부 일치 |
+| `sigma-impact`: 평가 규칙 | 2,121 | 2,121 |
+| 경보 native → ocsf | 1,031 → 799 | 10,273 → 9,923 |
+| lost / gained (규칙 수) | 239 (75) / 7 (3) | 875 (52) / 525 (5) |
+| 단계별 Lost: schema / value / pipeline | 61 / 133 / 64 | 264 / 338 / 643 |
+| 규칙 보존율(native에서 발화한 규칙 중 ocsf에서도 발화) | 77.5% | 83.9% |
+| 시간 | 263초 | 54분, 최대 RSS 약 3.0 GiB |
+
+**처리량**(`convert --gzip`, 자체 검증기, 입력 반복):
+- attack_data XML 1,280,660건: 476초(초당 2,696건), 최대 RSS 73 MiB
+- EVTX 1,008,828건: 224초(초당 4,528건), 최대 RSS 63 MiB
+
+`convert`는 스트리밍이라 메모리가 입력 크기와 무관하다. `sigma-impact`는 전체 레코드를 메모리에 둔다.
+
+**원인 해석**(silver가 아니라 공개 데이터 그대로, 사람 검토 없음):
+- **가장 큰 손실 원인은 값 변환과 공식 파이프라인 차이다.**
+  - 값 변환: `GrantedAccess` 정수화, 레지스트리 키/값 분리, `User`에서 도메인 분리, `Initiated` → `direction_id`
+  - 공식 파이프라인 차이: 4624/4625에 붙는 존재하지 않는 `type_uid` 3002001, 파이프 규칙에 로그 소스 조건 없음, `image_load`를 Process Activity로 가정, `dns_query`의 `Image` → `query.hostname`
+- OCSF 구성에 자리가 없어 생긴 손실은 대부분 Sysmon 10 `CallTrace` 하나다.
+- 공식 파이프라인 결함은 v0.2(§17.3)에서 OTRF로 본 두 가지에 다음이 더해졌다.
+  - `dns_query`의 `Image` 매핑으로 생기는 gained 421건
+  - 파이프 규칙 변환 실패
+
+검증 중에 고친 것은 §18.3과 docs/real-use.md에 있다(제약, ` UTC` 시각, 캡션 속성, 부모 프로세스 경로, URL 인코딩).
+
+### 18.5 구현되지 않은 것
+
+- 35개 밖의 이벤트 유형(Security 4663, 5136, 5156, 4648, 4634, Sysmon 19~21, 24, 25, 27, 28 등): Base Event로만 보존한다.
+- ocsf-server 컨테이너 검증(§8.4 방법 1).
+- Winlogbeat ECS 필드 역매핑, Splunk 비XML `WinEventLog` 텍스트 형식.
+- 상관·집계 규칙, Windows 밖 로그 소스.
+- `sigma-impact`의 스트리밍(지금은 모든 레코드를 메모리에 둔다).
+- G1 tier를 자동값으로 바꾸기(§5.4)와 G1 4624 수정(§18.3).

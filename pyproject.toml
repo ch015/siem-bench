@@ -1,7 +1,7 @@
 [project]
 name = "siem-bench"
-version = "0.2.0"
-description = "Benchmark for OCSF normalization accuracy, information loss, and Sigma detection impact"
+version = "0.3.0"
+description = "Convert Windows logs to OCSF 1.10, measure what the conversion does to Sigma detections, and benchmark OCSF normalization"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE", "third_party/LICENSES/*"]
