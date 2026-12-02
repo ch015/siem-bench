@@ -53,6 +53,7 @@ from siem_bench.userreport import render_html, render_markdown
 
 SET_LABELS = {"native": "native", "gold_star_repr": "repr", "gold_star": "converted", "gold": "ocsf"}
 FAIL_ON = ("lost", "gained", "changed", "not-converted")
+EXAMPLES = 5
 
 
 @dataclass
@@ -85,6 +86,9 @@ def run_sigma_impact(opts: ImpactOptions) -> dict[str, Any]:
         if seen_uid[ev["uid"]] > 1:
             ev["uid"] = f"{ev['uid']}#{seen_uid[ev['uid']]}"
         res = conv.convert(ev)
+        if res.skip:  # review K1: ECS-only Elastic documents carry none of the event's fields
+            stats.error(res.skip, ev["uid"], "Winlogbeat/Elastic document without winlog.event_data (ECS fields only)")
+            continue
         if not res.supported:
             unsupported[ev["type_key"]] += 1
             continue
@@ -97,10 +101,53 @@ def run_sigma_impact(opts: ImpactOptions) -> dict[str, Any]:
     summary, detail = impact.compute(prep, impact.DetectionInput(events=events, gold=ocsf, outputs={}, specs=conv.specs, rule_types=rule_types))
     t_eval = time.monotonic()
     type_counts = Counter(e["type_key"] for e in events)
-    report = _build(opts, sel, prep, summary, detail, rule_types, type_counts, unsupported, stats, files)
+    _explain_unknown(detail, prep, events, ocsf, conv.specs)
+    report = _build(opts, sel, prep, summary, detail, rule_types, type_counts, unsupported, stats, files,
+                    {e["uid"]: e for e in events})
     report["timing"] = {"read_convert_s": round(t_read - t0, 2), "evaluate_s": round(t_eval - t_read, 2), "total_s": round(t_eval - t0, 2),
                         "records": len(events), "rules_evaluated": summary["rules_evaluated"]}
     return report
+
+
+def _rule_fields(pr: impact.PreparedRule) -> list[str]:
+    out: dict[str, None] = {}
+    for c in pr.native.values():
+        for f in c.fields:
+            if f not in ("EventID", "Channel"):
+                out.setdefault(f, None)
+    return list(out)
+
+
+def _explain_unknown(detail: dict[str, Any], prep: impact.Prepared, events: list[dict[str, Any]], ocsf: dict[str, dict[str, Any]],
+                     specs: dict[str, Any]) -> None:
+    """Review m7: when single-field substitution finds no cause, name the rule fields that changed in that step.
+
+    Only the sigma-impact report gets this (the v0.2 benchmark output stays as it was): rows without causes
+    get ``changed_fields``, which _causes turns into a ``multiple: A + B`` label.
+    """
+    from siem_bench.detection import evaluator as ev
+    from siem_bench.detection import pipelines as pl
+
+    by_uid = {e["uid"]: e for e in events}
+    by_rule = {p.rule.rule_id: p for p in prep.rules}
+    tables: dict[str, Any] = {}
+
+    def views(e: dict[str, Any]) -> tuple[Any, Any, Any]:
+        t = tables.setdefault(e["type_key"], pl.G1Table(specs[e["type_key"]]))
+        nat = ev.NativeAccessor(e)
+        return nat, impact.ReprAccessor(nat, t), ev.MappedAccessor(ocsf[e["uid"]], t)
+
+    def norm(vals: list[Any]) -> list[str]:
+        return sorted(ev.as_text(v) for v in vals)
+
+    for key, step in (("delta_schema_lost", 0), ("lost", 1), ("gained", 1)):
+        rows = detail["delta_schema_lost"] if key == "delta_schema_lost" else detail["delta_g1_value"][key]
+        for row in rows:
+            if row.get("causes") or row["rule"] not in by_rule:
+                continue
+            nat, rep_, conv_ = views(by_uid[row["uid"]])
+            before, after = (nat, rep_) if step == 0 else (rep_, conv_)
+            row["changed_fields"] = sorted(f for f in _rule_fields(by_rule[row["rule"]]) if norm(before.get(f)) != norm(after.get(f)))
 
 
 def _causes(rows: list[dict[str, Any]], key: str) -> dict[str, Counter]:
@@ -108,7 +155,8 @@ def _causes(rows: list[dict[str, Any]], key: str) -> dict[str, Counter]:
     for row in rows:
         cs = row.get("causes") or []
         if not cs:
-            out[row["rule"]]["multiple_or_unknown"] += 1
+            changed = row.get("changed_fields")
+            out[row["rule"]]["multiple: " + " + ".join(changed) if changed else "multiple_or_unknown"] += 1
         for c in cs:
             if isinstance(c, str):
                 label = c
@@ -120,7 +168,7 @@ def _causes(rows: list[dict[str, Any]], key: str) -> dict[str, Counter]:
 
 def _build(opts: ImpactOptions, sel: rules_mod.Selection, prep: impact.Prepared, summary: dict[str, Any], detail: dict[str, Any],
            rule_types: dict[str, frozenset[str]], type_counts: Counter, unsupported: Counter, stats: win.ReadStats,
-           files: list[rules_mod.RuleFile]) -> dict[str, Any]:
+           files: list[rules_mod.RuleFile], by_uid: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     alerts = {k: Counter(r for r, _ in v) for k, v in detail["alerts"].items()}
     sets = {k: {tuple(x) for x in v} for k, v in detail["alerts"].items()}
     lost_pairs = sets["native"] - sets["gold"]
@@ -139,7 +187,7 @@ def _build(opts: ImpactOptions, sel: rules_mod.Selection, prep: impact.Prepared,
         types = sorted(rule_types.get(rid, ()))
         n_events = sum(type_counts.get(t, 0) for t in types)
         row: dict[str, Any] = {
-            "id": rid, "title": r.title, "path": r.rel_path, "level": r.level, "status": r.status,
+            "id": rid, "sigma_id": rid.split("@", 1)[0], "title": r.title, "path": r.rel_path, "level": r.level, "status": r.status,
             "logsource": r.category or f"service:{r.service}", "event_types": types, "records_of_these_types": n_events,
         }
         if not p.included:
@@ -149,6 +197,11 @@ def _build(opts: ImpactOptions, sel: rules_mod.Selection, prep: impact.Prepared,
         row.update({SET_LABELS[k]: alerts[k].get(rid, 0) for k in SET_LABELS})
         row["lost"] = lost.get(rid, 0)
         row["gained"] = gained.get(rid, 0)
+        # review m7: where to look (input label:record, the event's EventRecordID), up to EXAMPLES per rule
+        for kind, pairs in (("lost_examples", lost_pairs), ("gained_examples", gained_pairs)):
+            uids = sorted(u for x, u in pairs if x == rid)[:EXAMPLES]
+            if uids:
+                row[kind] = [_example(u, (by_uid or {}).get(u)) for u in uids]
         ocsf_ok = p.ocsf.conv.ok
         row["ocsf_conversion"] = "ok" if ocsf_ok and not p.ocsf.invalid_type_uids else (
             f"invalid type_uid {p.ocsf.invalid_type_uids}" if ocsf_ok else f"not converted: {p.ocsf.conv.reason}")
@@ -181,7 +234,7 @@ def _build(opts: ImpactOptions, sel: rules_mod.Selection, prep: impact.Prepared,
         "ocsf": {"version": OCSF_VERSION, "pipeline": "pySigma-pipeline-ocsf", "pipeline_commit": det_run._ocsf_pipeline_commit(),
                  "packages": det_run._versions()},
         "rules_input": {"files": len(files), "selected": len(sel.rules), "excluded": sel.excluded, "excluded_paths": sel.excluded_paths,
-                        "statuses": opts.statuses or ALL_STATUSES},
+                        "statuses": opts.statuses or ALL_STATUSES, "duplicate_ids": sel.duplicate_ids},
         "logs_input": {**stats.summary(), "records_evaluated": sum(type_counts.values()), "records_by_type": dict(sorted(type_counts.items())),
                        "records_without_mapping": dict(sorted(unsupported.items()))},
         "summary": {
@@ -203,8 +256,29 @@ def _build(opts: ImpactOptions, sel: rules_mod.Selection, prep: impact.Prepared,
     }
 
 
+def _example(uid: str, e: dict[str, Any] | None) -> dict[str, Any]:
+    out: dict[str, Any] = {"record": uid}
+    if e is not None:
+        out["event_record_id"] = e["System"].get("EventRecordID")
+        out["type"] = e["type_key"]
+    return out
+
+
+def emptiness(report: dict[str, Any]) -> str | None:
+    """Review m6: a run that evaluated nothing must not pass a CI gate."""
+    if report["summary"]["rules_evaluated"] == 0:
+        return "no rule was evaluated (no single-event rule with a supported Windows log source in --rules)"
+    if report["logs_input"]["records_evaluated"] == 0:
+        return "no record was evaluated (no record of a supported event type with its fields in --logs)"
+    return None
+
+
 def exit_code(report: dict[str, Any], fail_on: list[str]) -> int:
     s = report["summary"]
+    empty = emptiness(report)
+    if empty:
+        report["exit"] = {"fail_on": fail_on, "failed": ["nothing evaluated"], "code": 2, "message": empty}
+        return 2
     failed = []
     if "lost" in fail_on and s["lost"]:
         failed.append("lost")
@@ -228,7 +302,16 @@ def _fmt_causes(c: dict[str, dict[str, int]]) -> str:
 def blocks(r: dict[str, Any]) -> list[tuple[Any, ...]]:
     s = r["summary"]
     li = r["logs_input"]
-    b: list[tuple[Any, ...]] = [("h2", "Summary")]
+    b: list[tuple[Any, ...]] = []
+    if r.get("exit", {}).get("message"):
+        b.append(("note", f"Nothing was compared: {r['exit']['message']}. Exit code 2."))
+    if r["rules_input"].get("duplicate_ids"):
+        b.append(("note", "Several rules share a Sigma id; they are reported separately as <id>@<path>: "
+                  + "; ".join(f"{k}: {', '.join(v)}" for k, v in r["rules_input"]["duplicate_ids"].items())))
+    if r["logs_input"]["skip_reasons"].get("no_event_data"):
+        b.append(("note", f"{r['logs_input']['skip_reasons']['no_event_data']} Winlogbeat/Elastic documents had no winlog.event_data "
+                  "(ECS fields only) and were not evaluated."))
+    b.append(("h2", "Summary"))
     b.append(("kv", [
         ("Rule files", r["rules_input"]["files"]),
         ("Rules evaluated (single-event, log source in scope)", s["rules_evaluated"]),
@@ -261,8 +344,10 @@ def blocks(r: dict[str, Any]) -> list[tuple[Any, ...]]:
             b.append(("table", ["Event type, field or cause", "Alerts"], [[k, v] for k, v in att[key].items()]))
     changed = [x for x in r["rules"] if x.get("lost") or x.get("gained")]
     b.append(("h2", f"Rules whose alerts change ({len(changed)})"))
-    b.append(("table", ["Rule", "Log source", "native", "ocsf", "lost", "gained", "Causes"],
-              [[x["title"], x["logsource"], x["native"], x["ocsf"], x["lost"], x["gained"], _fmt_causes(x["causes"])] for x in changed[:300]]))
+    b.append(("table", ["Rule", "Log source", "native", "ocsf", "lost", "gained", "Causes", "Example records (input:record, EventRecordID)"],
+              [[x["title"], x["logsource"], x["native"], x["ocsf"], x["lost"], x["gained"], _fmt_causes(x["causes"]),
+                ", ".join(f"{e['record']} ({e.get('event_record_id')})" for e in (x.get("lost_examples") or x.get("gained_examples") or []))]
+               for x in changed[:300]]))
     same = [x for x in r["rules"] if x.get("result") == "same"]
     b.append(("h2", f"Rules that fire the same on both ({len(same)})"))
     b.append(("table", ["Rule", "Log source", "Alerts"], [[x["title"], x["logsource"], x["native"]] for x in same[:300]]))

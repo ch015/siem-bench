@@ -83,6 +83,9 @@ class Selection:
     excluded_paths: dict[str, list[str]]
     in_scope_modifier_rules: dict[str, int]
     candidates: int
+    # review K2: Sigma ids used by more than one selected rule -> their files. Such rules get the key
+    # "<id>@<path>" so their alerts are never merged; unique ids keep the plain id.
+    duplicate_ids: dict[str, list[str]] = field(default_factory=dict)
 
 
 def load_rule_dir(directory: str | Path, subdirs: list[str] | None = None) -> list[RuleFile]:
@@ -212,12 +215,19 @@ def select_rules(files: list[RuleFile], scope: Scope, statuses: list[str]) -> Se
                 modifiers=sorted(mods),
             )
         )
+    counts = Counter(r.rule_id for r in selected)
+    dups: dict[str, list[str]] = {}
+    for r in selected:
+        if counts[r.rule_id] > 1:
+            dups.setdefault(r.rule_id, []).append(r.rel_path)
+            r.rule_id = f"{r.rule_id}@{r.rel_path}"
     return Selection(
         rules=selected,
         excluded=dict(sorted(excluded.items())),
         excluded_paths={k: sorted(v) for k, v in sorted(excluded_paths.items())},
         in_scope_modifier_rules=dict(sorted(mod_rules.items(), key=lambda kv: (-kv[1], kv[0]))),
         candidates=len(files),
+        duplicate_ids={k: sorted(v) for k, v in sorted(dups.items())},
     )
 
 

@@ -291,6 +291,11 @@ def cmd_sigma_impact(args: argparse.Namespace) -> int:
     report = ui.run_sigma_impact(opts)
     code = ui.exit_code(report, fail_on)
     ui.write_reports(Path(args.out_dir), report, Path(args.rules), with_sarif=not args.no_sarif)
+    for sid, paths in report["rules_input"]["duplicate_ids"].items():
+        print(f"siem-bench: warning: Sigma id {sid} is used by {len(paths)} rules ({', '.join(paths)}); reported separately", file=sys.stderr)
+    if report["exit"].get("message"):
+        print(f"siem-bench: error: {report['exit']['message']}; report: {Path(args.out_dir) / 'sigma-impact.html'}", file=sys.stderr)
+        return code
     sm = report["summary"]
     print(f"{sm['rules_evaluated']} rules on {report['logs_input']['records_evaluated']} records "
           f"({report['timing']['total_s']}s): native {sm['alerts']['native']} alerts, OCSF {sm['alerts']['ocsf']} alerts, "
