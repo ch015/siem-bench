@@ -1,0 +1,308 @@
+{
+ "definition": "tier-1 = source fields read by >= 1 selected single-event Sigma rule in scope for the type",
+ "rules": {
+  "excluded": {
+   "out_of_scope_eventid": 103,
+   "out_of_scope_logsource": 179
+  },
+  "files": 2403,
+  "not_convertible": 0,
+  "rules_sha256": "424948f2120ad58349f0b5280156c7aab183e428874849721ac4b6e9fe7629cc",
+  "selected": 2121,
+  "statuses": [
+   "stable",
+   "test",
+   "experimental",
+   "deprecated",
+   "unsupported",
+   "none"
+  ]
+ },
+ "rules_per_type": {
+  "microsoft-windows-powershell:4104": 162,
+  "security:4624": 14,
+  "security:4625": 4,
+  "security:4688": 1182,
+  "security:4697": 21,
+  "security:4720": 4,
+  "security:4728": 1,
+  "security:4732": 1,
+  "security:4768": 3,
+  "security:4769": 3,
+  "security:4776": 3,
+  "security:5140": 1,
+  "security:5145": 17,
+  "service control manager:7045": 41,
+  "sysmon:1": 1182,
+  "sysmon:10": 23,
+  "sysmon:11": 165,
+  "sysmon:12": 43,
+  "sysmon:13": 236,
+  "sysmon:14": 32,
+  "sysmon:15": 9,
+  "sysmon:17": 17,
+  "sysmon:18": 17,
+  "sysmon:2": 1,
+  "sysmon:22": 22,
+  "sysmon:23": 12,
+  "sysmon:29": 2,
+  "sysmon:3": 51,
+  "sysmon:6": 10,
+  "sysmon:7": 99,
+  "sysmon:8": 11,
+  "sysmon:9": 1
+ },
+ "source": {
+  "commit": "552f3fee420ef232a8e5790c4fae591847e32347",
+  "kind": "sigmahq",
+  "license": "DRL-1.1",
+  "release": "r2026-07-01",
+  "repo": "https://github.com/SigmaHQ/sigma"
+ },
+ "types": {
+  "microsoft-windows-powershell:4104": {
+   "EventData.Path": 1,
+   "EventData.ScriptBlockText": 162
+  },
+  "security:4624": {
+   "EventData.AuthenticationPackageName": 5,
+   "EventData.ImpersonationLevel": 1,
+   "EventData.IpAddress": 5,
+   "EventData.IpPort": 1,
+   "EventData.KeyLength": 1,
+   "EventData.LogonProcessName": 3,
+   "EventData.LogonType": 12,
+   "EventData.ProcessName": 1,
+   "EventData.SubjectUserSid": 1,
+   "EventData.TargetOutboundUserName": 1,
+   "EventData.TargetUserName": 3,
+   "EventData.TargetUserSid": 1,
+   "EventData.Workstation": 2,
+   "EventData.WorkstationName": 3
+  },
+  "security:4625": {
+   "EventData.AuthenticationPackageName": 1,
+   "EventData.IpAddress": 1,
+   "EventData.LogonType": 1,
+   "EventData.Status": 1,
+   "EventData.SubStatus": 1,
+   "EventData.SubjectUserSid": 1,
+   "EventData.Workstation": 2,
+   "EventData.WorkstationName": 2
+  },
+  "security:4688": {
+   "EventData.CommandLine": 931,
+   "EventData.Company": 19,
+   "EventData.CurrentDirectory": 8,
+   "EventData.Description": 70,
+   "EventData.FileVersion": 2,
+   "EventData.Hashes": 39,
+   "EventData.IntegrityLevel": 26,
+   "EventData.NewProcessName": 930,
+   "EventData.OriginalFileName": 580,
+   "EventData.ParentCommandLine": 57,
+   "EventData.ParentProcessName": 244,
+   "EventData.ParentUser": 2,
+   "EventData.Product": 47,
+   "EventData.SubjectLogonId": 2,
+   "EventData.User": 13,
+   "System.ProviderName": 1
+  },
+  "security:4697": {
+   "EventData.ClientProcessId": 1,
+   "EventData.ParentProcessId": 1,
+   "EventData.ServiceFileName": 19,
+   "EventData.ServiceName": 3,
+   "EventData.ServiceStartType": 1,
+   "EventData.ServiceType": 1
+  },
+  "security:4720": {
+   "EventData.NewTargetUserName": 1,
+   "EventData.SamAccountName": 2,
+   "EventData.TargetUserName": 2
+  },
+  "security:4732": {
+   "EventData.SubjectUserName": 1,
+   "EventData.TargetSid": 1,
+   "EventData.TargetUserName": 1
+  },
+  "security:4768": {
+   "EventData.CertThumbprint": 1,
+   "EventData.IpAddress": 1,
+   "EventData.PreAuthType": 1,
+   "EventData.ServiceName": 1,
+   "EventData.Status": 1,
+   "EventData.TargetUserName": 1,
+   "EventData.TicketEncryptionType": 1
+  },
+  "security:4769": {
+   "EventData.ServiceName": 2,
+   "EventData.Status": 2,
+   "EventData.TargetUserName": 1,
+   "EventData.TicketEncryptionType": 2,
+   "EventData.TicketOptions": 1
+  },
+  "security:4776": {
+   "EventData.AuthenticationPackageName": 1,
+   "EventData.LogonType": 1,
+   "EventData.Status": 1,
+   "EventData.SubStatus": 1,
+   "EventData.SubjectUserSid": 1,
+   "EventData.Workstation": 2,
+   "EventData.WorkstationName": 2
+  },
+  "security:5140": {
+   "EventData.ShareName": 1,
+   "EventData.SubjectUserName": 1
+  },
+  "security:5145": {
+   "EventData.AccessList": 5,
+   "EventData.AccessMask": 1,
+   "EventData.AttributeLDAPDisplayName": 2,
+   "EventData.AttributeValue": 2,
+   "EventData.IpAddress": 1,
+   "EventData.ObjectType": 1,
+   "EventData.RelativeTargetName": 16,
+   "EventData.ShareName": 12,
+   "EventData.SubjectUserName": 4
+  },
+  "service control manager:7045": {
+   "EventData.AccountName": 1,
+   "EventData.ImagePath": 35,
+   "EventData.ProcessId": 1,
+   "EventData.ServiceName": 20,
+   "System.ProviderName": 39
+  },
+  "sysmon:1": {
+   "EventData.CommandLine": 931,
+   "EventData.Company": 19,
+   "EventData.CurrentDirectory": 8,
+   "EventData.Description": 70,
+   "EventData.FileVersion": 2,
+   "EventData.Hashes": 39,
+   "EventData.Image": 930,
+   "EventData.IntegrityLevel": 26,
+   "EventData.LogonId": 2,
+   "EventData.OriginalFileName": 580,
+   "EventData.ParentCommandLine": 57,
+   "EventData.ParentImage": 244,
+   "EventData.ParentUser": 2,
+   "EventData.Product": 47,
+   "EventData.User": 13,
+   "System.ProviderName": 1
+  },
+  "sysmon:10": {
+   "EventData.CallTrace": 16,
+   "EventData.GrantedAccess": 16,
+   "EventData.SourceImage": 17,
+   "EventData.SourceUser": 1,
+   "EventData.TargetImage": 17,
+   "System.ProviderName": 1
+  },
+  "sysmon:11": {
+   "EventData.CommandLine": 4,
+   "EventData.Image": 85,
+   "EventData.ParentCommandLine": 1,
+   "EventData.ParentImage": 3,
+   "EventData.TargetFilename": 164
+  },
+  "sysmon:12": {
+   "EventData.Details": 9,
+   "EventData.EventType": 16,
+   "EventData.Image": 11,
+   "EventData.NewName": 4,
+   "EventData.TargetObject": 43
+  },
+  "sysmon:13": {
+   "EventData.Details": 166,
+   "EventData.EventType": 5,
+   "EventData.Image": 54,
+   "EventData.NewName": 4,
+   "EventData.TargetObject": 236,
+   "EventData.User": 2
+  },
+  "sysmon:14": {
+   "EventData.Details": 9,
+   "EventData.EventType": 5,
+   "EventData.Image": 8,
+   "EventData.NewName": 4,
+   "EventData.TargetObject": 32
+  },
+  "sysmon:15": {
+   "EventData.Contents": 6,
+   "EventData.Hash": 2,
+   "EventData.Image": 2,
+   "EventData.TargetFilename": 6
+  },
+  "sysmon:17": {
+   "EventData.Image": 5,
+   "EventData.PipeName": 16
+  },
+  "sysmon:18": {
+   "EventData.Image": 5,
+   "EventData.PipeName": 16
+  },
+  "sysmon:2": {
+   "EventData.Image": 1,
+   "EventData.TargetFilename": 1
+  },
+  "sysmon:22": {
+   "EventData.Image": 12,
+   "EventData.QueryName": 19
+  },
+  "sysmon:23": {
+   "EventData.Image": 6,
+   "EventData.TargetFilename": 12,
+   "EventData.User": 1
+  },
+  "sysmon:29": {
+   "EventData.TargetFilename": 1
+  },
+  "sysmon:3": {
+   "EventData.CommandLine": 4,
+   "EventData.DestinationHostname": 20,
+   "EventData.DestinationIp": 15,
+   "EventData.DestinationPort": 15,
+   "EventData.Image": 41,
+   "EventData.Initiated": 41,
+   "EventData.ParentImage": 2,
+   "EventData.Protocol": 2,
+   "EventData.SourceHostname": 1,
+   "EventData.SourceIp": 2,
+   "EventData.SourceIsIpv6": 1,
+   "EventData.SourcePort": 3,
+   "EventData.User": 1
+  },
+  "sysmon:6": {
+   "EventData.Hashes": 7,
+   "EventData.ImageLoaded": 8
+  },
+  "sysmon:7": {
+   "EventData.CommandLine": 2,
+   "EventData.Company": 1,
+   "EventData.Description": 6,
+   "EventData.Hashes": 2,
+   "EventData.Image": 68,
+   "EventData.ImageLoaded": 94,
+   "EventData.OriginalFileName": 6,
+   "EventData.Product": 2,
+   "EventData.Signature": 3,
+   "EventData.SignatureStatus": 8,
+   "EventData.Signed": 13
+  },
+  "sysmon:8": {
+   "EventData.SourceCommandLine": 1,
+   "EventData.SourceImage": 8,
+   "EventData.SourceParentImage": 1,
+   "EventData.StartAddress": 1,
+   "EventData.StartFunction": 1,
+   "EventData.StartModule": 2,
+   "EventData.TargetImage": 9,
+   "EventData.TargetParentProcessId": 1
+  },
+  "sysmon:9": {
+   "EventData.Device": 1,
+   "EventData.Image": 1
+  }
+ }
+}

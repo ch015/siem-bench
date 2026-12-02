@@ -95,6 +95,23 @@ def load_rule_dir(directory: str | Path, subdirs: list[str] | None = None) -> li
     return sorted(out, key=lambda r: r.rel_path)
 
 
+class RulesError(Exception):
+    """The rules folder is missing or holds no rule files (exit code 2)."""
+
+
+def load_rule_files(directory: str | Path) -> list[RuleFile]:
+    base = Path(directory)
+    if not base.is_dir():
+        raise RulesError(f"{base}: not a directory of Sigma rules")
+    out = []
+    for p in sorted(list(base.rglob("*.yml")) + list(base.rglob("*.yaml"))):
+        if p.is_file() and not any(part.startswith(".") for part in p.relative_to(base).parts):
+            out.append(RuleFile(rel_path=p.relative_to(base).as_posix(), text=p.read_text(encoding="utf-8", errors="replace")))
+    if not out:
+        raise RulesError(f"{base}: no .yml/.yaml files found")
+    return out
+
+
 def _modifiers(rule: SigmaRule) -> set[str]:
     names: set[str] = set()
 

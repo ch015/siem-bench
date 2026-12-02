@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -235,10 +236,57 @@ def cmd_review_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+class UsageError(Exception):
+    pass
+
+
+def cmd_tiers(args: argparse.Namespace) -> int:
+    from siem_bench.detection import rules as rules_mod
+    from siem_bench.detection import tiers
+    from siem_bench.detection.rules import load_rule_files
+
+    if args.rules:
+        files = load_rule_files(args.rules)
+        source = {"kind": "dir", "dir": Path(args.rules).name}
+    else:
+        src = rules_mod.load_source(args.rules_source)
+        files = rules_mod.load_source_rules(src, Path(args.data_dir))
+        source = {"kind": "sigmahq", "repo": src.repo, "release": src.release, "commit": src.commit, "license": src.license}
+    doc = tiers.compute(files)
+    doc["source"] = source
+    if args.compare_specs:
+        from siem_bench.gold.spec import load_specs
+
+        doc["comparison_with_spec_tiers"] = tiers.compare_with_specs(doc, load_specs(Path(args.compare_specs)))
+    text = jsonutil.dumps(doc, indent=1) + "\n"
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text, encoding="utf-8")
+        print(f"{len(doc['types'])} event types, {doc['rules']['selected']} rules -> {args.out}")
+    else:
+        print(text, end="")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="siem-bench", description="OCSF normalization benchmark (v0.2)")
+    p = argparse.ArgumentParser(
+        prog="siem-bench",
+        description="OCSF normalization benchmark; tier-1 fields from Sigma rules (see README).",
+        epilog="Exit codes: 0 success; 1 a check failed "
+        "(lint-specs, validate); 2 usage or input error (bad option, missing or unreadable file); 3 internal error.",
+    )
     p.add_argument("--version", action="version", version=f"siem-bench {__version__}")
-    sub = p.add_subparsers(dest="command", required=True)
+    sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND")
+
+    sp = sub.add_parser("tiers", help="compute tier-1 fields (fields Sigma rules read) per event type",
+                        description="Count, per event type, which source fields single-event Sigma rules read.")
+    g = sp.add_mutually_exclusive_group()
+    g.add_argument("--rules", help="folder of Sigma rules")
+    g.add_argument("--rules-source", default="specs/sigma/sigmahq.yaml", help="pinned SigmaHQ source (default: %(default)s; run fetch-sigma first)")
+    sp.add_argument("--data-dir", default="data")
+    sp.add_argument("--compare-specs", help="also compare with the hand tiers of a G1 spec folder (e.g. specs/gold/dev)")
+    sp.add_argument("--out", help="write JSON here instead of stdout")
+    sp.set_defaults(func=cmd_tiers)
 
     def selection(sp):
         sp.add_argument("--registry", default=DEFAULT_REGISTRY)
@@ -314,7 +362,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    return int(args.func(args) or 0)
+    from siem_bench.detection.rules import RulesError
+    from siem_bench.inputs import InputError
+
+    try:
+        return int(args.func(args) or 0)
+    except (UsageError, InputError, RulesError, FileNotFoundError, IsADirectoryError, PermissionError) as exc:
+        print(f"siem-bench: error: {exc}", file=sys.stderr)
+        return 2
+    except KeyboardInterrupt:
+        print("siem-bench: interrupted", file=sys.stderr)
+        return 130
+    except Exception as exc:  # noqa: BLE001 - last resort: a clear message and exit code 3
+        print(f"siem-bench: internal error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print("Please open a GitHub issue with the command line and `siem-bench --version`; set SIEM_BENCH_DEBUG=1 for a traceback.", file=sys.stderr)
+        if os.environ.get("SIEM_BENCH_DEBUG"):
+            raise
+        return 3
 
 
 if __name__ == "__main__":
